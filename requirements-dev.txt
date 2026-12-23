@@ -1,0 +1,12 @@
+-r requirements.txt
+pytest
+mujoco
+cadquery
+trimesh
+manifold3d
+shapely
+scipy
+networkx
+vtk
+pillow
+reportlab

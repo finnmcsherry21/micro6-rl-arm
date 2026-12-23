@@ -1,0 +1,54 @@
+{
+ "note": "Edit with: python control/serial_bridge.py PORT calibrate. sign: +1 if a longer pulse turns the joint in the URDF positive direction. min_us/max_us start narrow (+-72 deg) on purpose; widen after calibration.",
+ "calibrated": false,
+ "joints": [
+  {
+   "name": "J1",
+   "sign": 1,
+   "center_us": 1500,
+   "us_per_rad": 636.62,
+   "min_us": 700,
+   "max_us": 2300
+  },
+  {
+   "name": "J2",
+   "sign": 1,
+   "center_us": 1500,
+   "us_per_rad": 636.62,
+   "min_us": 700,
+   "max_us": 2300
+  },
+  {
+   "name": "J3",
+   "sign": 1,
+   "center_us": 1500,
+   "us_per_rad": 636.62,
+   "min_us": 700,
+   "max_us": 2300
+  },
+  {
+   "name": "J4",
+   "sign": 1,
+   "center_us": 1500,
+   "us_per_rad": 636.62,
+   "min_us": 700,
+   "max_us": 2300
+  },
+  {
+   "name": "J5",
+   "sign": 1,
+   "center_us": 1500,
+   "us_per_rad": 636.62,
+   "min_us": 700,
+   "max_us": 2300
+  },
+  {
+   "name": "J6",
+   "sign": 1,
+   "center_us": 1500,
+   "us_per_rad": 636.62,
+   "min_us": 700,
+   "max_us": 2300
+  }
+ ]
+}

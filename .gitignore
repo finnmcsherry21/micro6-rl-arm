@@ -1,0 +1,7 @@
+build_cache/
+__pycache__/
+.pytest_cache/
+runs/
+*.gcode
+.venv*/
+MUJOCO_LOG.TXT

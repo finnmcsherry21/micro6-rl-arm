@@ -1,0 +1,84 @@
+# Assembly guide
+
+The illustrated version is [ASSEMBLY_GUIDE.pdf](ASSEMBLY_GUIDE.pdf). This page has the same steps in text.
+
+**Center all six servos to 90° before you screw any horn on.** Power one servo at a time and run `python control/serial_bridge.py PORT center`.
+
+"Front" is the side with the small notch in the turntable rim, opposite the housing's lead slot.
+
+## 1. Print the coupon first
+Open plate 2, keep the three coupon parts and print only those.
+- Drop the 6007 bearing into the ring. It stops at the step that fits: 62.3 at the top, then 62.2, 62.1 and 62.0 mm. The CAD uses 62.1.
+- Slide the plug into the bearing bore: 34.7, 34.8, 34.9, 35.0 mm. The CAD uses 34.9.
+- Test M3 inserts in the 4.0, 4.1 and 4.2 mm holes, and M2 inserts in the 3.0, 3.1 and 3.2 mm holes. The CAD uses 4.1 and 3.1.
+- Pass an MG996R and an MS18 body through their windows.
+
+If a fit is off, change `FIT` in `cad/model.py` and rerun `cad/generate_cad.py` and `cad/make_plates.py`.
+
+## 2. Inserts and nuts
+| Part | Fit |
+|---|---|
+| Base plate | 4× M3×6 in the posts, 4× M3×4 around them |
+| Base housing | 4× M3×6 in the top rim |
+| Turntable | 4× M2×4 in the hub end, 4× M3×4 in the top face |
+| Shoulder bracket, upper arm | 4× M3×6 and one M4 nut each |
+| Wrist bracket | 2× M2 nut from the side, one M3 nut |
+| Tool flange | 4× M2×4 |
+
+## 3. Base, 6007 bearing and J1 servo
+1. Put the J1 servo between the posts, lead through the tunnel. Fit 4× M3×12 with washers, then the horn.
+2. Slide the retainer over the turntable hub. Press the bearing on, pushing on the inner ring. Lock it with the hub keeper and 4× M2×6.
+3. Press the bearing into the housing, pushing on the outer ring. Fit the retainer with 4× M3×8.
+4. Lower the housing onto the plate with its slot over the lead. Fit 4× M3×8.
+5. Check that the turntable spins freely. Line its slots up with the horn holes and fit 4× M2×8 through the turntable into the horn.
+
+## 4. Shoulder bracket and J2 servo
+Bolt the bracket to the turntable with 4× M3×8. Seen from the front, its closed wall is on the left. Slide the servo in sideways with the shaft at the top. Fit 4× M3×12 with washers, then the horn.
+
+## 5. Upper arm and J3 servo
+Slide the arm down over the J2 servo. Push an M4 bush through the plain ear and tighten an M4×14 fully: the arm turns on the bush. Fit 4× M2×8 into the horn. Mount the J3 servo the same way as J2.
+
+## 6. Forearm and J4 servo
+Join the forearm to J3 exactly as in step 5. Thread the J4 lead through the deck, drop the servo in and fit 2× M2×12 with nuts below. Fit the horn.
+
+## 7. Wrist, J5 and J6
+1. Screw the wrist bracket to the J4 horn with 2× M2×6 and the horn's centre screw.
+2. Slide the J5 servo in. Fit 2× M2×12, then the horn.
+3. Slide the tool bracket over J5. Fit the M3 bush, the M3×12 pivot and 2× M2×6 into the horn.
+4. Drop J6 in from above with 2× M2×12 and nuts. Fit the horn, the tool flange (2× M2×6) and the pointer (4× M2×6).
+5. Leave a loose loop of lead at every joint and turn each joint by hand through its range.
+
+## 8. Wiring
+| Signal | J1 | J2 | J3 | J4 | J5 | J6 | E-stop to GND |
+|---|---|---|---|---|---|---|---|
+| ESP32 GPIO | 13 | 25 | 26 | 27 | 32 | 33 | 4 |
+| Mega 2560 pin | 2 | 3 | 5 | 6 | 7 | 8 | 22 |
+
+- Battery + goes through the 5 A fuse, then splits to four LM2596 boards. Battery − splits the same way.
+- J1, J2 and J3 each get their own LM2596 at 5.8 V. J4, J5 and J6 share one at 5.2 V.
+- Set every output with the multimeter before connecting a servo.
+- Put a 1000 µF capacitor on each output, stripe to GND.
+- Join converter GND to ESP32 GND. Power the ESP32 from the laptop's USB only.
+- Do not use the bare-lead mains cord.
+
+## 9. First power-up
+1. Flash `firmware/esp32_micro6` (board: DOIT ESP32 DEVKIT V1).
+2. Clamp the base and hold the arm straight up. The first pulse makes the servos jump to centre.
+3. Run `python control/serial_bridge.py PORT home` and press the button. The arm must go limp.
+4. Run `python control/serial_bridge.py PORT calibrate` and set 0°, scale and end stops for each joint.
+5. Run `python control/serial_bridge.py PORT demo`.
+
+## Pages
+![Page 1](pages/page-01.png)
+![Page 2](pages/page-02.png)
+![Page 3](pages/page-03.png)
+![Page 4](pages/page-04.png)
+![Page 5](pages/page-05.png)
+![Page 6](pages/page-06.png)
+![Page 7](pages/page-07.png)
+![Page 8](pages/page-08.png)
+![Page 9](pages/page-09.png)
+![Page 10](pages/page-10.png)
+![Page 11](pages/page-11.png)
+![Page 12](pages/page-12.png)
+![Page 13](pages/page-13.png)

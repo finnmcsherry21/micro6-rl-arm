@@ -1,0 +1,98 @@
+<?xml version="1.0"?>
+<!-- Generated from CAD by urdf/generate_urdf.py. Zero pose: arm straight up. -->
+<robot name="micro6_rl_arm">
+  <mujoco><compiler meshdir="meshes" strippath="true" balanceinertia="true" discardvisual="false" fusestatic="false"/></mujoco>
+  <material name="charcoal"><color rgba="0.24 0.25 0.28 1"/></material>
+  <material name="amber"><color rgba="0.98 0.58 0.08 1"/></material>
+  <material name="servo"><color rgba="0.10 0.20 0.45 1"/></material>
+  <link name="base_link">
+    <inertial><origin xyz="-0.001546 0.000001 0.036127" rpy="0 0 0"/><mass value="0.39258"/><inertia ixx="4.1547e-04" ixy="-2.0573e-08" ixz="-7.3716e-06" iyy="5.2308e-04" iyz="9.4532e-09" izz="5.2733e-04"/></inertial>
+    <visual><geometry><mesh filename="meshes/base_link_print.stl"/></geometry><material name="charcoal"/></visual>
+    <visual><geometry><mesh filename="meshes/base_link_accent.stl"/></geometry><material name="amber"/></visual>
+    <visual><geometry><mesh filename="meshes/base_link_hardware.stl"/></geometry><material name="servo"/></visual>
+    <collision><origin xyz="0 0 0.003" rpy="0 0 0"/><geometry><box size="0.160 0.108 0.006"/></geometry></collision>
+    <collision><origin xyz="0 0 0.03575" rpy="0 0 0"/><geometry><cylinder radius="0.044" length="0.0595"/></geometry></collision>
+  </link>
+  <link name="link1">
+    <inertial><origin xyz="0.000002 -0.002486 0.019602" rpy="0 0 0"/><mass value="0.11693"/><inertia ixx="9.4568e-05" ixy="4.2230e-09" ixz="-4.9667e-09" iyy="7.8307e-05" iyz="5.3753e-06" izz="3.3243e-05"/></inertial>
+    <visual><geometry><mesh filename="meshes/link1_print.stl"/></geometry><material name="charcoal"/></visual>
+    <visual><geometry><mesh filename="meshes/link1_accent.stl"/></geometry><material name="amber"/></visual>
+    <visual><geometry><mesh filename="meshes/link1_hardware.stl"/></geometry><material name="servo"/></visual>
+    <collision><origin xyz="0 -0.0015 0.033" rpy="0 0 0"/><geometry><box size="0.024 0.056 0.058"/></geometry></collision>
+  </link>
+  <link name="link2">
+    <inertial><origin xyz="0.000007 -0.002650 0.079376" rpy="0 0 0"/><mass value="0.10850"/><inertia ixx="1.7363e-04" ixy="3.3677e-09" ixz="1.4344e-08" iyy="1.5073e-04" iyz="1.2713e-05" izz="3.1474e-05"/></inertial>
+    <visual><geometry><mesh filename="meshes/link2_print.stl"/></geometry><material name="charcoal"/></visual>
+    <visual><geometry><mesh filename="meshes/link2_accent.stl"/></geometry><material name="amber"/></visual>
+    <visual><geometry><mesh filename="meshes/link2_hardware.stl"/></geometry><material name="servo"/></visual>
+    <collision><origin xyz="0 -0.0005 0.016" rpy="0 0 0"/><geometry><box size="0.024 0.061 0.030"/></geometry></collision>
+    <collision><origin xyz="0 -0.009 0.079" rpy="0 0 0"/><geometry><box size="0.024 0.034 0.096"/></geometry></collision>
+  </link>
+  <link name="link3">
+    <inertial><origin xyz="0.000014 0.001746 0.024322" rpy="0 0 0"/><mass value="0.02798"/><inertia ixx="2.0170e-05" ixy="-9.9130e-10" ixz="-1.3013e-09" iyy="9.0301e-06" iyz="2.8396e-06" izz="1.3226e-05"/></inertial>
+    <visual><geometry><mesh filename="meshes/link3_print.stl"/></geometry><material name="charcoal"/></visual>
+    <visual><geometry><mesh filename="meshes/link3_hardware.stl"/></geometry><material name="servo"/></visual>
+    <collision><origin xyz="0 -0.0005 0.020" rpy="0 0 0"/><geometry><box size="0.024 0.061 0.040"/></geometry></collision>
+  </link>
+  <link name="link4">
+    <inertial><origin xyz="0.000023 -0.011596 0.027592" rpy="0 0 0"/><mass value="0.02374"/><inertia ixx="8.2463e-06" ixy="2.0135e-09" ixz="1.5673e-10" iyy="6.5961e-06" iyz="6.0435e-07" izz="2.9022e-06"/></inertial>
+    <visual><geometry><mesh filename="meshes/link4_print.stl"/></geometry><material name="charcoal"/></visual>
+    <visual><geometry><mesh filename="meshes/link4_accent.stl"/></geometry><material name="amber"/></visual>
+    <visual><geometry><mesh filename="meshes/link4_hardware.stl"/></geometry><material name="servo"/></visual>
+    <collision><origin xyz="0 -0.006 0.027" rpy="0 0 0"/><geometry><box size="0.022 0.036 0.052"/></geometry></collision>
+  </link>
+  <link name="link5">
+    <inertial><origin xyz="0.000011 -0.004522 0.022437" rpy="0 0 0"/><mass value="0.01922"/><inertia ixx="7.1126e-06" ixy="1.0953e-09" ixz="1.4140e-09" iyy="3.7691e-06" iyz="4.1574e-07" izz="4.2231e-06"/></inertial>
+    <visual><geometry><mesh filename="meshes/link5_print.stl"/></geometry><material name="charcoal"/></visual>
+    <visual><geometry><mesh filename="meshes/link5_hardware.stl"/></geometry><material name="servo"/></visual>
+    <collision><origin xyz="0 -0.0065 0.016" rpy="0 0 0"/><geometry><box size="0.020 0.044 0.034"/></geometry></collision>
+  </link>
+  <link name="link6">
+    <inertial><origin xyz="-0.000000 0.000000 0.005066" rpy="0 0 0"/><mass value="0.00659"/><inertia ixx="3.8344e-07" ixy="-5.9455e-13" ixz="3.5668e-11" iyy="3.4609e-07" iyz="-2.4792e-12" izz="4.1770e-07"/></inertial>
+    <visual><geometry><mesh filename="meshes/link6_print.stl"/></geometry><material name="charcoal"/></visual>
+    <visual><geometry><mesh filename="meshes/link6_accent.stl"/></geometry><material name="amber"/></visual>
+    <visual><geometry><mesh filename="meshes/link6_hardware.stl"/></geometry><material name="servo"/></visual>
+    <collision><origin xyz="0 0 0.00375" rpy="0 0 0"/><geometry><cylinder radius="0.012" length="0.0075"/></geometry></collision>
+    <collision><origin xyz="0 0 0.01875" rpy="0 0 0"/><geometry><cylinder radius="0.004" length="0.0225"/></geometry></collision>
+  </link>
+  <joint name="J1" type="revolute">
+    <parent link="base_link"/><child link="link1"/>
+    <origin xyz="0 0 0.071" rpy="0 0 0"/><axis xyz="0 0 1"/>
+    <limit lower="-1.570796" upper="1.570796" effort="0.65" velocity="5.0"/>
+    <dynamics damping="0.02" friction="0.03"/>
+  </joint>
+  <joint name="J2" type="revolute">
+    <parent link="link1"/><child link="link2"/>
+    <origin xyz="0 0 0.044" rpy="0 0 0"/><axis xyz="0 1 0"/>
+    <limit lower="-1.308997" upper="1.308997" effort="0.65" velocity="5.0"/>
+    <dynamics damping="0.02" friction="0.03"/>
+  </joint>
+  <joint name="J3" type="revolute">
+    <parent link="link2"/><child link="link3"/>
+    <origin xyz="0 0 0.11" rpy="0 0 0"/><axis xyz="0 1 0"/>
+    <limit lower="-1.570796" upper="1.570796" effort="0.65" velocity="5.0"/>
+    <dynamics damping="0.02" friction="0.03"/>
+  </joint>
+  <joint name="J4" type="revolute">
+    <parent link="link3"/><child link="link4"/>
+    <origin xyz="0 0 0.055" rpy="0 0 0"/><axis xyz="0 0 1"/>
+    <limit lower="-1.570796" upper="1.570796" effort="0.1" velocity="8.0"/>
+    <dynamics damping="0.003" friction="0.005"/>
+  </joint>
+  <joint name="J5" type="revolute">
+    <parent link="link4"/><child link="link5"/>
+    <origin xyz="0 0 0.04" rpy="0 0 0"/><axis xyz="0 1 0"/>
+    <limit lower="-1.483530" upper="1.483530" effort="0.1" velocity="8.0"/>
+    <dynamics damping="0.003" friction="0.005"/>
+  </joint>
+  <joint name="J6" type="revolute">
+    <parent link="link5"/><child link="link6"/>
+    <origin xyz="0 0 0.048" rpy="0 0 0"/><axis xyz="0 0 1"/>
+    <limit lower="-1.570796" upper="1.570796" effort="0.1" velocity="8.0"/>
+    <dynamics damping="0.003" friction="0.005"/>
+  </joint>
+  <link name="tool0"/>
+  <joint name="tool0_fixed" type="fixed"><parent link="link6"/><child link="tool0"/><origin xyz="0 0 0.005" rpy="0 0 0"/></joint>
+  <link name="tcp"/>
+  <joint name="tcp_fixed" type="fixed"><parent link="link6"/><child link="tcp"/><origin xyz="0 0 0.03" rpy="0 0 0"/></joint>
+</robot>
