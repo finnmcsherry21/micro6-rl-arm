@@ -21,7 +21,7 @@ def end():
     if page[0] > 1: T(PW/2, 26, str(page[0]), 10, True, "c")
     c.showPage()
 def step(n, title):
-    T(40, PH-86, str(n), 58, True); T(92 if n < 10 else 120, PH-68, title, 19, True)
+    T(40, PH-86, str(n), 58, True); T(92 if n < 10 else 134, PH-68, title, 19, True)
 def box(x, y, w, h, r=10, lw=1.4, fill=None):
     c.setLineWidth(lw); c.setStrokeGray(0)
     if fill is not None: c.setFillGray(fill)
@@ -62,8 +62,8 @@ def by_z(names, lo, hi): return [n for n in names if lo <= ctr(n)[2] <= hi]
 
 # ------------------------------------------------------------------ 1 cover
 T(PW/2, PH-104, "MICRO6-RL", 62, True, "c"); T(PW/2, PH-132, "6-axis desktop arm for reinforcement learning", 14, a="c")
-Art([(n, O) for n in ALL], (56, 170, 500, 470), (0, 0, 196), (.75, -1, .38), 425)
-for i, (a, b) in enumerate((("11 h 50 min", "print time (estimate)"), ("3 to 4 h", "build time (estimate)"), ("330 g", "PLA, 2 plates"), ("1", "person"))):
+Art([(n, O) for n in ALL], (56, 170, 500, 470), (0, 0, 212), (.75, -1, .38), 460)
+for i, (a, b) in enumerate((("12 h 15 min", "print time (estimate)"), ("3 to 4 h", "build time (estimate)"), ("340 g", "PLA, 2 plates"), ("1", "person"))):
     x = 40+i*135; box(x, 74, 126, 62); T(x+63, 109, a, 15, True, "c"); T(x+63, 88, b, 8.6, a="c")
 end()
 
@@ -83,7 +83,7 @@ for i, a in enumerate((("Hex keys", "1.5, 2.5, 3 mm", hexkey), ("Soldering iron"
                        ("Tweezers", "to hold M2 nuts", twz), ("Multimeter", "to set each LM2596", mm), ("Wire stripper", "", cut), ("2 clamps", "base to the desk", clamp))): icon(i, *a)
 box(40, 96, 532, 290, 12, 3)
 c.setFillGray(0); q = c.beginPath(); q.moveTo(64, 318); q.lineTo(92, 366); q.lineTo(120, 318); q.close(); c.drawPath(q, fill=1); T(92, 325, "!", 28, True, "c", 1)
-T(134, 344, "CENTER ALL 6 SERVOS TO 90° FIRST", 18, True); T(134, 324, "Do this before you screw any horn on.", 12)
+T(134, 344, "CENTER ALL 7 SERVOS TO 90° FIRST", 18, True); T(134, 324, "Do this before you screw any horn on.", 12)
 para(64, 292, ["*1.  Power one servo at a time and run:   python control/serial_bridge.py PORT center",
   "*2.  Fit the horn while the servo holds 1500 us. Then cut power.", "",
   "•  Clamp the base before any motion. It can walk or tip when the arm stops fast.",
@@ -96,12 +96,12 @@ end()
 
 # ------------------------------------------------------------------ 3 parts
 T(40, PH-62, "Printed parts", 22, True); P = MAN["parts"]
-G = [("base_plate", 1), ("base_housing", 1), ("bearing_retainer", 1), ("hub_keeper", 1), ("turntable", 1), ("shoulder_bracket", 1), ("upper_arm", 1), ("forearm", 1), ("wrist_bracket", 1), ("tool_bracket", 1), ("tool_flange", 1), ("pointer", 1), ("idler_bush_m4_J2", 2), ("idler_bush_m3_J5", 1), ("coupon_insert_and_servo", 1)]
-NM = {"idler_bush_m4_J2": "bush M4", "idler_bush_m3_J5": "bush M3", "coupon_insert_and_servo": "test coupon (3 pcs)"}
+G = [("base_plate", 1), ("base_housing", 1), ("bearing_retainer", 1), ("hub_keeper", 1), ("turntable", 1), ("shoulder_bracket", 1), ("upper_arm", 1), ("forearm", 1), ("wrist_bracket", 1), ("tool_bracket", 1), ("tool_flange", 1), ("idler_bush_m4_J2", 2), ("idler_bush_m3_J5", 2), ("gripper_palm", 1), ("gripper_finger_drive", 1), ("gripper_finger_idler", 1), ("coupon_insert_and_servo", 1)]
+NM = {"idler_bush_m4_J2": "bush M4", "idler_bush_m3_J5": "bush M3", "gripper_finger_drive": "drive finger", "gripper_finger_idler": "idler finger", "coupon_insert_and_servo": "coupon (3 pcs)"}
 for i, (n, q_) in enumerate(G):
-    x = 40+(i % 5)*107; y = PH-174-(i//5)*106; box(x, y, 103, 101, 7, .9); e = np.array(P[n]["bbox"])
-    Art([(n, O)], (x+6, y+19, 91, 66), e/2, (.7, -1, .9), max(np.hypot(e[0], e[1])*.80, e[2]*1.6), px=3.4, raw=True)
-    T(x+51, y+8, NM.get(n, n.replace("_", " ")), 7.8, True, "c"); T(x+8, y+86, f"{q_}×", 12, True)
+    x = 40+(i % 6)*89.2; y = PH-174-(i//6)*106; box(x, y, 85, 101, 7, .9); e = np.array(P[n]["bbox"])
+    Art([(n, O)], (x+4, y+19, 77, 66), e/2, (.7, -1, .9), max(np.hypot(e[0], e[1])*.94, e[2]*1.6), px=3.4, raw=True)
+    T(x+42, y+8, NM.get(n, n.replace("_", " ")), 7.4, True, "c"); T(x+8, y+86, f"{q_}×", 12, True)
 T(40, 374, "Hardware", 22, True)
 def sk(L, d):       # socket screw icon
     c.setLineWidth(1.2); c.setFillGray(1); c.rect(-L/2-d*.9, -d*.85, d*.95, d*1.7, fill=1); c.rect(-L/2, -d/2, L, d, fill=1)
@@ -112,18 +112,18 @@ def nut(r):
     c.setLineWidth(1.4); k = c.beginPath(); [(k.moveTo if a == 0 else k.lineTo)(r*np.cos(a*np.pi/3), r*np.sin(a*np.pi/3)) for a in range(6)]; k.close(); c.drawPath(k); c.circle(0, 0, r*.5)
 def wash(r): c.setLineWidth(1.4); c.circle(0, 0, r); c.circle(0, 0, r*.48)
 def ring(): c.setLineWidth(1.6); c.circle(0, 0, 18); c.circle(0, 0, 15); c.circle(0, 0, 11.5); c.circle(0, 0, 9); [c.circle(13.2*np.cos(a*.785), 13.2*np.sin(a*.785), 1.6) for a in range(8)]
-S = MAN["screws"]; H = [(S["M2x6"], "M2×6", lambda: sk(12, 5)), (S["M2x8"], "M2×8", lambda: sk(16, 5)), (S["M2x12"], "M2×12", lambda: sk(24, 5)), (S["M3x8"], "M3×8", lambda: sk(18, 8)), (S["M3x12"], "M3×12", lambda: sk(26, 8)), (S["M4x14"], "M4×14", lambda: sk(30, 11)),
-  (8, "M2×4 insert", lambda: ins(12, 9)), (8, "M3×4 insert", lambda: ins(12, 12)), (16, "M3×6 insert", lambda: ins(18, 12)), (6, "M2 nut", lambda: nut(7)), (1, "M3 nut", lambda: nut(9)), (2, "M4 nut", lambda: nut(12)),
-  (12, "M3 washer", lambda: wash(9)), (1, "6007 bearing", ring), (3, "MG996R + horn", "J1_MG996R"), (3, "MS18 + horn", "J4_MS18"), (1, "ESP32 DevKit", None), (4, "LM2596", None)]
+S = MAN["screws"]; H = [(S["M2x4"], "M2×4", lambda: sk(8, 5)), (S["M2x6"], "M2×6", lambda: sk(12, 5)), (S["M2x8"], "M2×8", lambda: sk(16, 5)), (S["M2x12"], "M2×12", lambda: sk(24, 5)), (S["M3x8"], "M3×8", lambda: sk(18, 8)), (S["M3x12"], "M3×12", lambda: sk(26, 8)), (S["M4x14"], "M4×14", lambda: sk(30, 11)),
+  (8, "M2×4 insert", lambda: ins(12, 9)), (8, "M3×4 insert", lambda: ins(12, 12)), (17, "M3×6 insert", lambda: ins(18, 12)), (8, "M2 nut", lambda: nut(7)), (1, "M3 nut", lambda: nut(9)), (2, "M4 nut", lambda: nut(12)),
+  (12, "M3 washer", lambda: wash(9)), (1, "6007 bearing", ring), (3, "MG996R + horn", "J1_MG996R"), (4, "MS18 + horn", "J4_MS18"), (1, "ESP32 DevKit", None), (5, "LM2596", None)]
 def chip(w, h): c.setLineWidth(1.4); c.rect(-w/2, -h/2, w, h); c.rect(-w/5, -h/4, w*.4, h/2); [c.line(-w/2+3+k*(w-6)/7, s_*h/2, -w/2+3+k*(w-6)/7, s_*(h/2+3)) for k in range(8) for s_ in (-1, 1)]
 for i, (q_, n, d) in enumerate(H):
-    x = 40+(i % 6)*89.2; y = 262-(i//6)*98; box(x, y, 85, 92, 7, .9)
+    x = 40+(i % 7)*76.4; y = 262-(i//7)*98; box(x, y, 72.5, 92, 7, .9)
     if isinstance(d, str):
-        m = ctr(d); Art([(d, O), (d+"_horn", O)], (x+8, y+20, 70, 58), m+[0, 0, 4], (.7, -1, .5), 62 if "MG" in d else 38, px=3)
+        m = ctr(d); Art([(d, O), (d+"_horn", O)], (x+3, y+20, 66, 56), m+[0, 0, 4], (.7, -1, .5), 62 if "MG" in d else 38, px=3)
     else:
-        c.saveState(); c.translate(x+44, y+44); (d or (lambda: chip(48, 22) if "ESP" in n else chip(36, 20)))(); c.restoreState()
-    T(x+42, y+8, n, 7.8, True, "c"); T(x+7, y+76, f"{q_}×", 12, True)
-T(40, 48, "Also: 5 A blade fuse + holder, 4× 1000 µF capacitor, tactile button, lever connectors, Dupont wires, breadboard.", 8.6)
+        c.saveState(); c.translate(x+37, y+44); (d or (lambda: chip(48, 22) if "ESP" in n else chip(36, 20)))(); c.restoreState()
+    T(x+36, y+8, n, 7.2, True, "c"); T(x+7, y+76, f"{q_}×", 12, True)
+T(40, 48, "Also: 5 A blade fuse + holder, 5× 1000 µF capacitor, tactile button, lever connectors, Dupont wires, breadboard.", 8.6)
 end()
 
 # ----------------------------------------------------------------- 4 coupon
@@ -153,7 +153,9 @@ cell(1, "Base housing", "base_housing", (.6, -1, .9), (0, 0, 1), 118, [("4× M3�
 cell(2, "Turntable, both faces", "turntable", (.5, -1, -.75), (0, 0, 1), 80, [("4× M2×4", (9.9, -9.9, 48.6), 10, 12), ("4× M3×4 (top face)", (32, 0, 71), 251, 158)])
 cell(3, "Shoulder bracket + upper arm", "upper_arm", (.75, 1, .35), (0, 0, 1), 170, [("4× M3×6 each", (5, 7.4, Z["link3"]-34.9), 251, 60), ("M4 nut each", (0, -20, Z["link3"]), 10, 150)])
 cell(4, "Wrist bracket", "wrist_bracket", (.95, 1, .35), (0, 0, 1), 66, [("2× M2 nut (slide in)", (11, -11, Z["link5"]-19.1), 10, 12), ("M3 nut", (0, -20, Z["link5"]), 10, 150)])
-cell(5, "Tool flange", "tool_flange", (.5, -1, 1.1), (0, 0, 1), 34, [("4× M2×4", (6, -6, Z["link6"]+5), 251, 150)])
+x = 311; y = 68; box(x, y, 261, 198, 9, 1); T(x+10, y+181, "Tool flange + gripper palm", 11, True)
+A = Art([("tool_flange", O)], (x+4, y+4, 112, 165), (0, 0, Z["link6"]+2.5), (.5, -1, 1.1), 40); tag(x+10, y+150, "4× M2×4", 8.6, "l", A((-6, 6, Z["link6"]+5)))
+A = Art([("gripper_palm", O)], (x+112, y+4, 145, 165), (-3, -4, Z["link6"]+17), (.5, 1, .7), 58); tag(x+251, y+150, "1× M3×6", 8.6, "r", A((MAN["grip"]["x"], -.7, MAN["grip"]["z"])))
 end()
 
 # --------------------------------------------------------- 6 base 3a, 3b
@@ -217,15 +219,28 @@ A = Art([("forearm", O), ("J4_MS18", O), ("J4_MS18_horn", O), ("wrist_bracket", 
 tag(46, 650, "A", 14, "l"); arrow(A((-14, -20, 306)), A((-14, -20, 290))); arrow(A((34, -8, 345)), A((16, -8, 345)))
 tag(296, 380, "2× M2×6", 9, "r", A(ctr(w1[1])+[0, 0, 60])); tag(296, 640, "2× M2×12", 9, "r", A(ctr(f5[1])+[44, 22, 26]))
 b6 = ["wrist_bracket", "J5_MS18", "J5_MS18_horn"]+f5
-A = Art([(n, O) for n in b6]+[("tool_bracket", (0, 0, 30), 1), ("idler_bush_m3_J5", (0, -20, 0), 1), ("J6_MS18", (0, 0, 58), 1), ("J6_MS18_horn", (0, 0, 66), 1), ("tool_flange", (0, 0, 76), 1), ("pointer", (0, 0, 98), 1)]+[(n, (0, -36, 0)) for n in p5]+[(n, (0, 20, 0)) for n in h5]+[(n, (0, 0, 72)) for n in f6]+[(n, (0, 0, 92)) for n in h6]+[(n, (0, 0, 116)) for n in ptr], (306, 150, 268, 525), (0, 0, 392), (.85, -1, .30), 262)
+A = Art([(n, O) for n in b6]+[("tool_bracket", (0, 0, 30), 1), ("idler_bush_m3_J5", (0, -20, 0), 1), ("J6_MS18", (0, 0, 58), 1), ("J6_MS18_horn", (0, 0, 66), 1), ("tool_flange", (0, 0, 76), 1)]+[(n, (0, -36, 0)) for n in p5]+[(n, (0, 20, 0)) for n in h5]+[(n, (0, 0, 72)) for n in f6]+[(n, (0, 0, 92)) for n in h6], (306, 150, 268, 525), (0, 0, 380), (.85, -1, .30), 238)
 tag(312, 650, "B", 14, "l"); arrow(A((-16, -26, 365)), A((-16, -26, 340)))
-tag(568, 625, "4× M2×6", 9, "r", A(ctr(ptr[1])+[0, 0, 118])); tag(568, 525, "2× M2×6", 9, "r", A(ctr(h6[1])+[0, 0, 93])); tag(568, 470, "2× M2×12 + nut", 9, "r", A(ctr(f6[1])+[0, 0, 74])); tag(312, 215, "bush, M3×12", 9, "l", A((0, -52, z5))); tag(568, 250, "2× M2×6", 9, "r", A(ctr(h5[0])+[0, 22, 0]))
-para(44, 300, ["*A", "Screw the wrist bracket to the J4 horn.", "Drive straight down past the open side.", "Then slide the J5 servo in.", "", "*B", "Slide the tool bracket over J5.", "Add the bush, M3×12 and horn screws.", "Drop in J6 from above, then the flange", "and the pointer."], 9.6, 15.5)
+tag(568, 610, "2× M2×6", 9, "r", A(ctr(h6[1])+[0, 0, 93])); tag(568, 470, "2× M2×12 + nut", 9, "r", A(ctr(f6[1])+[0, 0, 74])); tag(312, 215, "bush, M3×12", 9, "l", A((0, -52, z5))); tag(568, 250, "2× M2×6", 9, "r", A(ctr(h5[0])+[0, 22, 0]))
+para(44, 300, ["*A", "Screw the wrist bracket to the J4 horn.", "Drive straight down past the open side.", "Then slide the J5 servo in.", "", "*B", "Slide the tool bracket over J5.", "Add the bush, M3×12 and horn screws.", "Drop in J6 from above, then the flange."], 9.6, 15.5)
 para(48, 104, ["Leave a loose loop of lead at every joint. Extend leads with male-female Dupont wires.", "Turn each joint gently by hand through its full range. Nothing may rub or pull."], 10, 17)
 end()
 
-# -------------------------------------------------------------- 12 wiring
-step(8, "Wiring")
+# ------------------------------------------------------------- 12 gripper
+step(8, "Gripper")
+GX, GZ = MAN["grip"]["x"], MAN["grip"]["z"]; gs = screws("M2x8", "link6"); g4 = screws("M2x4", "link6"); g3 = screws("M3x12", "link6")
+FR = (.42, 1, .42)
+A = Art([("tool_bracket", O), ("J6_MS18", O), ("J6_MS18_horn", O), ("tool_flange", O), ("gripper_palm", (0, 0, 24), 1), ("GRIP_MS18", (0, -44, 24), 1)]+[(n, (0, 0, 46)) for n in ptr]+[(n, (0, 20, 24)) for n in gs], (40, 385, 300, 295), (0, -8, 383), FR, 128)
+tag(46, 655, "A", 14, "l"); arrow(A((-20, 4, 398)), A((-20, 4, 378)))
+tag(334, 655, "4× M2×6", 9.5, "r", A(ctr(ptr[2])+[0, 0, 48])); tag(334, 440, "2× M2×8, nuts behind", 9.5, "r", A(ctr(gs[0])+[0, 22, 24])); tag(46, 560, "MS18", 9.5, "l", A((8, -56, GZ+28)))
+para(352, 640, ["*A", "Screw the palm to the tool flange first.", "The insert in the palm faces you.", "Push the servo in from behind.", "The shaft ends up opposite the insert.", "Fit 2 screws with nuts on the back.", "", "Center the servo: plug it into the J6 pin", "and run  serial_bridge.py PORT center", "", "Fit the double-arm horn upright,", "in line with the finger. Add its screw."], 9.4, 15.5)
+A = Art([("tool_flange", O), ("gripper_palm", O), ("GRIP_MS18", O), ("GRIP_MS18_horn", O), ("gripper_finger_drive", (0, 36, 0), 1), ("gripper_finger_idler", (0, 36, 0), 1), ("gripper_bush", (0, 58, 0), 1)]+[(n, (0, 74, 0)) for n in g3]+[(n, (0, 58, 0)) for n in g4]+[(n, O) for n in ptr+gs], (240, 60, 332, 320), (0, 24, 396), (.62, 1, .42), 120)
+tag(250, 350, "B", 14, "l"); tag(566, 350, "drive finger", 9.5, "r", A((-GX+4, 40, GZ+34))); tag(566, 72, "2× M2×4 into the horn", 9.5, "r", A(ctr(g4[0])+[0, 60, 0])); tag(250, 300, "idler finger", 9.5, "l", A((GX, 40, GZ+22))); tag(250, 72, "bush, then M3×12", 9.5, "l", A(ctr(g3[0])+[0, 76, 0]))
+para(44, 330, ["*B", "Hold both fingers with the tips together", "and the teeth meshed.", "Push them on as a pair.", "The horn drops into the slot in the", "drive finger.", "Tighten the bush: the idler finger", "must still swing freely.", "", "*Move the jaws by hand:", "tips touch when closed,", "about 50 mm apart when open."], 9.4, 15.5)
+end()
+
+# -------------------------------------------------------------- 13 wiring
+step(9, "Wiring")
 def blk(x, y, w, h, l, fill=1):
     box(x, y, w, h, 6, 1.4, fill)
     for i, (s_, z_, b_) in enumerate(l): T(x+w/2, y+h-13-i*12, s_, z_, b_, "c")
@@ -235,37 +250,37 @@ def dot(x, y, g=0): c.setFillGray(g); c.setStrokeGray(g); c.circle(x, y, 3, fill
 GN = .55
 blk(40, 588, 112, 54, [("Battery pack", 10, True), ("3S, 9-12.6 V, 5 A", 8.4, False), ("DC barrel lead", 8.4, False)]); blk(186, 606, 74, 36, [("5 A fuse", 10, True), ("at battery +", 8, False)])
 wire([(152, 624), (186, 624)])
-col = [("J1", "5.8 V"), ("J2", "5.8 V"), ("J3", "5.8 V"), ("J4-J6", "5.2 V")]
-wire([(260, 624), (556, 624), (556, 570), (64, 570)]); wire([(152, 598), (540, 598), (540, 556), (64, 556)], g=GN)
-T(300, 630, "+ 12 V", 8.6, True); T(300, 604, "GND", 8.6, True, col=.35); T(536, 610, "split with two 1:5 lever connectors", 7.8, a="r")
+col = [("J1", "5.8 V"), ("J2", "5.8 V"), ("J3", "5.8 V"), ("J4-J6", "5.2 V"), ("gripper", "5.2 V")]
+wire([(260, 624), (566, 624), (566, 570), (62, 570)]); wire([(152, 598), (556, 598), (556, 556), (62, 556)], g=GN)
+T(300, 630, "+ 12 V", 8.6, True); T(300, 604, "GND", 8.6, True, col=.35); T(536, 610, "one 1:5 lever connector each", 7.8, a="r")
 for i, (j, v) in enumerate(col):
-    x = 48+i*134; xp, xg = x+22, x+88
+    x = 44+i*107; xp, xg = x+15, x+77; m_ = (xp+xg)/2
     wire([(xp, 570), (xp, 520)]); dot(xp, 570); wire([(xg, 556), (xg, 520)], g=GN); dot(xg, 556, GN)
-    blk(x, 474, 110, 46, [("LM2596", 10.5, True), (f"set to {v}", 9.5, True)])
+    blk(x, 474, 92, 46, [("LM2596", 10.5, True), (f"set to {v}", 9.5, True)])
     wire([(xp, 474), (xp, 372)]); wire([(xg, 474), (xg, 372)], g=GN)
-    wire([(xp, 436), (x+48, 436)], 1.4); wire([(x+62, 436), (xg, 436)], 1.4, GN); c.setLineWidth(2.4); c.setStrokeGray(0); c.line(x+49, 427, x+49, 445); a_ = c.beginPath(); a_.arc(x+58, 425, x+76, 447, 130, 100); c.drawPath(a_)
-    dot(xp, 436); dot(xg, 436, GN); T(x+55, 450, "1000 µF", 7.6, True, "c"); T(x+42, 440, "+", 9, True, "c")
-    blk(x, 326, 110, 46, [("MG996R" if i < 3 else "3× MS18", 10.5, True), (j, 10.5, True)])
+    wire([(xp, 436), (m_-6, 436)], 1.4); wire([(m_+7, 436), (xg, 436)], 1.4, GN); c.setLineWidth(2.4); c.setStrokeGray(0); c.line(m_-5, 427, m_-5, 445); a_ = c.beginPath(); a_.arc(m_+3, 425, m_+21, 447, 130, 100); c.drawPath(a_)
+    dot(xp, 436); dot(xg, 436, GN); T(m_+2, 450, "1000 µF", 7.6, True, "c"); T(m_-13, 440, "+", 9, True, "c")
+    blk(x, 326, 92, 46, [("MG996R" if i < 3 else ("3× MS18" if i == 3 else "MS18"), 10.5, True), (j, 10.5, True)])
 blk(40, 176, 392, 70, [("", 6, False), ("ESP32 DevKit V1", 12, True), ("powered by USB from the laptop only", 8.6, False)])
 pins = [("GPIO13", 0), ("GPIO25", 1), ("GPIO26", 2)]
 for n_, i in pins:
-    x = 48+i*134+55; wire([(x, 326), (x, 246)], 1.6, 0, (3, 2)); T(x-5, 252, n_, 8.4, True, "r")
-wire([(505, 326), (505, 300), (410, 300), (410, 246)], 1.6, 0, (3, 2)); T(500, 288, "GPIO27 / 32 / 33", 8.4, True, "r")
-wire([(538, 326), (538, 212), (432, 212)], g=GN); T(534, 218, "GND to ESP32 GND", 8.4, True, "r", .3)
-blk(462, 150, 110, 40, [("E-stop button", 9.6, True), ("GPIO4 to GND", 8.6, False)]); wire([(462, 176), (432, 190)], 1.6, 0, (3, 2))
+    x = 44+i*107+46; wire([(x, 326), (x, 246)], 1.6, 0, (3, 2)); T(x-5, 252, n_, 8.4, True, "r")
+wire([(411, 326), (411, 246)], 1.6, 0, (3, 2)); T(406, 252, "27 / 32 / 33", 8.4, True, "r"); wire([(500, 326), (500, 232), (432, 232)], 1.6, 0, (3, 2)); T(494, 238, "GPIO19", 8.4, True, "r")
+wire([(546, 326), (546, 208), (432, 208)], g=GN); T(541, 214, "GND to ESP32 GND", 8.4, True, "r", .3)
+blk(462, 146, 110, 40, [("E-stop button", 9.6, True), ("GPIO4 to GND", 8.6, False)]); wire([(462, 176), (432, 190)], 1.6, 0, (3, 2))
 T(40, 158, "Solid black = +      grey = GND      dashed = signal", 8.6, True)
-para(40, 138, ["*1. Set every LM2596 with the multimeter BEFORE a servo is connected.", "2. Capacitor stripe goes to GND. Wrong way round, it can burst.", "3. Each MG996R gets its own LM2596: one can pull about 2.5 A when stalled, and a board gives 2 A continuous.",
+para(40, 138, ["*1. Set every LM2596 with the multimeter BEFORE a servo is connected.", "2. Capacitor stripe goes to GND. Wrong way round, it can burst.", "3. The gripper has its own LM2596, because a servo that is squeezing draws a lot of current. It uses all 5 boards.", "    The current firmware drives J1-J6 only. GPIO19 is reserved for the gripper until it is added.",
   "4. Dupont wire is thin. Use two in parallel and keep the power runs under 15 cm, or use thicker wire if you have it.", "5. If the LM2596 boards have bare pads, they need soldered leads."], 8.7, 14.5)
 end()
 
 # ------------------------------------------------------------- 13 power-up
-step(9, "First power-up")
-Art([(n, O) for n in ALL], (392, 330, 180, 340), (0, 0, 199), (.75, -1, .3), 425)
+step(10, "First power-up")
+Art([(n, O) for n in ALL], (392, 330, 180, 340), (0, 0, 214), (.75, -1, .3), 460)
 rows = [("1", "Flash", ["Open firmware/esp32_micro6 in the Arduino IDE.", "Board: DOIT ESP32 DEVKIT V1. Upload."]),
  ("2", "Clamp and lift", ["Clamp the base. Hold the arm straight up.", "The first pulse makes the servos jump to centre."]),
  ("3", "Test the E-stop", ["Battery in. Run:  serial_bridge.py PORT home", "Press the button. The arm must go limp."]),
  ("4", "Calibrate", ["Run:  serial_bridge.py PORT calibrate", "Set 0°, scale and end stops for each joint.", "Some MG996R servos only turn about 120°."]),
- ("5", "Move", ["Run:  serial_bridge.py PORT demo", "It visits four points, slowly."]),
+ ("5", "Move", ["Run:  serial_bridge.py PORT demo", "The six joints visit four points. The jaws do not move yet."]),
  ("6", "Train and run (later)", ["python rl/train.py --algo ppo --steps 3000000 --envs 8", "python rl/eval.py runs/NAME/policy.zip", "Real arm: add  --port PORT"])]
 y = PH-122
 for n, t, l in rows:

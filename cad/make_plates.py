@@ -7,7 +7,7 @@ S = os.path.join(ROOT, "print/stl"); BED, EDGE, GAP, H = 256, 6, 5, 1.0
 PLATES = {
  "plate1_base_and_upper_arm": ["base_plate", "base_housing", "upper_arm"],
  "plate2_coupon_turret_and_wrist": ["coupon_bearing_ring", "coupon_hub_plug", "coupon_insert_and_servo", "turntable", "shoulder_bracket", "forearm",
-   "wrist_bracket", "tool_bracket", "bearing_retainer", "hub_keeper", "tool_flange", "pointer",
+   "wrist_bracket", "tool_bracket", "bearing_retainer", "hub_keeper", "tool_flange", "gripper_palm", "gripper_finger_drive", "gripper_finger_idler", "gripper_bush",
    "idler_bush_m4_J2", "idler_bush_m4_J3", "idler_bush_m3_J5"]}
 
 def mask(m, pad):

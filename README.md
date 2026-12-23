@@ -1,26 +1,27 @@
 # Micro6-RL
 
-A small 6-axis servo arm for trying out reinforcement learning. It is 3D printed in PLA on two plates and uses only parts already on hand: **$0.00 of parts to buy**.
+A small 6-axis servo arm with a two-finger gripper, for trying out reinforcement learning. It is 3D printed in PLA on two plates and uses only parts already on hand: **$0.00 of parts to buy**.
 
 ![Micro6-RL](renders/assembly_iso.png)
 
 | | |
 |---|---|
 | Joints | 6: base yaw, shoulder, elbow, wrist roll, wrist pitch, tool roll |
-| Servos | 3× MG996R (J1 to J3), 3× MS18 (J4 to J6) |
-| Reach | 258 mm from shoulder to tool face, 283 mm to the pointer tip |
-| Mass | about 0.70 kg in total, 0.30 kg moving |
-| Payload | about 14 g at full stretch |
-| Print | 2 plates, 331 g of PLA, about 11 h 50 min (estimate), no supports |
+| Servos | 3× MG996R (J1 to J3), 4× MS18 (J4 to J6 and the gripper) |
+| Gripper | two geared fingers on one servo, jaws open 0 to about 50 mm, about 24 g |
+| Reach | 307 mm from the shoulder to the grip point |
+| Mass | about 0.72 kg in total, 0.32 kg moving |
+| Payload | about 15 g at full stretch (2.0× margin at the shoulder) |
+| Print | 2 plates, 339 g of PLA, about 12 h 15 min (estimate), no supports |
 | Controller | ESP32 DevKit V1, or an Arduino Mega 2560 |
 
-**Status:** designed and checked in software. It has not been printed or run yet. Print the fit coupon first.
+**Status:** designed and checked in software. It has not been printed or run yet. Print the fit coupon first. The firmware drives the six arm joints only; **the gripper is not driven yet**.
 
 ## Files
 
 | What | Where |
 |---|---|
-| Assembly guide (13 pages, illustrated) | [docs/ASSEMBLY_GUIDE.pdf](docs/ASSEMBLY_GUIDE.pdf), [text version](docs/ASSEMBLY_GUIDE.md) |
+| Assembly guide (14 pages, illustrated) | [docs/ASSEMBLY_GUIDE.pdf](docs/ASSEMBLY_GUIDE.pdf), [text version](docs/ASSEMBLY_GUIDE.md) |
 | Print plates (3MF) | [plate 1](print/plate1_base_and_upper_arm.3mf), [plate 2](print/plate2_coupon_turret_and_wrist.3mf), [single STLs](print/stl) |
 | STEP assembly and parts | [cad/micro6_arm_assembly.step](cad/micro6_arm_assembly.step), [cad/parts](cad/parts) |
 | Bill of materials | [BOM.md](BOM.md), [BOM.csv](BOM.csv) |
@@ -46,7 +47,7 @@ A small 6-axis servo arm for trying out reinforcement learning. It is 3D printed
 | ESP32 GPIO | 13 | 25 | 26 | 27 | 32 | 33 | 4 |
 | Mega 2560 pin | 2 | 3 | 5 | 6 | 7 | 8 | 22 |
 
-Battery, 5 A fuse, then four LM2596 converters: one each for J1, J2 and J3 at 5.8 V, and one for J4 to J6 at 5.2 V. Each output gets a 1000 µF capacitor. Join all grounds.
+Battery, 5 A fuse, then five LM2596 converters: one each for J1, J2 and J3 at 5.8 V, one for J4 to J6 at 5.2 V, and one for the gripper at 5.2 V. GPIO19 on the ESP32 is reserved for the gripper signal. Each output gets a 1000 µF capacitor. Join all grounds.
 
 ```bash
 python control/serial_bridge.py COM5 center      # before fitting any horn
@@ -62,16 +63,16 @@ python control/serial_bridge.py COM5 demo
 
 ## Torque check
 
-Worst case against gravity, pointer fitted, no payload:
+Worst case against gravity, gripper fitted, nothing in the jaws:
 
 | Joint | Servo | Gravity torque (N·m) | Usable (N·m) | Safety factor |
 |---|---|---|---|---|
 | J1 | MG996R | 0 | 0.65 | vertical axis, no gravity load |
-| J2 | MG996R | 0.226 | 0.65 | 2.9× |
-| J3 | MG996R | 0.058 | 0.65 | 11.3× |
-| J4 | MS18 | 0.008 | 0.10 | 11.9× |
-| J5 | MS18 | 0.008 | 0.10 | 13.1× |
-| J6 | MS18 | 0 | 0.10 | load sits on the axis |
+| J2 | MG996R | 0.281 | 0.65 | 2.3× |
+| J3 | MG996R | 0.091 | 0.65 | 7.1× |
+| J4 | MS18 | 0.023 | 0.10 | 4.4× |
+| J5 | MS18 | 0.022 | 0.10 | 4.5× |
+| J6 | MS18 | 0.002 | 0.10 | 61× |
 
 "Usable" is a cautious working figure, about two thirds of stall torque. It is not a measured value.
 

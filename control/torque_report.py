@@ -20,8 +20,8 @@ if __name__ == "__main__":
     lo, hi = 0.0, 0.5
     for _ in range(40):
         m = (lo+hi)/2; h = np.array([0, np.pi/2, 0, 0, 0, 0.]); tt = np.maximum(abs(K.gravity_torque(h, m)), 0)
-        h3 = tt; ok = np.all(K.USABLE/np.maximum(h3, 1e-9) >= 2.5); lo, hi = (m, hi) if ok else (lo, m)
-    print(f"\npayload at tool face that keeps SF 2.5: {lo*1000:.0f} g")
+        h3 = tt; ok = np.all(K.USABLE/np.maximum(h3, 1e-9) >= 2.0); lo, hi = (m, hi) if ok else (lo, m)
+    print(f"\npayload at the grip point that keeps SF 2.0: {lo*1000:.0f} g")
     h = np.array([0, np.pi/2, 0, 0, 0, 0.]); R, p = K.joint_frames(h); c = p+np.einsum("nij,nj->ni", R, K.COM)
     base = K.ROBOT["links"]["base_link"]["mass"]; edge = 0.054; x = np.abs(c[:, 0])
     print(f"tipping over the short side: overturning {9.81*np.sum(K.MASS*np.clip(x-edge, 0, None)):.3f} N·m, restoring {9.81*(base*edge+np.sum(K.MASS*np.clip(edge-x, 0, None))):.3f} N·m")

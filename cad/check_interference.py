@@ -24,7 +24,30 @@ for (a, A) in [s for s in S if s[0]["kind"] == "screw"]:
         vol = (A ^ Bm).volume()
         if vol > 0.3: sh.append((a["name"], b["name"], round(vol, 1)))
 print("   screw overlaps:", sh or "none")
+print("== gripper jaw sweep (each finger against everything on links 5 and 6, and each other)")
+G = man["grip"]; bodies = {v["name"]: m for v, m in S}; FD = {"gripper_finger_drive", "GRIP_MS18_horn"}; FI = {"gripper_finger_idler"}
+SP = [v["name"] for v, _ in S if v["kind"] == "screw" and v["link"] == "link6" and v["name"].endswith("M2x4")]
+def spin(m, x, a): return m.transform(trimesh.transformations.rotation_matrix(np.radians(a), (0, 1, 0), (x, 0, G["z"]))[:3, :4])
+rest = [(v["name"], m) for v, m in S if v["link"] in ("link5", "link6") and v["name"] not in FD | FI | set(SP)]
+def jaws(a): return {n: spin(bodies[n], -G["x"], -a) for n in FD | set(SP)}, {n: spin(bodies[n], G["x"], a) for n in FI}
+jb = []; 
+for a in np.linspace(G["closed"], G["open"], 75):
+    d, i = jaws(a)
+    for n, m in {**d, **i}.items():
+        for rn, rm in rest:
+            if "GRIP_MS18" == rn and n == "GRIP_MS18_horn": continue
+            vol = (m ^ rm).volume()
+            if vol > .05: jb.append((round(a, 1), n, rn, round(vol, 2)))
+    vol = (d["gripper_finger_drive"] ^ i["gripper_finger_idler"]).volume()
+    if vol > .05: jb.append((round(a, 1), "finger", "finger", round(vol, 2)))
+    if a in (G["closed"], G["open"]):
+        print(f"   jaw {a:+.1f} deg: finger gap {d['gripper_finger_drive'].min_gap(i['gripper_finger_idler'], 60):.2f} mm; pad tip gap",
+              round(2*(G["x"]-(np.cos(np.radians(-a))*(G["x"]-6)+np.sin(np.radians(-a))*40.5)), 1), "mm")
+print("   contacts:", jb or "none")
 links = {}
+JAW = float(sys.argv[1]) if len(sys.argv) > 1 else G["open"]     # sweeps run with the jaws open (widest)
+_d, _i = jaws(JAW)
+S = [(v, {**_d, **_i}.get(v["name"], m)) for v, m in S]
 for v, m in S: links[v["link"]] = links[v["link"]] + m if v["link"] in links else m
 order = list(R["links"])
 z = dict(man["frames"])

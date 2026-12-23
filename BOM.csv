@@ -10,7 +10,10 @@ Printed parts,forearm,1,print,0,0.00,14.7,"link3, PLA, 52x61x24 mm"
 Printed parts,wrist_bracket,1,print,0,0.00,11.0,"link4, PLA, 53x32x22 mm"
 Printed parts,tool_bracket,1,print,0,0.00,8.4,"link5, PLA, 43x44x20 mm"
 Printed parts,tool_flange,1,print,0,0.00,1.9,"link6, PLA, 24x24x5 mm"
-Printed parts,pointer,1,print,0,0.00,2.0,"link6, PLA, 24x24x25 mm"
+Printed parts,gripper_palm,1,print,0,0.00,3.7,"link6, PLA, 42x24x20 mm"
+Printed parts,gripper_finger_drive,1,print,0,0.00,3.1,"link6, PLA, 26x54x7 mm"
+Printed parts,gripper_finger_idler,1,print,0,0.00,3.2,"link6, PLA, 26x54x7 mm"
+Printed parts,gripper_bush,1,print,0,0.00,0.5,"link6, PLA, 11x11x8 mm"
 Printed parts,idler_bush_m4_J2,1,print,0,0.00,1.0,"link1, PLA, 15x15x9 mm"
 Printed parts,idler_bush_m4_J3,1,print,0,0.00,1.0,"link2, PLA, 15x15x9 mm"
 Printed parts,idler_bush_m3_J5,1,print,0,0.00,0.5,"link4, PLA, 11x11x8 mm"
@@ -18,32 +21,34 @@ Printed parts,coupon_bearing_ring,1,print,0,0.00,9.8,"fit check, PLA, 69x69x13 m
 Printed parts,coupon_hub_plug,1,print,0,0.00,4.4,"fit check, PLA, 35x35x13 mm"
 Printed parts,coupon_insert_and_servo,1,print,0,0.00,13.5,"fit check, PLA, 96x40x8 mm"
 Servos and bearing,MG996R servo (with 25T horn and centre screw),3,8,0,0.00,,"J1, J2, J3"
-Servos and bearing,MS18 micro servo (with horn and centre screw),3,10,0,0.00,,"J4, J5, J6"
+Servos and bearing,MS18 micro servo (with horn and centre screw),4,10,0,0.00,,"J4, J5, J6, gripper"
 Servos and bearing,6007 ball bearing 35x62x14 mm,1,1,0,0.00,,J1 turntable
 Electronics,ESP32 DevKit V1 Type-C,1,1,0,0.00,,Controller (Mega 2560 firmware also included)
-Electronics,LM2596 buck converter,4,5,0,0.00,,"One per MG996R at 5.8 V, one for the three MS18 at 5.2 V"
-Electronics,1000 uF 25 V capacitor,4,10,0,0.00,,One on each LM2596 output
+Electronics,LM2596 buck converter,5,5,0,0.00,,"One per MG996R at 5.8 V, one for J4 to J6 at 5.2 V, one for the gripper at 5.2 V"
+Electronics,1000 uF 25 V capacitor,5,10,0,0.00,,One on each LM2596 output
 Electronics,"Battery, 9-12.6 V, 5 A",1,1,0,0.00,,Servo power
 Electronics,DC barrel jack to wires,1,1,0,0.00,,Battery lead
 Electronics,Inline blade fuse holder,1,4,0,0.00,,At battery +
 Electronics,5 A blade fuse,1,5,0,0.00,,At battery +
 Electronics,Tactile push button,1,5,0,0.00,,E-stop (stops pulses)
 Electronics,830-point breadboard,1,1,0,0.00,,ESP32 and signal wiring
-Electronics,1:5 lever connector,2,2,0,0.00,,12 V + and GND split to four converters
+Electronics,1:5 lever connector,2,2,0,0.00,,12 V + and GND split to five converters
 Electronics,1:4 lever connector,2,2,0,0.00,,5.2 V rail and GND to three MS18
 Electronics,1:2 lever connector,6,6,0,0.00,,Converter to MG996R power joints
+Electronics,1:1 lever connector,2,17,0,0.00,,Converter to gripper servo power joints
 Electronics,Dupont wire,60,1000,0,0.00,,"Signal, lead extensions, doubled short power runs"
 Electronics,USB-A to USB-C cable,1,1,0,0.00,,Laptop to ESP32
-Fasteners,M2x6 SHCS,14,20,0,0.00,,"Hub keeper, MS18 horns, pointer"
-Fasteners,M2x8 SHCS,12,20,0,0.00,,MG996R horns
+Fasteners,M2x4 SHCS,2,20,0,0.00,,Drive finger to its horn
+Fasteners,M2x6 SHCS,14,20,0,0.00,,"Hub keeper, MS18 horns, gripper palm"
+Fasteners,M2x8 SHCS,14,20,0,0.00,,"MG996R horns (12), gripper servo (2)"
 Fasteners,M2x12 SHCS,6,20,0,0.00,,MS18 flanges
 Fasteners,M3x8 SHCS,12,20,0,0.00,,"Housing, retainer, shoulder bracket"
-Fasteners,M3x12 SHCS,13,20,0,0.00,,"MG996R flanges (12), J5 pivot (1)"
+Fasteners,M3x12 SHCS,14,20,0,0.00,,"MG996R flanges (12), J5 pivot (1), gripper pivot (1)"
 Fasteners,M4x14 SHCS,2,20,0,0.00,,J2 and J3 pivots
-Fasteners,M2 nut,6,140,0,0.00,,MS18 flanges
+Fasteners,M2 nut,8,140,0,0.00,,"MS18 flanges, gripper servo"
 Fasteners,M3 nut,1,140,0,0.00,,J5 pivot
 Fasteners,M4 nut,2,220,0,0.00,,J2 and J3 pivots
 Fasteners,M3 washer,12,140,0,0.00,,Under MG996R flange screws
 Fasteners,M2x4 insert (3.2 mm OD),8,30,0,0.00,,"Turntable, tool flange"
 Fasteners,M3x4 insert (4.2 mm OD),8,30,0,0.00,,"Base plate rim, turntable"
-Fasteners,M3x6 insert (4.2 mm OD),16,30,0,0.00,,"Servo mounts, housing"
+Fasteners,M3x6 insert (4.2 mm OD),17,30,0,0.00,,"Servo mounts, housing, gripper palm"

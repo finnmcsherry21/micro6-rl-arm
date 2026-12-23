@@ -10,7 +10,7 @@ C = {"base_link": [("box", "0.160 0.108 0.006", "0 0 0.003"), ("cylinder", (0.04
      "link3": [("box", "0.024 0.061 0.040", "0 -0.0005 0.020")],
      "link4": [("box", "0.022 0.036 0.052", "0 -0.006 0.027")],
      "link5": [("box", "0.020 0.044 0.034", "0 -0.0065 0.016")],
-     "link6": [("cylinder", (0.012, 0.0075), "0 0 0.00375"), ("cylinder", (0.004, 0.0225), "0 0 0.01875")]}
+     "link6": [("cylinder", (0.012, 0.0075), "0 0 0.00375"), ("box", "0.044 0.040 0.025", "-0.003 -0.010 0.0165"), ("box", "0.040 0.008 0.034", "0 0 0.045")]}
 o = ['<?xml version="1.0"?>', '<!-- Generated from CAD by urdf/generate_urdf.py. Zero pose: arm straight up. -->', '<robot name="micro6_rl_arm">',
      '  <mujoco><compiler meshdir="meshes" strippath="true" balanceinertia="true" discardvisual="false" fusestatic="false"/></mujoco>',
      '  <material name="charcoal"><color rgba="0.24 0.25 0.28 1"/></material>', '  <material name="amber"><color rgba="0.98 0.58 0.08 1"/></material>',

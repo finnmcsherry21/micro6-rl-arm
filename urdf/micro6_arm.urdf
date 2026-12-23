@@ -48,12 +48,13 @@
     <collision><origin xyz="0 -0.0065 0.016" rpy="0 0 0"/><geometry><box size="0.020 0.044 0.034"/></geometry></collision>
   </link>
   <link name="link6">
-    <inertial><origin xyz="-0.000000 0.000000 0.005066" rpy="0 0 0"/><mass value="0.00659"/><inertia ixx="3.8344e-07" ixy="-5.9455e-13" ixz="3.5668e-11" iyy="3.4609e-07" iyz="-2.4792e-12" izz="4.1770e-07"/></inertial>
+    <inertial><origin xyz="-0.002330 -0.005747 0.019319" rpy="0 0 0"/><mass value="0.02692"/><inertia ixx="6.8641e-06" ixy="-9.3614e-07" ixz="5.3041e-08" iyy="7.6309e-06" iyz="2.2098e-08" izz="5.9454e-06"/></inertial>
     <visual><geometry><mesh filename="meshes/link6_print.stl"/></geometry><material name="charcoal"/></visual>
     <visual><geometry><mesh filename="meshes/link6_accent.stl"/></geometry><material name="amber"/></visual>
     <visual><geometry><mesh filename="meshes/link6_hardware.stl"/></geometry><material name="servo"/></visual>
     <collision><origin xyz="0 0 0.00375" rpy="0 0 0"/><geometry><cylinder radius="0.012" length="0.0075"/></geometry></collision>
-    <collision><origin xyz="0 0 0.01875" rpy="0 0 0"/><geometry><cylinder radius="0.004" length="0.0225"/></geometry></collision>
+    <collision><origin xyz="-0.003 -0.010 0.0165" rpy="0 0 0"/><geometry><box size="0.044 0.040 0.025"/></geometry></collision>
+    <collision><origin xyz="0 0 0.045" rpy="0 0 0"/><geometry><box size="0.040 0.008 0.034"/></geometry></collision>
   </link>
   <joint name="J1" type="revolute">
     <parent link="base_link"/><child link="link1"/>
@@ -94,5 +95,5 @@
   <link name="tool0"/>
   <joint name="tool0_fixed" type="fixed"><parent link="link6"/><child link="tool0"/><origin xyz="0 0 0.005" rpy="0 0 0"/></joint>
   <link name="tcp"/>
-  <joint name="tcp_fixed" type="fixed"><parent link="link6"/><child link="tcp"/><origin xyz="0 0 0.03" rpy="0 0 0"/></joint>
+  <joint name="tcp_fixed" type="fixed"><parent link="link6"/><child link="tcp"/><origin xyz="0 0 0.054" rpy="0 0 0"/></joint>
 </robot>

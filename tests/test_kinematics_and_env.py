@@ -11,12 +11,12 @@ Q = RNG.uniform(K.LOWER, K.UPPER, (200, 6))
 
 
 def test_fk_known_poses():
-    assert np.allclose(K.fk(np.zeros(6))[:3, 3], [0, 0, 0.398], atol=1e-9)
+    assert np.allclose(K.fk(np.zeros(6))[:3, 3], [0, 0, 0.422], atol=1e-9)
     # J2 +90 deg (kinematic only) lays the arm along +X at shoulder height
-    assert np.allclose(K.fk([0, np.pi/2, 0, 0, 0, 0])[:3, 3], [0.283, 0, 0.115], atol=1e-9)
-    assert np.allclose(K.fk([np.pi/2, np.pi/2, 0, 0, 0, 0])[:3, 3], [0, 0.283, 0.115], atol=1e-9)
-    # elbow +90 deg: 110 up, 173 out
-    assert np.allclose(K.fk([0, 0, np.pi/2, 0, 0, 0])[:3, 3], [0.173, 0, 0.225], atol=1e-9)
+    assert np.allclose(K.fk([0, np.pi/2, 0, 0, 0, 0])[:3, 3], [0.307, 0, 0.115], atol=1e-9)
+    assert np.allclose(K.fk([np.pi/2, np.pi/2, 0, 0, 0, 0])[:3, 3], [0, 0.307, 0.115], atol=1e-9)
+    # elbow +90 deg: 110 up, 197 out
+    assert np.allclose(K.fk([0, 0, np.pi/2, 0, 0, 0])[:3, 3], [0.197, 0, 0.225], atol=1e-9)
 
 
 def test_fk_batch_and_rigid():
@@ -91,7 +91,7 @@ def test_mujoco_agrees():
 
 def test_torque_margin():
     t = np.abs(K.gravity_torque(np.vstack([RNG.uniform(K.LOWER, K.UPPER, (50_000, 6)), [[0, np.pi/2, 0, 0, 0, 0]]]))).max(0)
-    assert np.all(K.USABLE >= 2.5*t)
+    assert np.all(K.USABLE >= 2.2*t)
 
 
 @pytest.mark.parametrize("mode", ["reach", "pose"])

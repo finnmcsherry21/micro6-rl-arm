@@ -2,7 +2,7 @@
 
 Everything is read from config/robot.json, which cad/generate_cad.py writes from the CAD,
 so the kinematics, URDF and RL environment cannot drift from the printed parts.
-Units: metres, radians, kg, N*m. Zero pose = arm straight up. TCP = pointer tip.
+Units: metres, radians, kg, N*m. Zero pose = arm straight up. TCP = grip point between the finger pads.
 """
 from __future__ import annotations
 import json, os
@@ -121,12 +121,12 @@ def ik(target, q0=None, orientation=False, tol_pos=5e-4, tol_rot=np.radians(0.5)
 
 
 def gravity_torque(q, payload=0.0):
-    """Holding torque each joint must supply against gravity. payload (kg) sits at the tool face."""
+    """Holding torque each joint must supply against gravity. payload (kg) sits at the grip point."""
     q = np.asarray(q, float); R, p = joint_frames(q)
     a = np.einsum("...nij,nj->...ni", R, AXES)
     c = p + np.einsum("...nij,nj->...ni", R, COM)
     tau = np.zeros(q.shape)
-    pay = p[..., 5, :] + R[..., 5, :, :] @ FLANGE
+    pay = p[..., 5, :] + R[..., 5, :, :] @ TCP
     for i in range(6):
         for k in range(i, 6):
             tau[..., i] -= np.einsum("...i,...i", a[..., i, :], np.cross(c[..., k, :]-p[..., i, :], MASS[k]*G))
@@ -135,7 +135,7 @@ def gravity_torque(q, payload=0.0):
 
 
 # points that must stay above the table: elbow, J4, J5, J6 origins and TCP; radius of each body (m)
-_CLEAR = np.array([0.034, 0.030, 0.026, 0.024, 0.003])
+_CLEAR = np.array([0.034, 0.030, 0.026, 0.024, 0.010])   # last: fingertips reach 8 mm past the TCP
 
 
 def table_clearance(q):
@@ -158,7 +158,7 @@ def is_valid(q):
 
 
 def reachable(point, **kw):
-    """Workspace check: can the pointer tip reach this point in a table-safe pose?"""
+    """Workspace check: can the grip point reach this point in a table-safe pose?"""
     q, ok, info = ik(point, **kw)
     return bool(ok and is_valid(q)), q, info
 

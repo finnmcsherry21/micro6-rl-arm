@@ -14,13 +14,13 @@ L_FORE = 95.0               # J3 -> J5
 D_J4 = 55.0                 # J3 -> J4 horn face (J4 frame origin)
 D_J6 = 48.0                 # J5 -> J6 horn face (J6 frame origin)
 T_FLANGE = 5.0              # J6 -> tool face
-POINTER = 25.0              # tool face -> pointer tip
+GRASP = 49.0                # tool face -> grip point (middle of the finger pads)
 Z_J3 = Z_J2 + L_UPPER
 Z_J4 = Z_J3 + D_J4
 Z_J5 = Z_J3 + L_FORE
 Z_J6 = Z_J5 + D_J6
 Z_TOOL = Z_J6 + T_FLANGE
-Z_TIP = Z_TOOL + POINTER
+Z_TIP = Z_TOOL + GRASP
 
 # ------------------------------------------------------- MG996R servo (nominal)
 MG = dict(L=40.7, W=19.7, H=37.0, off=10.17, fl_L=54.0, fl_z=27.0, fl_t=2.5,
@@ -445,13 +445,94 @@ def tool_flange():
     return bed_chamfer(f, "<Z")
 
 
-def pointer():
-    prof = [(0, 0), (12, 0), (12, 2.5), (5.0, 2.5), (1.2, POINTER-1.0), (0.6, POINTER), (0, POINTER)]
-    p = (cq.Workplane("XZ").polyline(prof).close().revolve(360, (0, 0, 0), (0, 1, 0)).translate((0, 0, Z_TOOL)))
-    for a in (45, 135, 225, 315):
-        x, y = 8.5*cos(radians(a)), 8.5*sin(radians(a))
-        p = p.cut(cyl(FIT["m2"]/2, 0, 999, x, y)).cut(cyl(2.1, Z_TOOL+2.5, 999, x, y))
-    return bed_chamfer(p, "<Z")
+# ---------------------------------------------------------------- gripper
+# Two geared fingers in the X-Z plane, one MS18. Modelled with the pads parallel, 12 mm apart.
+G_M, G_Z = 1.2, 22                  # gear module, teeth on a full circle
+G_X = G_M*G_Z/2 + 0.1               # pivots at x = -G_X (servo) and +G_X (idler)
+G_ZC = Z_TOOL + 15.2                # pivot height
+G_YB = -29.6                        # gripper servo case bottom
+G_Y0, G_Y1 = -0.4, 3.6              # finger plate
+G_PLATE = (G_YB+MS["fl_z"]+MS["fl_t"], G_YB+MS["fl_z"]+MS["fl_t"]+3.0)
+G_CLOSED, G_OPEN = -8.2, 28.0       # finger angle from the modelled pose, deg
+
+
+def gear_sector(phase, lo, hi):
+    """Involute teeth (20 deg) with centres between lo and hi deg, on a root disc. 2D in x-z about 0,0."""
+    from math import acos, atan2, tan, pi, degrees
+    r = G_M*G_Z/2; rb = r*cos(radians(20)); ro = r+G_M; rr = r-1.25*G_M
+    inv = lambda R: 0.0 if R <= rb else tan(acos(rb/R))-acos(rb/R)
+    half = (pi*G_M/2-0.15)/(2*r)    # 0.15 mm thinned for backlash
+    out = cyl_y(rr, G_Y0, G_Y1)
+    radii = [rr-0.6, rb]+[rb+(ro-rb)*k/7 for k in range(1, 8)]
+    for k in range(-G_Z//2, G_Z//2+1):
+        a = 360.0/G_Z*(k+phase)
+        if not lo <= a <= hi:
+            continue
+        side = [(R, half+inv(r)-inv(R)) for R in radii]
+        pts = [(R*cos(radians(a)+t), R*sin(radians(a)+t)) for R, t in side]
+        pts += [(R*cos(radians(a)-t), R*sin(radians(a)-t)) for R, t in reversed(side)]
+        out = out.union(cq.Workplane("XZ").polyline(pts).close().extrude(-(G_Y1-G_Y0)).translate((0, G_Y0, 0)))
+    return out
+
+
+def _finger(phase):
+    """Left finger about its own pivot at the origin."""
+    f = gear_sector(phase, -42, 34)
+    g = G_X
+    blade = [(-10.5, 3), (-9.5, 14), (-3.5, 25), (-1.5, 42.0), (g-7.5, 42.0), (g-6, 40.5), (g-6, 24), (g-10, 18), (4, 9)]
+    f = f.union(cq.Workplane("XZ").polyline(blade).close().extrude(-(G_Y1-G_Y0)).translate((0, G_Y0, 0)))
+    pad = [(g-9.4, 42.0), (g-7.5, 42.0), (g-6, 40.5), (g-6, 24), (g-9.4, 20)]
+    f = f.union(cq.Workplane("XZ").polyline(pad).close().extrude(-7.2).translate((0, -3.6, 0)))
+    for z in (28, 32, 36):          # grip grooves
+        f = f.cut(cq.Workplane("XZ").polyline([(g-5.9, z-.7), (g-5.9, z+.7), (g-6.6, z)]).close().extrude(-20).translate((0, -10, 0)))
+    f = f.cut(cq.Workplane("XZ").polyline([(-6.6, 15.5), (-1.2, 25), (0.8, 25), (-0.4, 15.5)]).close().extrude(-20).translate((0, -10, 0)))
+    return f
+
+
+def gripper_finger_drive():
+    f = _finger(0.0)
+    y = G_YB+MS["horn"]
+    rec = cq.Workplane("XZ").slot2D(20.5, 5.0, 90).extrude(-(y+0.05-G_Y0+1)).translate((0, G_Y0-1, 0))
+    f = f.cut(rec).cut(cyl_y(3.7, G_Y0-1, y+0.05)).cut(cyl_y(3.0, -9, 9))
+    for z in (-6, 6):
+        f = f.cut(cyl_y(FIT["m2"]/2, -9, 9, 0, z))
+    return bed_chamfer(f.translate((-G_X, 0, G_ZC)), ">Y", 0.4)
+
+
+def gripper_finger_idler():
+    f = _finger(0.5).cut(cyl_y((7+FIT["pivot"])/2, -9, 9))
+    f = f.mirror("YZ").translate((G_X, 0, G_ZC))
+    return bed_chamfer(f, ">Y", 0.4)
+
+
+def gripper_palm():
+    b, f = G_PLATE; z0 = Z_TOOL
+    p = box(-G_X-11.2, G_X+4.6, b, f, z0+7, G_ZC+8.4).union(box(-11.5, 11.5, b, f, z0, G_ZC))
+    p = p.union(box(-11.5, 11.5, b, 8.6, z0, z0+3))
+    for x in (-10.5, 10.5):         # gussets
+        p = p.union(cq.Workplane("YZ").polyline([(f-1, z0+2), (f-1, z0+8.6), (f, z0+8.6), (-2.5, z0+3), (-2.5, z0+2)])
+                    .close().extrude(2).translate((x-1, 0, 0)))
+    p = p.union(cyl_y(4.0, b, -0.7, G_X, G_ZC))
+    cx = -G_X+MS["off"]; e = MS["L"]/2+FIT["pocket"]
+    p = p.cut(box(cx-e, cx+e, b-1, f+1, G_ZC-6.15, G_ZC+6.15))
+    for sg in (-1, 1):
+        p = p.cut(cyl_y(FIT["m2"]/2, b-1, f+1, cx+sg*MS["hx"], G_ZC))
+    p = p.cut(cyl_y(FIT["m3_ins"]/2, -7.7, 0, G_X, G_ZC))
+    for x in (-6.01, 6.01):
+        for y in (-6.01, 6.01):
+            p = p.cut(cyl(FIT["m2"]/2, z0-1, z0+4, x, y))
+    return bed_chamfer(p, "<Y", 0.4)
+
+
+def gripper_bush():
+    """Same bush as J5, flange outward."""
+    b = cyl_y(3.5, -0.7, 3.9).union(cyl_y(5.5, 3.9, 7.1)).cut(cyl_y(FIT["m3"]/2, -9, 9))
+    return b.translate((G_X, 0, G_ZC))
+
+
+def to_grip(wp):
+    """Shaft +Z/body -X -> shaft +Y/body +X at the driven finger pivot."""
+    return wp.rotate((0, 0, 0), (0, 1, 1), 180).translate((-G_X, G_YB, G_ZC))
 
 
 def idler_bush(kind, z):
@@ -546,7 +627,11 @@ def fasteners():
         add("link6", 2, 6, (0, sg*6, Z_J6+2.8), "-z")
     add("link4", 3, 12, (0, Y_MS-4.5-4.6-3.2, Z_J5), "+y")
     for a in (45, 135, 225, 315):
-        add("link6", 2, 6, (8.5*cos(radians(a)), 8.5*sin(radians(a)), Z_TOOL+2.5), "-z")
+        add("link6", 2, 6, (8.5*cos(radians(a)), 8.5*sin(radians(a)), Z_TOOL+3), "-z")
+    for sg in (-1, 1):
+        add("link6", 2, 8, (-G_X+MS["off"]+sg*MS["hx"], G_PLATE[1], G_ZC), "-y")
+        add("link6", 2, 4, (-G_X, G_Y1, G_ZC+sg*6), "-y")
+    add("link6", 3, 12, (G_X, 7.1, G_ZC), "-y")
     return out
 
 
@@ -565,7 +650,10 @@ PRINTED = {
     "wrist_bracket":    (wrist_bracket, "link4", FLAT, False),
     "tool_bracket":     (tool_bracket, "link5", FLAT, False),
     "tool_flange":      (tool_flange, "link6", [], False),
-    "pointer":          (pointer, "link6", [], True),
+    "gripper_palm":     (gripper_palm, "link6", [((1, 0, 0), 90)], False),
+    "gripper_finger_drive": (gripper_finger_drive, "link6", [((1, 0, 0), -90)], True),
+    "gripper_finger_idler": (gripper_finger_idler, "link6", [((1, 0, 0), -90)], True),
+    "gripper_bush":     (gripper_bush, "link6", [((1, 0, 0), -90)], False),
     "idler_bush_m4_J2": (lambda: idler_bush("m4", Z_J2), "link1", [((1, 0, 0), 90)], True),
     "idler_bush_m4_J3": (lambda: idler_bush("m4", Z_J3), "link2", [((1, 0, 0), 90)], True),
     "idler_bush_m3_J5": (lambda: idler_bush("m3", Z_J5), "link4", [((1, 0, 0), 90)], True),
@@ -584,7 +672,8 @@ def servos():
            ("J3_MG996R", "link2", to_pitch(b, Y_MG, Z_J3), "link3", to_pitch(h, Y_MG, Z_J3)),
            ("J4_MS18", "link3", to_roll(m, ZB4), "link4", gx.translate((0, 0, ZB4))),
            ("J5_MS18", "link4", to_pitch(m, Y_MS, Z_J5), "link5", to_pitch(g, Y_MS, Z_J5)),
-           ("J6_MS18", "link5", to_roll(m, ZB6), "link6", to_roll(g, ZB6))]
+           ("J6_MS18", "link5", to_roll(m, ZB6), "link6", to_roll(g, ZB6)),
+           ("GRIP_MS18", "link6", to_grip(m), "link6", to_grip(g.rotate((0, 0, 0), (0, 0, 1), 90)))]
     return out
 
 

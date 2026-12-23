@@ -2,7 +2,7 @@
 
 The illustrated version is [ASSEMBLY_GUIDE.pdf](ASSEMBLY_GUIDE.pdf). This page has the same steps in text.
 
-**Center all six servos to 90° before you screw any horn on.** Power one servo at a time and run `python control/serial_bridge.py PORT center`.
+**Center all seven servos to 90° before you screw any horn on.** Power one servo at a time and run `python control/serial_bridge.py PORT center`.
 
 "Front" is the side with the small notch in the turntable rim, opposite the housing's lead slot.
 
@@ -24,6 +24,7 @@ If a fit is off, change `FIT` in `cad/model.py` and rerun `cad/generate_cad.py` 
 | Shoulder bracket, upper arm | 4× M3×6 and one M4 nut each |
 | Wrist bracket | 2× M2 nut from the side, one M3 nut |
 | Tool flange | 4× M2×4 |
+| Gripper palm | 1× M3×6 in the round post |
 
 ## 3. Base, 6007 bearing and J1 servo
 1. Put the J1 servo between the posts, lead through the tunnel. Fit 4× M3×12 with washers, then the horn.
@@ -45,23 +46,32 @@ Join the forearm to J3 exactly as in step 5. Thread the J4 lead through the deck
 1. Screw the wrist bracket to the J4 horn with 2× M2×6 and the horn's centre screw.
 2. Slide the J5 servo in. Fit 2× M2×12, then the horn.
 3. Slide the tool bracket over J5. Fit the M3 bush, the M3×12 pivot and 2× M2×6 into the horn.
-4. Drop J6 in from above with 2× M2×12 and nuts. Fit the horn, the tool flange (2× M2×6) and the pointer (4× M2×6).
+4. Drop J6 in from above with 2× M2×12 and nuts. Fit the horn and the tool flange (2× M2×6).
 5. Leave a loose loop of lead at every joint and turn each joint by hand through its range.
 
-## 8. Wiring
+## 8. Gripper
+1. Screw the palm to the tool flange with 4× M2×6.
+2. Push the MS18 in from behind, shaft opposite the insert. Fit 2× M2×8 with nuts on the back.
+3. Center the servo: plug it into the J6 pin and run `center`. Fit the double-arm horn upright, in line with the finger, with its centre screw.
+4. Hold both fingers with the tips together and the teeth meshed. Push them on as a pair; the horn drops into the slot in the drive finger.
+5. Fit 2× M2×4 into the horn. Fit the bush and M3×12 on the idler finger. It must still swing freely.
+6. Move the jaws by hand. The tips touch when closed and are about 50 mm apart when open.
+
+## 9. Wiring
 | Signal | J1 | J2 | J3 | J4 | J5 | J6 | E-stop to GND |
 |---|---|---|---|---|---|---|---|
 | ESP32 GPIO | 13 | 25 | 26 | 27 | 32 | 33 | 4 |
 | Mega 2560 pin | 2 | 3 | 5 | 6 | 7 | 8 | 22 |
 
-- Battery + goes through the 5 A fuse, then splits to four LM2596 boards. Battery − splits the same way.
-- J1, J2 and J3 each get their own LM2596 at 5.8 V. J4, J5 and J6 share one at 5.2 V.
+- Battery + goes through the 5 A fuse, then splits to five LM2596 boards. Battery − splits the same way.
+- J1, J2 and J3 each get their own LM2596 at 5.8 V. J4, J5 and J6 share one at 5.2 V. The gripper has its own at 5.2 V.
+- The gripper signal goes to ESP32 GPIO19. The current firmware drives J1 to J6 only, so the jaws do not move yet.
 - Set every output with the multimeter before connecting a servo.
 - Put a 1000 µF capacitor on each output, stripe to GND.
 - Join converter GND to ESP32 GND. Power the ESP32 from the laptop's USB only.
 - Do not use the bare-lead mains cord.
 
-## 9. First power-up
+## 10. First power-up
 1. Flash `firmware/esp32_micro6` (board: DOIT ESP32 DEVKIT V1).
 2. Clamp the base and hold the arm straight up. The first pulse makes the servos jump to centre.
 3. Run `python control/serial_bridge.py PORT home` and press the button. The arm must go limp.
@@ -82,3 +92,4 @@ Join the forearm to J3 exactly as in step 5. Thread the J4 lead through the deck
 ![Page 11](pages/page-11.png)
 ![Page 12](pages/page-12.png)
 ![Page 13](pages/page-13.png)
+![Page 14](pages/page-14.png)

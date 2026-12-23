@@ -110,7 +110,7 @@ links["base_link"].append(solid_mass(bm, 0.155))
 vis.append(dict(file="bearing_6007.stl", link="base_link", kind="steel", name="bearing_6007"))
 asm.add(brg, name="bearing_6007_35x62x14", color=STEEL)
 
-SCREW_G = {"M2x6": .27, "M2x8": .31, "M2x12": .4, "M3x8": .85, "M3x12": 1.03, "M4x14": 2.2}
+SCREW_G = {"M2x4": .22, "M2x6": .27, "M2x8": .31, "M2x12": .4, "M3x8": .85, "M3x12": 1.03, "M4x14": 2.2}
 screws = {}
 for i, (lk, size, s) in enumerate(M.fasteners()):
     f = f"screw_{i:02d}_{size}.stl"
@@ -140,9 +140,9 @@ for k in order:
             q = trimesh.util.concatenate(sel); q.apply_translation([0, 0, -frames[k]]); q.apply_scale(.001)
             q.export(P("urdf/meshes", f"{k}_{grp}.stl"))
 json.dump(dict(name="micro6_rl_arm", units="m, kg, deg limits", joints=js, links=L,
-               flange_xyz=[0, 0, M.T_FLANGE/1000], tcp_xyz=[0, 0, (M.T_FLANGE+M.POINTER)/1000]),
+               flange_xyz=[0, 0, M.T_FLANGE/1000], tcp_xyz=[0, 0, (M.T_FLANGE+M.GRASP)/1000]),
           open(P("config/robot.json"), "w"), indent=1)
-json.dump(dict(parts=parts, screws=screws, vis=vis, frames=frames), open(P("build_cache/manifest.json"), "w"), indent=1)
+json.dump(dict(parts=parts, screws=screws, vis=vis, frames=frames, grip=dict(x=M.G_X, z=M.G_ZC, closed=M.G_CLOSED, open=M.G_OPEN)), open(P("build_cache/manifest.json"), "w"), indent=1)
 arm = sum(p["grams"] for n, p in parts.items() if p["link"]); cp = sum(p["grams"] for p in parts.values() if not p["link"])
 print("screws", screws); print("PLA arm %.0f g, coupon %.0f g" % (arm, cp))
 print({k: round(v["mass"]*1000, 1) for k, v in L.items()})

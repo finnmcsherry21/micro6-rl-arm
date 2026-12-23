@@ -15,11 +15,19 @@
 | J4 | 55 | Z | ±90° |
 | J5 | 40 | Y | ±85° |
 | J6 | 48 | Z | ±90° |
-| Tool face, pointer tip | 5, then 25 | | |
+| Tool face, grip point | 5, then 49 | | |
 
 ## Two choices worth knowing
 - **J3 is limited to ±90°, not ±110°.** The printed parts clear ±110°, but an MG996R is a 180° servo at best, and some sellers' data gives about 120°. Calibrate each one and set its real end stops.
-- **Four LM2596 converters, not two.** An MG996R can pull up to about 2.5 A when stalled and an LM2596 board gives about 2 A continuous. Three MG996Rs on one board could brown out during random exploration. One each costs nothing, since five boards are on hand.
+- **Five LM2596 converters.** An MG996R can pull up to about 2.5 A when stalled and an LM2596 board gives about 2 A continuous. Three MG996Rs on one board could brown out during random exploration. The gripper has its own too, because a squeezing servo keeps drawing current. All five boards on hand are used.
+
+## Gripper
+- One MS18 turns the drive finger. Gear teeth (module 1.2, 22 per full turn) turn the idler finger the opposite way.
+- The jaws swing, so the pads are parallel only at about 12 mm. They tilt inward on small objects and outward on large ones. Above about 25 mm, expect objects to slip more easily.
+- The grip is about 1.4 N per finger at the assumed 0.10 N·m, before friction in the gears.
+- The jaws need about 36° of servo travel.
+- The palm bolts to the 4-hole tool flange, so other tools still fit.
+- The code's table guard treats the gripper as a small ball at the grip point. It does not cover jaws that are open wide and sideways close to the table.
 
 ## Mass
 
@@ -31,7 +39,7 @@
 | link3 | 28 | forearm, J4 servo |
 | link4 | 24 | wrist bracket, J5 servo |
 | link5 | 19 | tool bracket, J6 servo |
-| link6 | 7 | tool flange, pointer |
+| link6 | 27 | tool flange, gripper and its MS18 |
 
 Printed mass assumes solid 1.7 mm walls and a 25 % core at 1.24 g/cm³. Servos are 55 g and 9 g.
 
@@ -39,16 +47,17 @@ Printed mass assumes solid 1.7 mm walls and a 25 % core at 1.24 g/cm³. Servos a
 The table is in the [README](../README.md#torque-check). `control/torque_report.py` prints it.
 - J2 is taken with the arm fully horizontal, slightly past its 75° limit.
 - MuJoCo gives the same gravity torques from the URDF.
-- With every joint moving fast at once (2 to 3.5 rad/s and 10 rad/s²), the J2 margin falls to 2.0×. The rate limits in `serial_bridge.py` keep the speeds in that range.
-- A payload of 14 g at the tool face keeps J2 at 2.5×.
+- With every joint moving fast at once (2 to 3.5 rad/s and 10 rad/s²), the J2 margin falls to about 1.7×, and J4 and J5 to about 2.4×. The rate limits in `serial_bridge.py` keep the speeds in that range.
+- The gripper brought J2 down from 2.9× to 2.3×, below the original 2.5× target. The simplest way to get it back is an upper arm about 25 mm shorter.
+- A payload of 15 g at the grip point leaves J2 at 2.0×.
 - The bridge limits speed, not holding time. Holding the arm stretched out for minutes will heat J2.
 
 ## Strength and tipping
-- Links print on their side, so bending runs along the layers. Bending stress in the shoulder ears is 0.24 MPa at worst and about 1 MPa if the servo stalls. PLA is about 35 MPa along the layers. Stiffness and horn play matter more than strength.
-- Held still, the base resists tipping with 0.27 N·m against 0.13 N·m. Fast motion can still move it, so clamp it.
+- Links print on their side, so bending runs along the layers. Bending stress in the shoulder ears is 0.29 MPa at worst and about 1 MPa if the servo stalls. PLA is about 35 MPa along the layers. Stiffness and horn play matter more than strength.
+- Held still, the base resists tipping with 0.27 N·m against 0.17 N·m. Fast motion can still move it, so clamp it.
 
 ## Printing
-- No part needs supports. The longest bridge is about 23 mm, over the MS18 pocket in the forearm and tool bracket.
+- No part needs supports. The longest bridge is about 23 mm, over the MS18 pocket in the forearm and tool bracket. PrusaSlicer flags it; PLA is rated for about 30 mm.
 - Bed edges have a 0.5 mm chamfer, except two short edges on the wrist bracket.
 - MG996R frames are open on both sides for cooling, and the housing has ten slots.
 
@@ -66,10 +75,11 @@ The table is in the [README](../README.md#torque-check). `control/torque_report.
 |---|---|
 | Part overlap at zero pose | none above 0.05 mm³ |
 | Each joint swept through its range (J3 to ±110°) | no contact |
-| 400 random poses inside the limits | no self-collision. Table contact is handled by a separate guard in the code |
+| Gripper fingers swept from closed to open | no contact with each other or the wrist |
+| 400 random poses inside the limits, jaws open | no self-collision. Table contact is handled by a separate guard in the code |
 | 3MF files | valid, watertight, 5.8 mm or more between parts, 5 mm or more to the edge |
-| Slicing in PrusaSlicer with a P2S-like profile | 6 h 59 min and 197 g; 4 h 52 min and 134 g |
-| STEP file read back | 87 valid solids, 160 × 108 × 398 mm |
+| Slicing in PrusaSlicer with a P2S-like profile | 7 h 0 min and 197 g; 5 h 15 min and 142 g |
+| STEP file read back | 97 valid solids, 160 × 108 × 430 mm |
 | Automated tests | 19 of 19 pass |
 | Firmware compile | ESP32 (core 4.0.0) and Mega 2560 both build |
 
