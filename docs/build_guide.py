@@ -44,7 +44,7 @@ class Art:
         x, y, w, h = bx; W, H = int(w*px), int(h*px); sc = Scene(W, H, line=True, ss=2)
         for it in items:
             n, off = it[0], it[1]; f = V[n]["file"] if n in V and not s.raw else ROOT+"/print/stl/"+n+".stl"
-            sc.add(f, None, trans(off), shade=NEW if len(it) > 2 and it[2] else ((.86, .87, .89) if n in V and V[n]["kind"] in ("servo", "micro", "steel") else (1, 1, 1)))
+            sc.add(f, None, off if isinstance(off, np.ndarray) else trans(off), shade=NEW if len(it) > 2 and it[2] else ((.86, .87, .89) if n in V and V[n]["kind"] in ("servo", "micro", "steel") else (1, 1, 1)))
         sc.camera(center, dr, height, up); im = sc.shot(); s.sc, s.bx, s.px = sc, bx, px
         b = io.BytesIO(); im.save(b, "PNG"); b.seek(0); c.drawImage(ImageReader(b), x, y, w, h)
         if frame: box(x, y, w, h)
@@ -123,7 +123,7 @@ for i, (q_, n, d) in enumerate(H):
     else:
         c.saveState(); c.translate(x+37, y+44); (d or (lambda: chip(48, 22) if "ESP" in n else chip(36, 20)))(); c.restoreState()
     T(x+36, y+8, n, 7.2, True, "c"); T(x+7, y+76, f"{q_}×", 12, True)
-T(40, 48, "Also: 5 A blade fuse + holder, 5× 1000 µF capacitor, tactile button, lever connectors, Dupont wires, breadboard.", 8.6)
+T(40, 48, "Also: 5 A blade fuse + holder, 5× 1000 µF capacitor, tactile button, lever connectors, Dupont wires, breadboard, tape.", 8.6)
 end()
 
 # ----------------------------------------------------------------- 4 coupon
@@ -239,42 +239,168 @@ tag(250, 350, "B", 14, "l"); tag(566, 350, "drive finger", 9.5, "r", A((-GX+4, 4
 para(44, 330, ["*B", "Hold both fingers with the tips together", "and the teeth meshed.", "Push them on as a pair.", "The horn drops into the slot in the", "drive finger.", "Tighten the bush: the idler finger", "must still swing freely.", "", "*Move the jaws by hand:", "tips touch when closed,", "about 50 mm apart when open."], 9.4, 15.5)
 end()
 
-# -------------------------------------------------------------- 13 wiring
-step(9, "Wiring")
-def blk(x, y, w, h, l, fill=1):
-    box(x, y, w, h, 6, 1.4, fill)
-    for i, (s_, z_, b_) in enumerate(l): T(x+w/2, y+h-13-i*12, s_, z_, b_, "c")
-def wire(pts, w=2.2, g=0, dash=None):
-    c.setLineWidth(w); c.setStrokeGray(g); c.setDash(*dash) if dash else c.setDash(); k = c.beginPath(); k.moveTo(*pts[0]); [k.lineTo(*p) for p in pts[1:]]; c.drawPath(k); c.setDash()
-def dot(x, y, g=0): c.setFillGray(g); c.setStrokeGray(g); c.circle(x, y, 3, fill=1)
-GN = .55
-blk(40, 588, 112, 54, [("Battery pack", 10, True), ("3S, 9-12.6 V, 5 A", 8.4, False), ("DC barrel lead", 8.4, False)]); blk(186, 606, 74, 36, [("5 A fuse", 10, True), ("at battery +", 8, False)])
-wire([(152, 624), (186, 624)])
-col = [("J1", "5.8 V"), ("J2", "5.8 V"), ("J3", "5.8 V"), ("J4-J6", "5.2 V"), ("gripper", "5.2 V")]
-wire([(260, 624), (566, 624), (566, 570), (62, 570)]); wire([(152, 598), (556, 598), (556, 556), (62, 556)], g=GN)
-T(300, 630, "+ 12 V", 8.6, True); T(300, 604, "GND", 8.6, True, col=.35); T(536, 610, "one 1:5 lever connector each", 7.8, a="r")
-for i, (j, v) in enumerate(col):
-    x = 44+i*107; xp, xg = x+15, x+77; m_ = (xp+xg)/2
-    wire([(xp, 570), (xp, 520)]); dot(xp, 570); wire([(xg, 556), (xg, 520)], g=GN); dot(xg, 556, GN)
-    blk(x, 474, 92, 46, [("LM2596", 10.5, True), (f"set to {v}", 9.5, True)])
-    wire([(xp, 474), (xp, 372)]); wire([(xg, 474), (xg, 372)], g=GN)
-    wire([(xp, 436), (m_-6, 436)], 1.4); wire([(m_+7, 436), (xg, 436)], 1.4, GN); c.setLineWidth(2.4); c.setStrokeGray(0); c.line(m_-5, 427, m_-5, 445); a_ = c.beginPath(); a_.arc(m_+3, 425, m_+21, 447, 130, 100); c.drawPath(a_)
-    dot(xp, 436); dot(xg, 436, GN); T(m_+2, 450, "1000 µF", 7.6, True, "c"); T(m_-13, 440, "+", 9, True, "c")
-    blk(x, 326, 92, 46, [("MG996R" if i < 3 else ("3× MS18" if i == 3 else "MS18"), 10.5, True), (j, 10.5, True)])
-blk(40, 176, 392, 70, [("", 6, False), ("ESP32 DevKit V1", 12, True), ("powered by USB from the laptop only", 8.6, False)])
-pins = [("GPIO13", 0), ("GPIO25", 1), ("GPIO26", 2)]
-for n_, i in pins:
-    x = 44+i*107+46; wire([(x, 326), (x, 246)], 1.6, 0, (3, 2)); T(x-5, 252, n_, 8.4, True, "r")
-wire([(411, 326), (411, 246)], 1.6, 0, (3, 2)); T(406, 252, "27 / 32 / 33", 8.4, True, "r"); wire([(500, 326), (500, 232), (432, 232)], 1.6, 0, (3, 2)); T(494, 238, "GPIO19", 8.4, True, "r")
-wire([(546, 326), (546, 208), (432, 208)], g=GN); T(541, 214, "GND to ESP32 GND", 8.4, True, "r", .3)
-blk(462, 146, 110, 40, [("E-stop button", 9.6, True), ("GPIO4 to GND", 8.6, False)]); wire([(462, 176), (432, 190)], 1.6, 0, (3, 2))
-T(40, 158, "Solid black = +      grey = GND      dashed = signal", 8.6, True)
-para(40, 138, ["*1. Set every LM2596 with the multimeter BEFORE a servo is connected.", "2. Capacitor stripe goes to GND. Wrong way round, it can burst.", "3. The gripper has its own LM2596, because a servo that is squeezing draws a lot of current. It uses all 5 boards.", "    The current firmware drives J1-J6 only. GPIO19 is reserved for the gripper until it is added.",
-  "4. Dupont wire is thin. Use two in parallel and keep the power runs under 15 cm, or use thicker wire if you have it.", "5. If the LM2596 boards have bare pads, they need soldered leads."], 8.7, 14.5)
+# ---------------------------------------------------------- 13-15 wires
+RED, BRN, ORG, BLK, GRY = (.86, .10, .10), (.47, .28, .13), (.97, .60, .03), (0, 0, 0), (.55, .57, .60)
+def cw(pts, col, w=2.6, halo=True):
+    """Coloured wire with a white edge, so crossings read as 'passes over'."""
+    for g, ww in (((1, 1, 1), w+3.2), (col, w)) if halo else ((col, w),):
+        c.setStrokeColorRGB(*g); c.setLineWidth(ww); c.setLineJoin(1); c.setLineCap(0 if g == (1, 1, 1) else 1); k = c.beginPath(); k.moveTo(*pts[0]); [k.lineTo(*p) for p in pts[1:]]; c.drawPath(k)
+    c.setLineJoin(0); c.setLineCap(0); c.setStrokeGray(0)
+def bez(a, b, dx1, dx2, n=40):
+    a, b = np.array(a, float), np.array(b, float); p, q = a+[dx1, 0], b+[dx2, 0]; t = np.linspace(0, 1, n)[:, None]
+    return (1-t)**3*a+3*t*(1-t)**2*p+3*t*t*(1-t)*q+t**3*b
+def cdot(x, y, col): c.setFillColorRGB(*col); c.setStrokeGray(1); c.setLineWidth(.8); c.circle(x, y, 3.6, fill=1)
+def num(x, y, n, r_=8): c.setFillGray(0); c.circle(x, y, r_, fill=1, stroke=0); T(x, y-r_*.42, str(n), r_*1.25, True, "c", 1)
+
+# the harness on the arm: tie points (link, xyz in the zero pose), spare length and exit direction between them
+TIE = [("link6", (-16, -27, 382)), ("link5", (-12, -26, 343)), ("link4", (-13, -21, 294)), ("link3", (-14, -27, 252)), ("link2", (-14, -22, 184)), ("link1", (-14, -21, 80)), ("base_link", (-68, 0, 9))]
+SPARE = [40, 40, 40, 40, 40, 150]
+LEADS = [("link6", (-13, -27, 386), 0), ("link5", (-6, -16, 338), 1), ("link4", (-11, -16, 303), 2), ("link3", (-6, -20, 250), 3), ("link2", (-11, -16, 196), 4), ("link1", (-11, -16, 86), 5)]
+def tf(M, l, p): return (M[l]@np.array([*p, 1.]))[:3]
+def span3(M, i, L=None):
+    """3D curve between ties i and i+1 that leaves both links to the rear; bulge solved for length L."""
+    a, b = tf(M, *TIE[i]), tf(M, *TIE[i+1]); ua = M[TIE[i][0]][:3, :3]@[-1, 0, -.25]; ub = M[TIE[i+1][0]][:3, :3]@([-1, 0, .25] if i < 5 else [-.55, 0, 1.])
+    t = np.linspace(0, 1, 60)[:, None]; f = lambda g: (1-t)**3*a+3*t*(1-t)**2*(a+ua*g)+3*t*t*(1-t)*(b+ub*g)+t**3*b
+    ln = lambda P_: np.linalg.norm(np.diff(P_, axis=0), axis=1).sum()
+    L = L or np.linalg.norm(a-b)+SPARE[i]; lo, hi = 0, 260
+    for _ in range(40): m = (lo+hi)/2; lo, hi = (m, hi) if ln(f(m)) < L else (lo, m)
+    return f(lo), L
+Z0 = fk([0]*6); LEN = [span3(Z0, i)[1] for i in range(6)]
+def ribbon(P, w=1.7, gap=2.2):
+    P = np.array(P); d = np.gradient(P, axis=0); d /= np.linalg.norm(d, axis=1)[:, None]+1e-9; n = np.c_[-d[:, 1], d[:, 0]]
+    c.setLineCap(1); cw(P, (1, 1, 1), 3*gap+1.6, False)
+    for k, col in ((-1, BRN), (0, RED), (1, ORG)): cw(P+n*gap*k, col, w, False)
+def harness(A, M, w=1.7, gap=2.2, band=True):
+    for i in range(6): ribbon([A(p) for p in span3(M, i, LEN[i])[0]], w, gap)
+    for l, p, i in LEADS:
+        a, b = np.array(A(tf(M, l, p))), np.array(A(tf(M, *TIE[i])))
+        if np.linalg.norm(a-b) > 6: ribbon(np.linspace(a, b, 8), w*.8, gap*.8)
+    if band:
+        for l, p in TIE:
+            x, y = A(tf(M, l, p)); c.setFillGray(0); c.setStrokeGray(1); c.setLineWidth(.8); c.roundRect(x-gap*2.4, y-gap*1.3, gap*4.8, gap*2.6, 1.5, fill=1)
+
+step(9, "Route the wires down the arm")
+T(92, PH-88, "Seen from behind. All leads run down the back of the arm, on the bush side.", 10.5)
+A = Art([(n, O) for n in ALL], (40, 92, 350, 590), (-24, 0, 205), (-.62, -1, .16), 470); harness(A, Z0)
+# J1 lead leaves through the rear slot and runs on to the desk with the rest
+ribbon([A(p) for p in ((-47, 0, 9), (-56, 0, 9), (-68, 0, 9))], 1.5, 1.9); ribbon([A(p) for p in ((-68, 0, 9), (-84, 0, 4), (-104, 0, 1), (-124, 4, 1))])
+x, y = A((-68, 0, 9)); c.setFillGray(0); c.setStrokeGray(1); c.roundRect(x-6, y-4, 12, 8, 1.5, fill=1)
+for i in range(6):
+    p = A(span3(Z0, i, LEN[i])[0][30 if i < 5 else 26]); tag(42, p[1]-3+(26 if i == 5 else 0), f"J{6-i} loop: {SPARE[i]} mm spare", 9, "l", p)
+tag(190, 100, "J1 lead: out of the rear slot", 9, "l", A((-50, 0, 9))); tag(42, 100, "to the LM2596 boards", 9, "l", A((-116, 3, 1)))
+tag(388, A((0, 0, 398))[1], "gripper lead", 9, "r", A((-13, -27, 388)))
+box(402, 470, 170, 212, 9, 1); T(412, 664, "Bend test", 12, True)
+M = fk([0, 45, 60, 0, 55, 0]); A2 = Art([(n, M[V[n]["link"]]) for n in ALL], (406, 500, 162, 158), (38, 0, 190), (-.30, -1, .16), 385); harness(A2, M, 1.0, 1.25)
+T(412, 486, "Bend every joint by hand.", 8.8); T(412, 475, "No loop may pull tight.", 8.8, True)
+box(402, 316, 170, 142, 9, 1); T(412, 440, "Tie points", 12, True)
+c.setFillGray(0); c.roundRect(412, 417, 16, 8, 2, fill=1); T(434, 417, "Black band = tie here (7)", 8.8, True)
+para(412, 400, ["Zip tie or electrical tape,", "around the wires and the part.", "Snug, not crushing.", "Never tie across a joint.", "Keep wires off gears and horns."], 8.8, 14.5)
+box(402, 92, 170, 212, 9, 1); T(412, 286, "Make a lead longer", 12, True)
+def plug(x, y, male=False):
+    c.setLineWidth(1.3); c.setStrokeGray(0); c.setFillGray(.25 if not male else 1); c.rect(x, y-12, 20, 24, fill=1)
+for k, col in ((1, ORG), (0, RED), (-1, BRN)):
+    yy = 246+k*7; cw([(412, yy), (446, yy)], col, 2.4, False); cw([(500, yy), (562, yy)], col, 2.4, False); c.setLineWidth(1.6); c.setStrokeGray(.45); c.line(468, yy, 480, yy)
+plug(446, 246); plug(480, 246, True)
+T(412, 266, "servo", 8.6, True); T(562, 266, "Dupont wires", 8.6, True, "r")
+para(412, 218, ["Orange = signal", "Red = +", "Brown = GND", "MS18: check the colours first.", "Same colour to same colour.", "Tape every joint.", "Fit them before you tie the wires."], 8.8, 14.5)
+T(40, 70, "The arm wires cannot pass through the bearing. They hang outside in the big J1 loop,", 8.8, True)
+T(40, 57, "so the base can turn 90° each way.", 8.8, True)
+T(40, 43, "Label both ends of every lead (J1 to J6, G) before you route it.", 8.8)
 end()
 
-# ------------------------------------------------------------- 13 power-up
-step(10, "First power-up")
+# ---------------------------------------------------------------- 14 power
+def legend(y):
+    x = 40
+    for col, s_ in ((RED, "red = +"), (BLK, "black = GND"), (BRN, "brown = GND (servo)"), (ORG, "orange = signal")):
+        cw([(x, y+3), (x+20, y+3)], col, 3.4, False); T(x+26, y, s_, 8.8, True); x += 42+pdfmetrics.stringWidth(s_, "B", 8.8)
+def lever(xs, y, h=20, col=None):
+    """Lever connector: one orange lever per wire."""
+    x0, x1 = min(xs)-7, max(xs)+7; c.setLineWidth(1.3); c.setStrokeGray(0); c.setFillGray(.94); c.roundRect(x0, y, x1-x0, h, 3, fill=1)
+    for x in xs: c.setFillColorRGB(1, .72, .35); c.rect(x-4, y+h*.28, 8, h*.44, fill=1)
+step(10, "Power wires")
+T(134, PH-88, "Battery unplugged. Set each board's voltage before you connect a servo.", 10.5)
+box(40, 634, 96, 44, 5, 1.6, 1); c.setLineWidth(1); [c.line(40+k*32, 634, 40+k*32, 678) for k in (1, 2)]
+T(88, 684, "Battery 9-12.6 V", 8.8, True, "c")
+cw([(136, 666), (166, 666)], RED); cw([(136, 646), (166, 646)], BLK)
+c.setFillGray(.25); c.setStrokeGray(0); c.roundRect(166, 640, 28, 32, 4, fill=1); c.setFillGray(.75); c.rect(194, 650, 12, 12, fill=1); c.setFillGray(1); c.roundRect(208, 640, 28, 32, 4, fill=1); T(201, 684, "DC5521 plug + jack", 8.8, True, "c")
+RX = [62+i*107 for i in range(5)]; GX_ = [x+58 for x in RX]
+cw([(236, 666), (296, 666)], RED); c.setFillGray(1); c.setStrokeGray(0); c.setLineWidth(1.4); c.roundRect(296, 655, 62, 22, 9, fill=1); c.setFillColorRGB(.86, .70, .48); c.rect(312, 658, 30, 16, fill=1); T(327, 663, "5 A", 9, True, "c"); T(327, 684, "inline fuse, on red", 8.8, True, "c")
+cw([(236, 646), (598, 646), (598, 561), (GX_[4]+7, 561)], BLK)
+cw([(358, 666), (584, 666), (584, 604), (RX[4]+7, 604)], RED)
+lever(RX, 594); T(40, 621, "Two 1:5 lever connectors, drawn wide. Top = +, bottom = GND.", 8.4, True); T(RX[0]+53, 600, "+", 12, True, "c")
+lever(GX_, 551); T(GX_[0]+24, 557.5, "GND", 8.4, True, "c")
+VOLT = ["6.0 V", "6.0 V", "6.0 V", "5.2 V", "5.2 V"]; NAME = ["J1", "J2", "J3", "J4 J5 J6", "Gripper"]
+for i in range(5):
+    r_, g_ = RX[i], GX_[i]; m = (r_+g_)/2; x0 = r_-18
+    cw([(r_, 594), (r_, 530)], RED); cw([(g_, 551), (g_, 530)], BLK)
+    # board
+    c.setLineWidth(1.5); c.setStrokeGray(0); c.setFillGray(1); c.roundRect(x0, 424, 94, 106, 4, fill=1)
+    for x, y, s_ in ((r_, 522, "IN+"), (g_, 522, "IN−"), (r_, 432, "OUT+"), (g_, 432, "OUT−")):
+        c.setFillGray(.8); c.circle(x, y, 4, fill=1); T(x, y-14 if y > 500 else y+8, s_, 7.4, True, "c")
+    c.setFillGray(1); c.setStrokeGray(0); c.setLineWidth(1.2); c.roundRect(m-13, 456, 26, 26, 5, fill=1); c.circle(m, 469, 8); c.rect(m+18, 463, 22, 12, fill=1); c.circle(m+23, 469, 3.4); c.line(m+20.6, 469, m+25.4, 469)
+    T(x0+5, 465, "LM", 7, True); T(x0+5, 457, "2596", 7, True)
+    c.setFillGray(0); c.roundRect(m-24, 486, 48, 17, 4, fill=1); T(m, 490.5, VOLT[i], 11.5, True, "c", 1)
+    # outputs
+    yb = 316; cw([(r_, 428), (r_, yb+20)], RED); cw([(g_, 428), (g_, yb+20)], BLK)
+    # capacitor with stripe on the GND side
+    c.setLineWidth(1.4); c.setStrokeGray(.35); c.line(m-6, 374, m-6, 364); c.line(m-6, 364, r_, 364); c.line(m+6, 374, m+6, 364); c.line(m+6, 364, g_, 364)
+    c.setStrokeGray(0); c.setFillGray(1); c.roundRect(m-13, 374, 26, 36, 3, fill=1); c.setFillGray(.35); c.rect(m+3, 374, 7.5, 36, fill=1, stroke=0); T(m+6.8, 389, "−", 9, True, "c", 1); T(m-6, 388, "+", 10, True, "c"); T(m, 353, "1000 µF", 7.4, True, "c"); T(m, 302, "1:2" if i < 3 else "1:4" if i == 3 else "1:1", 7.6, True, "c")
+    cdot(r_, 364, RED); cdot(g_, 364, BLK)
+    # connectors and servos
+    wr = i == 3
+    if wr:
+        rs_, gs_ = [r_-11, r_, r_+11], [g_-11, g_, g_+11]; lever(rs_+[r_+22], yb); lever(gs_+[g_+22], yb)
+    else: rs_, gs_ = [r_], [g_]; lever(rs_, yb); lever(gs_, yb)
+    for x in rs_: cw([(x, yb), (x, 268)], RED)
+    for x in gs_: cw([(x, yb), (x, 268)], BRN)
+    box(x0, 226, 94, 42, 5, 1.6, .93); T(m, 249, NAME[i], 12, True, "c"); T(m, 234, ("MG996R" if i < 3 else "3× MS18" if wr else "MS18"), 9, a="c")
+xg = GX_[3]+22; cw([(xg, 316), (xg, 206), (330, 206)], BLK); tag(330, 202, "to ESP32 GND (step 11)", 9, "r")
+legend(182)
+box(40, 46, 336, 124, 9, 1.8)
+para(52, 154, ["*1. Set 6.0 V and 5.2 V with the multimeter, no servo connected.", "2. Capacitor: 1000 µF. Grey stripe to OUT−. Backwards, it can burst.", "    Fix its legs at the board's OUT pads or terminals.", "3. Check + and − at the jack with the multimeter.", "4. Lever connectors: 1:2 for J1 to J3, 1:4 for J4 to J6, 1:1 for the gripper.",
+  "5. Dupont wire is thin: double it for power, keep it under 15 cm.", "6. Boards with bare pads need solder. Never use the mains cord."], 7.9, 15)
+box(388, 46, 184, 124, 9, 1); T(398, 153, "Only 4 boards?", 11, True)
+para(398, 136, ["The gripper can share the J4-J6", "board. Run its red and brown wires", "to the same OUT+ and OUT−.", "A hard squeeze can then slow or", "reset the wrist servos. Five boards", "is the safer setup."], 8.2, 14.5)
+end()
+
+# --------------------------------------------------------------- 15 signal
+step(11, "Signal wires, E-stop and USB")
+T(134, PH-88, "Find each pin by the name printed on the board. The order can differ.", 10.5)
+PL = ["EN", "VP", "VN", "D34", "D35", "D32", "D33", "D25", "D26", "D27", "D14", "D12", "D13", "GND", "VIN"]; PR = ["D23", "D22", "TX0", "RX0", "D21", "D19", "D18", "D5", "TX2", "RX2", "D4", "D2", "D15", "GND", "3V3"]
+ex0, ex1, ey1, pt = 262, 372, 640, 21.; py = lambda k: ey1-26-k*pt; bot = py(14)-22
+c.setLineWidth(1.8); c.setStrokeGray(0); c.setFillGray(1); c.roundRect(ex0, bot, ex1-ex0, ey1-bot, 7, fill=1)
+c.setFillGray(.88); c.rect(ex0+34, py(4)-4, 42, 84, fill=1); T(317, py(2)-4, "ESP32", 10, True, "c"); T(317, py(2)-17, "DevKit", 8, a="c")
+c.setFillGray(.8); c.roundRect(302, bot-7, 30, 18, 4, fill=1); T(317, bot+17, "USB-C", 7.6, True, "c")
+USE = {"D32", "D33", "D25", "D26", "D27", "D13", "D19", "D4"}
+for k in range(15):
+    for s_, x, a_ in ((PL[k], ex0+7, "l"), (PR[k], ex1-7, "r")):
+        on = s_ in USE or (s_ == "GND"); xx = x+(9 if a_ == "l" else -9); c.setStrokeGray(0); c.setLineWidth(1); c.setFillGray(0 if on else .85); c.circle(x, py(k), 3.6 if on else 2.6, fill=1); T(xx, py(k)-3, s_, 8.4 if on else 6.6, on, a_, 0 if on else .5)
+def servo(x, y, n, kind, side):
+    box(x, y-15, 76, 30, 4, 1.4, .93); T(x+38, y+2, n, 11, True, "c"); T(x+38, y-10, kind, 7.6, a="c")
+    p = x+76 if side == "l" else x; d = 1 if side == "l" else -1
+    for k, col in ((-6, RED), (-12, BRN)): cw([(p, y+k+3), (p+16*d, y+k+3)], col, 2.2, False); c.setFillColorRGB(*col); c.circle(p+16*d, y+k+3, 2.4, fill=1, stroke=0)
+    return p, y+7
+SV = [("J5", "MS18", "D32"), ("J6", "MS18", "D33"), ("J2", "MG996R", "D25"), ("J3", "MG996R", "D26"), ("J4", "MS18", "D27"), ("J1", "MG996R", "D13")]
+for i, (n, kd, pin) in enumerate(SV):
+    y = 604-i*49; p = servo(40, y, n, kd, "l"); q = (ex0+3, py(PL.index(pin))); cw(bez(p, q, 118, -56), ORG, 2.8); tag(140, p[1]-2.7, "GPIO"+pin[1:], 7.6, "l")
+yg = 304; lever([52, 64, 76, 88, 100], yg-12); T(40, yg+14, "GND of the J4-J6 board (1:4)", 8, True); cw(bez((107, yg-2), (ex0+3, py(13)), 80, -60), BLK, 2.8); tag(118, yg-30, "shared GND: required", 7.6, "l")
+p = servo(496, 545, "Gripper", "MS18", "r"); cw(bez(p, (ex1-3, py(5)), -50, 45), ORG, 2.8); tag(476, 566, "GPIO19", 7.6, "r"); T(572, 515, "Reserved. The firmware does", 7.8, a="r"); T(572, 504, "not drive the gripper yet.", 7.8, a="r")
+bx, by = 522, 372; c.setLineWidth(1.6); c.setStrokeGray(0); c.setFillGray(1); c.rect(bx-22, by-22, 44, 44, fill=1); c.setFillColorRGB(*RED); c.circle(bx, by, 13, fill=1)
+c.setLineWidth(3); c.setStrokeGray(.45); [c.line(bx+sx*22, by+sy*13, bx+sx*31, by+sy*13) for sx in (-1, 1) for sy in (-1, 1)]; c.setStrokeGray(0)
+T(bx, by+30, "E-stop button", 9.4, True, "c")
+cw(bez((bx-31, by+13), (ex1-3, py(10)), -50, 45), ORG, 2.8); tag(462, by+31, "GPIO4", 7.6, "r")
+cw([(bx+31, by-13), (bx+42, by-13), (bx+42, by-46), (430, by-46), (430, py(13)), (ex1-3, py(13))], BLK, 2.8); tag(520, by-49, "GND", 7.6, "c")
+T(572, by-70, "Use two legs that are diagonal", 7.8, a="r"); T(572, by-81, "from each other.", 7.8, a="r")
+# laptop
+cw([(317, bot-7), (317, 236), (391, 236)], GRY, 4.2); c.setLineWidth(1.6); c.setStrokeGray(0); c.setFillGray(1); c.roundRect(392, 226, 82, 52, 4, fill=1); c.setFillGray(.9); c.rect(398, 232, 70, 40, fill=1); c.setFillGray(1); k = c.beginPath(); k.moveTo(392, 226); k.lineTo(474, 226); k.lineTo(488, 212); k.lineTo(378, 212); k.close(); c.drawPath(k, fill=1); T(433, 248, "laptop", 10, True, "c"); T(306, 232, "USB-A to USB-C", 8.4, True, "r")
+legend(186)
+box(40, 46, 532, 128, 9, 1.8)
+para(54, 156, ["*1. Only orange wires and GND go to the ESP32. Never connect a red servo wire to it.", "2. The short red and brown ends here go to the LM2596 boards (step 10).", "3. Without the shared GND the servos twitch or do nothing. One black wire is enough: all boards share GND.",
+  "4. The ESP32 gets its power from USB only. Leave VIN and 3V3 empty.", "5. The E-stop stops the servo pulses, not the power. Unplug the battery to cut power.", "*6. Before the battery goes in: check every board for a short between + and GND."], 8.7, 17)
+end()
+
+# ------------------------------------------------------------- 16 power-up
+step(12, "First power-up")
 Art([(n, O) for n in ALL], (392, 330, 180, 340), (0, 0, 214), (.75, -1, .3), 460)
 rows = [("1", "Flash", ["Open firmware/esp32_micro6 in the Arduino IDE.", "Board: DOIT ESP32 DEVKIT V1. Upload."]),
  ("2", "Clamp and lift", ["Clamp the base. Hold the arm straight up.", "The first pulse makes the servos jump to centre."]),

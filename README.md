@@ -21,7 +21,7 @@ A small 6-axis servo arm with a two-finger gripper, for trying out reinforcement
 
 | What | Where |
 |---|---|
-| Assembly guide (14 pages, illustrated) | [docs/ASSEMBLY_GUIDE.pdf](docs/ASSEMBLY_GUIDE.pdf), [text version](docs/ASSEMBLY_GUIDE.md) |
+| Assembly guide (16 pages, illustrated) | [docs/ASSEMBLY_GUIDE.pdf](docs/ASSEMBLY_GUIDE.pdf), [text version](docs/ASSEMBLY_GUIDE.md) |
 | Print plates (3MF) | [plate 1](print/plate1_base_and_upper_arm.3mf), [plate 2](print/plate2_coupon_turret_and_wrist.3mf), [single STLs](print/stl) |
 | STEP assembly and parts | [cad/micro6_arm_assembly.step](cad/micro6_arm_assembly.step), [cad/parts](cad/parts) |
 | Bill of materials | [BOM.md](BOM.md), [BOM.csv](BOM.csv) |
@@ -47,7 +47,7 @@ A small 6-axis servo arm with a two-finger gripper, for trying out reinforcement
 | ESP32 GPIO | 13 | 25 | 26 | 27 | 32 | 33 | 4 |
 | Mega 2560 pin | 2 | 3 | 5 | 6 | 7 | 8 | 22 |
 
-Battery, 5 A fuse, then five LM2596 converters: one each for J1, J2 and J3 at 5.8 V, one for J4 to J6 at 5.2 V, and one for the gripper at 5.2 V. GPIO19 on the ESP32 is reserved for the gripper signal. Each output gets a 1000 µF capacitor. Join all grounds.
+Battery, 5 A fuse, then five LM2596 converters: one each for J1, J2 and J3 at 6.0 V, one for J4 to J6 at 5.2 V, and one for the gripper at 5.2 V. GPIO19 on the ESP32 is reserved for the gripper signal. Each output gets a 1000 µF capacitor. Join all grounds.
 
 ```bash
 python control/serial_bridge.py COM5 center      # before fitting any horn

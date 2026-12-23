@@ -48,7 +48,7 @@ Weights are estimates for 4 walls and 25 % gyroid. A PrusaSlicer check gave 197 
 | Item | Need | Owned | To buy | Use |
 |---|---|---|---|---|
 | ESP32 DevKit V1 Type-C | 1 | 1 | 0 | Controller (Mega 2560 firmware also included) |
-| LM2596 buck converter | 5 | 5 | 0 | One per MG996R at 5.8 V, one for J4 to J6 at 5.2 V, one for the gripper at 5.2 V |
+| LM2596 buck converter | 5 | 5 | 0 | One per MG996R at 6.0 V, one for J4 to J6 at 5.2 V, one for the gripper at 5.2 V |
 | 1000 uF 25 V capacitor | 5 | 10 | 0 | One on each LM2596 output |
 | Battery, 9-12.6 V, 5 A | 1 | 1 | 0 | Servo power |
 | DC barrel jack to wires | 1 | 1 | 0 | Battery lead |
@@ -86,7 +86,7 @@ Weights are estimates for 4 walls and 25 % gyroid. A PrusaSlicer check gave 197 
 
 ## Optional upgrades (not needed)
 
-- 6 V, 5 A or larger regulated supply, to replace the battery and the three 5.8 V converters.
+- 6 V, 5 A or larger regulated supply, to replace the battery and the three 6.0 V converters.
 - PCA9685 servo driver, if you later need the ESP32 pins for other things.
 - Latching power switch rated 10 A, for an E-stop that really cuts servo power.
 - AS5600 encoders (4 are in the inventory) for true joint feedback. They need diametric magnets and new brackets.

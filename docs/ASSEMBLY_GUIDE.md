@@ -57,21 +57,33 @@ Join the forearm to J3 exactly as in step 5. Thread the J4 lead through the deck
 5. Fit 2× M2×4 into the horn. Fit the bush and M3×12 on the idler finger. It must still swing freely.
 6. Move the jaws by hand. The tips touch when closed and are about 50 mm apart when open.
 
-## 9. Wiring
+## 9. Route the wires down the arm
+All leads run down the back of the arm, on the bush side.
+- Extend each servo lead with Dupont wires first, same colour to same colour, and tape every joint. Label both ends.
+- Tie the bundle at seven points: gripper palm, tool bracket, wrist bracket, forearm, upper arm, shoulder bracket and the base plate behind the rear slot. Use zip ties or electrical tape, and never tie across a joint.
+- Leave 40 mm of spare wire at each of J2 to J6, and about 150 mm at J1.
+- The arm wires cannot pass through the bearing. They hang outside in the J1 loop. Only the J1 servo lead uses the rear slot.
+- Bend every joint by hand. No loop may pull tight.
+
+## 10 and 11. Power and signal wires
+Red is +, black or brown is GND, orange is signal. Check the MS18 colours first.
+
 | Signal | J1 | J2 | J3 | J4 | J5 | J6 | E-stop to GND |
 |---|---|---|---|---|---|---|---|
 | ESP32 GPIO | 13 | 25 | 26 | 27 | 32 | 33 | 4 |
 | Mega 2560 pin | 2 | 3 | 5 | 6 | 7 | 8 | 22 |
 
 - Battery + goes through the 5 A fuse, then splits to five LM2596 boards. Battery − splits the same way.
-- J1, J2 and J3 each get their own LM2596 at 5.8 V. J4, J5 and J6 share one at 5.2 V. The gripper has its own at 5.2 V.
+- J1, J2 and J3 each get their own LM2596 at 6.0 V. J4, J5 and J6 share one at 5.2 V. The gripper has its own at 5.2 V.
 - The gripper signal goes to ESP32 GPIO19. The current firmware drives J1 to J6 only, so the jaws do not move yet.
 - Set every output with the multimeter before connecting a servo.
-- Put a 1000 µF capacitor on each output, stripe to GND.
+- Put a 1000 µF capacitor on each board's OUT pads, stripe to OUT−.
+- With only four boards, the gripper can share the J4 to J6 board. A hard squeeze can then slow or reset the wrist servos.
+- Wire the E-stop button from GPIO4 to GND, using two diagonal legs.
 - Join converter GND to ESP32 GND. Power the ESP32 from the laptop's USB only.
 - Do not use the bare-lead mains cord.
 
-## 10. First power-up
+## 12. First power-up
 1. Flash `firmware/esp32_micro6` (board: DOIT ESP32 DEVKIT V1).
 2. Clamp the base and hold the arm straight up. The first pulse makes the servos jump to centre.
 3. Run `python control/serial_bridge.py PORT home` and press the button. The arm must go limp.
@@ -93,3 +105,5 @@ Join the forearm to J3 exactly as in step 5. Thread the J4 lead through the deck
 ![Page 12](pages/page-12.png)
 ![Page 13](pages/page-13.png)
 ![Page 14](pages/page-14.png)
+![Page 15](pages/page-15.png)
+![Page 16](pages/page-16.png)

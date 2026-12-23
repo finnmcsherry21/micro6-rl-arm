@@ -15,7 +15,7 @@ R = [  # group, label, inventory name, need, use
  ("Servos and bearing", "MS18 micro servo (with horn and centre screw)", "MS18 micro servo", 4, "J4, J5, J6, gripper"),
  ("Servos and bearing", "6007 ball bearing 35x62x14 mm", "Deep groove ball bearing 6007 (35x62x14 mm)", 1, "J1 turntable"),
  ("Electronics", "ESP32 DevKit V1 Type-C", "ESP32 DEVKIT V1 TYPE-C", 1, "Controller (Mega 2560 firmware also included)"),
- ("Electronics", "LM2596 buck converter", "LM2596 buck converter", 5, "One per MG996R at 5.8 V, one for J4 to J6 at 5.2 V, one for the gripper at 5.2 V"),
+ ("Electronics", "LM2596 buck converter", "LM2596 buck converter", 5, "One per MG996R at 6.0 V, one for J4 to J6 at 5.2 V, one for the gripper at 5.2 V"),
  ("Electronics", "1000 uF 25 V capacitor", "1000 uF Capacitor", 5, "One on each LM2596 output"),
  ("Electronics", "Battery, 9-12.6 V, 5 A", "5A, 9-12.6V Battery", 1, "Servo power"),
  ("Electronics", "DC barrel jack to wires", "DC Barrel Jack to wires", 1, "Battery lead"),
@@ -61,6 +61,6 @@ for g in ("Printed parts", "Servos and bearing", "Electronics", "Fasteners"):
     else:
         o += ["| Item | Need | Owned | To buy | Use |", "|---|---|---|---|---|"]+[f"| {r['item']} | {r['need']} | {r['owned']} | {r['to_buy']} | {r['use']} |" for r in rows if r["group"] == g]+[""]
 o += ["**Power note:** the gripper has its own LM2596, because a servo that keeps squeezing draws a lot of current and could pull down the wrist supply. This uses all 5 boards, so there is no spare.", ""]
-o += ["## Optional upgrades (not needed)", "", "- 6 V, 5 A or larger regulated supply, to replace the battery and the three 5.8 V converters.", "- PCA9685 servo driver, if you later need the ESP32 pins for other things.",
+o += ["## Optional upgrades (not needed)", "", "- 6 V, 5 A or larger regulated supply, to replace the battery and the three 6.0 V converters.", "- PCA9685 servo driver, if you later need the ESP32 pins for other things.",
       "- Latching power switch rated 10 A, for an E-stop that really cuts servo power.", "- AS5600 encoders (4 are in the inventory) for true joint feedback. They need diametric magnets and new brackets.", ""]
 open(ROOT+"/BOM.md", "w").write("\n".join(o)); print(len(rows), "rows, nothing to buy")

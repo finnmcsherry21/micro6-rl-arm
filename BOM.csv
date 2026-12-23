@@ -24,7 +24,7 @@ Servos and bearing,MG996R servo (with 25T horn and centre screw),3,8,0,0.00,,"J1
 Servos and bearing,MS18 micro servo (with horn and centre screw),4,10,0,0.00,,"J4, J5, J6, gripper"
 Servos and bearing,6007 ball bearing 35x62x14 mm,1,1,0,0.00,,J1 turntable
 Electronics,ESP32 DevKit V1 Type-C,1,1,0,0.00,,Controller (Mega 2560 firmware also included)
-Electronics,LM2596 buck converter,5,5,0,0.00,,"One per MG996R at 5.8 V, one for J4 to J6 at 5.2 V, one for the gripper at 5.2 V"
+Electronics,LM2596 buck converter,5,5,0,0.00,,"One per MG996R at 6.0 V, one for J4 to J6 at 5.2 V, one for the gripper at 5.2 V"
 Electronics,1000 uF 25 V capacitor,5,10,0,0.00,,One on each LM2596 output
 Electronics,"Battery, 9-12.6 V, 5 A",1,1,0,0.00,,Servo power
 Electronics,DC barrel jack to wires,1,1,0,0.00,,Battery lead
