@@ -1,0 +1,45 @@
+{
+ "targets": 400,
+ "cases": {
+  "only sag": {
+   "median_mm": 3.1,
+   "p90_mm": 7.3,
+   "within_15mm_percent": 100
+  },
+  "only gear play": {
+   "median_mm": 3.1,
+   "p90_mm": 5.1,
+   "within_15mm_percent": 100
+  },
+  "only dead band": {
+   "median_mm": 1.7,
+   "p90_mm": 3.2,
+   "within_15mm_percent": 100
+  },
+  "only calibration error (±2°)": {
+   "median_mm": 7.4,
+   "p90_mm": 14.4,
+   "within_15mm_percent": 92
+  },
+  "everything": {
+   "median_mm": 8.8,
+   "p90_mm": 18.1,
+   "within_15mm_percent": 82
+  },
+  "everything, sag compensation": {
+   "median_mm": 8.0,
+   "p90_mm": 15.4,
+   "within_15mm_percent": 89
+  },
+  "everything, calibrated to ±0.5°": {
+   "median_mm": 5.9,
+   "p90_mm": 11.0,
+   "within_15mm_percent": 97
+  },
+  "calibrated and sag compensation": {
+   "median_mm": 3.5,
+   "p90_mm": 6.6,
+   "within_15mm_percent": 100
+  }
+ }
+}

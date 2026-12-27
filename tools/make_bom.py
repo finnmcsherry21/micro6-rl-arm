@@ -15,7 +15,7 @@ R = [  # group, label, inventory name, need, use
  ("Servos and bearing", "MS18 micro servo (with horn and centre screw)", "MS18 micro servo", 4, "J4, J5, J6, gripper"),
  ("Servos and bearing", "6007 ball bearing 35x62x14 mm", "Deep groove ball bearing 6007 (35x62x14 mm)", 1, "J1 turntable"),
  ("Electronics", "ESP32 DevKit V1 Type-C", "ESP32 DEVKIT V1 TYPE-C", 1, "Controller (Mega 2560 firmware also included)"),
- ("Electronics", "LM2596 buck converter", "LM2596 buck converter", 5, "One per MG996R at 6.0 V, one for J4 to J6 at 5.2 V, one for the gripper at 5.2 V"),
+ ("Electronics", "LM2596 buck converter", "LM2596 buck converter", 5, "One per MG996R at 6.0 V, one for J4 and J5 at 5.2 V, one for J6 and the gripper at 5.2 V"),
  ("Electronics", "1000 uF 25 V capacitor", "1000 uF Capacitor", 5, "One on each LM2596 output"),
  ("Electronics", "Battery, 9-12.6 V, 5 A", "5A, 9-12.6V Battery", 1, "Servo power"),
  ("Electronics", "DC barrel jack to wires", "DC Barrel Jack to wires", 1, "Battery lead"),
@@ -24,9 +24,9 @@ R = [  # group, label, inventory name, need, use
  ("Electronics", "Tactile push button", "Tactile push button", 1, "E-stop (stops pulses)"),
  ("Electronics", "830-point breadboard", "830 tie-point breadboard", 1, "ESP32 and signal wiring"),
  ("Electronics", "1:5 lever connector", "1:5 Lever Wire Connector", 2, "12 V + and GND split to five converters"),
- ("Electronics", "1:4 lever connector", "1:4 Lever Wire Connector", 2, "5.2 V rail and GND to three MS18"),
+ ("Electronics", "1:4 lever connector", "1:4 Lever Wire Connector", 2, "5.2 V rail and GND to J4, J5 and the ESP32 GND"),
  ("Electronics", "1:2 lever connector", "1:2 Lever Wire Connector", 6, "Converter to MG996R power joints"),
- ("Electronics", "1:1 lever connector", "1:1 Lever Wire Connector", 2, "Converter to gripper servo power joints"),
+ ("Electronics", "1:1 lever connector", "1:1 Lever Wire Connector", 4, "Converter to J6 and gripper servo power joints"),
  ("Electronics", "Dupont wire", "Dupont Wires", 60, "Signal, lead extensions, doubled short power runs"),
  ("Electronics", "USB-A to USB-C cable", "USB-A to USB-C Wire", 1, "Laptop to ESP32"),
  ("Fasteners", "M2x4 SHCS", "M2x4 socket head screw", S["M2x4"], "Drive finger to its horn"),
@@ -48,8 +48,8 @@ for g, l, iname, n, u in R:
     h = have(iname); rows.append(dict(group=g, item=l, need=n, owned=h, to_buy=max(0, n-h), cost_usd="0.00" if h >= n else "?", grams="", use=u))
 assert all(r["to_buy"] == 0 for r in rows), [r for r in rows if r["to_buy"]]
 with open(ROOT+"/BOM.csv", "w", newline="") as f:
-    w = csv.DictWriter(f, fieldnames=["group", "item", "need", "owned", "to_buy", "cost_usd", "grams", "use"]); w.writeheader(); w.writerows(rows)
-o = ["# Bill of materials", "", "**Parts to buy: $0.00.** Every item below was checked against the parts inventory on December 23, 2026.", "",
+    w = csv.DictWriter(f, fieldnames=["group", "item", "need", "owned", "to_buy", "cost_usd", "grams", "use"], lineterminator="\n"); w.writeheader(); w.writerows(rows)
+o = ["# Bill of materials", "", "**Parts to buy: $0.00.** Every item below was checked against the parts inventory on December 27, 2026.", "",
      "Two shop supplies were not found in the inventory. You may need them:", "",
      "- **Solder**, if your LM2596 boards have bare pads instead of screw terminals.",
      "- **Thicker hookup wire (18-22 AWG)** for servo power. Short, doubled Dupont wires are the no-cost option.", ""]
@@ -60,7 +60,7 @@ for g in ("Printed parts", "Servos and bearing", "Electronics", "Fasteners"):
         o += ["", "Weights are estimates for 4 walls and 25 % gyroid. A PrusaSlicer check gave 197 g for plate 1 and 142 g for plate 2, 339 g in total.", ""]
     else:
         o += ["| Item | Need | Owned | To buy | Use |", "|---|---|---|---|---|"]+[f"| {r['item']} | {r['need']} | {r['owned']} | {r['to_buy']} | {r['use']} |" for r in rows if r["group"] == g]+[""]
-o += ["**Power note:** the gripper has its own LM2596, because a servo that keeps squeezing draws a lot of current and could pull down the wrist supply. This uses all 5 boards, so there is no spare.", ""]
-o += ["## Optional upgrades (not needed)", "", "- 6 V, 5 A or larger regulated supply, to replace the battery and the three 6.0 V converters.", "- PCA9685 servo driver, if you later need the ESP32 pins for other things.",
+o += ["**Power note:** the four MS18s are split two and two. Three on one LM2596 could pull 4.35 A if they jam, and the board gives 3 A at most. J6 shares with the gripper because it carries almost no load. This uses all 5 boards, so there is no spare.", ""]
+o += ["## Optional upgrades (not needed)", "", "- 5 equal 10 kΩ resistors, for the low-battery check in the firmware (off by default).", "- 6 V, 5 A or larger regulated supply, to replace the battery and the three 6.0 V converters.", "- PCA9685 servo driver, if you later need the ESP32 pins for other things.",
       "- Latching power switch rated 10 A, for an E-stop that really cuts servo power.", "- AS5600 encoders (4 are in the inventory) for true joint feedback. They need diametric magnets and new brackets.", ""]
 open(ROOT+"/BOM.md", "w").write("\n".join(o)); print(len(rows), "rows, nothing to buy")

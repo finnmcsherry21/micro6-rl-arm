@@ -30,6 +30,7 @@ A small 6-axis servo arm with a two-finger gripper, for trying out reinforcement
 | Kinematics and serial control | [control](control) |
 | Firmware | [ESP32](firmware/esp32_micro6/esp32_micro6.ino), [Mega 2560](firmware/mega2560_micro6/mega2560_micro6.ino) |
 | Design notes and check results | [docs/DESIGN_NOTES.md](docs/DESIGN_NOTES.md) |
+| Engineering analysis | [docs/ENGINEERING_ANALYSIS.md](docs/ENGINEERING_ANALYSIS.md), scripts in [analysis](analysis) |
 | Renders | [three views](renders/assembly_ortho.png), [exploded](renders/assembly_exploded.png), [plates](renders/plate_layout.png) |
 
 ## Print
@@ -47,7 +48,7 @@ A small 6-axis servo arm with a two-finger gripper, for trying out reinforcement
 | ESP32 GPIO | 13 | 25 | 26 | 27 | 32 | 33 | 4 |
 | Mega 2560 pin | 2 | 3 | 5 | 6 | 7 | 8 | 22 |
 
-Battery, 5 A fuse, then five LM2596 converters: one each for J1, J2 and J3 at 6.0 V, one for J4 to J6 at 5.2 V, and one for the gripper at 5.2 V. GPIO19 on the ESP32 is reserved for the gripper signal. Each output gets a 1000 µF capacitor. Join all grounds.
+Battery, 5 A fuse, then five LM2596 converters: one each for J1, J2 and J3 at 6.0 V, one for J4 and J5 at 5.2 V, and one for J6 and the gripper at 5.2 V. GPIO19 on the ESP32 is reserved for the gripper signal. Each output gets a 1000 µF capacitor. Join all grounds.
 
 ```bash
 python control/serial_bridge.py COM5 center      # before fitting any horn
@@ -74,7 +75,9 @@ Worst case against gravity, gripper fitted, nothing in the jaws:
 | J5 | MS18 | 0.022 | 0.10 | 4.5× |
 | J6 | MS18 | 0.002 | 0.10 | 61× |
 
-"Usable" is a cautious working figure, about two thirds of stall torque. It is not a measured value.
+"Usable" is a cautious figure for short moves, about 60 % of the sellers' stall torque. For holding still for minutes, use 0.43 N·m (40 %, an assumption): J2 then has a 1.5× margin with empty jaws, and about 40 g is the limit at full stretch. None of this is measured.
+
+**[Engineering analysis](docs/ENGINEERING_ANALYSIS.md):** strength, sag, vibration, power, heat and what they mean for training.
 
 ## Software, for later
 
@@ -87,7 +90,7 @@ You can print and build the arm without any of this. A first version is in the r
 ```bash
 pip install -r requirements.txt
 python rl/train.py --algo ppo --steps 3000000 --envs 8
-python rl/eval.py runs/NAME/policy.zip
+python rl/eval.py runs/NAME/policy.zip                       # add --sag-compensation once K.STIFFNESS is measured
 ```
 
 ## Rebuild and test
@@ -97,6 +100,7 @@ pip install -r requirements-dev.txt
 python cad/generate_cad.py && python cad/make_plates.py && python urdf/generate_urdf.py
 python cad/check_interference.py && python cad/render_all.py && python docs/build_guide.py
 python -m pytest -q
+python analysis/fea_links.py && python analysis/arm_analysis.py && python analysis/rl_transfer.py   # slow, about 10 min or more
 ```
 
 All sizes live in `cad/model.py`. The CAD script writes `config/robot.json`, which the URDF, kinematics and RL environment all read.

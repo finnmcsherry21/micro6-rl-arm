@@ -1,6 +1,6 @@
 # Bill of materials
 
-**Parts to buy: $0.00.** Every item below was checked against the parts inventory on December 23, 2026.
+**Parts to buy: $0.00.** Every item below was checked against the parts inventory on December 27, 2026.
 
 Two shop supplies were not found in the inventory. You may need them:
 
@@ -48,7 +48,7 @@ Weights are estimates for 4 walls and 25 % gyroid. A PrusaSlicer check gave 197 
 | Item | Need | Owned | To buy | Use |
 |---|---|---|---|---|
 | ESP32 DevKit V1 Type-C | 1 | 1 | 0 | Controller (Mega 2560 firmware also included) |
-| LM2596 buck converter | 5 | 5 | 0 | One per MG996R at 6.0 V, one for J4 to J6 at 5.2 V, one for the gripper at 5.2 V |
+| LM2596 buck converter | 5 | 5 | 0 | One per MG996R at 6.0 V, one for J4 and J5 at 5.2 V, one for J6 and the gripper at 5.2 V |
 | 1000 uF 25 V capacitor | 5 | 10 | 0 | One on each LM2596 output |
 | Battery, 9-12.6 V, 5 A | 1 | 1 | 0 | Servo power |
 | DC barrel jack to wires | 1 | 1 | 0 | Battery lead |
@@ -57,9 +57,9 @@ Weights are estimates for 4 walls and 25 % gyroid. A PrusaSlicer check gave 197 
 | Tactile push button | 1 | 5 | 0 | E-stop (stops pulses) |
 | 830-point breadboard | 1 | 1 | 0 | ESP32 and signal wiring |
 | 1:5 lever connector | 2 | 2 | 0 | 12 V + and GND split to five converters |
-| 1:4 lever connector | 2 | 2 | 0 | 5.2 V rail and GND to three MS18 |
+| 1:4 lever connector | 2 | 2 | 0 | 5.2 V rail and GND to J4, J5 and the ESP32 GND |
 | 1:2 lever connector | 6 | 6 | 0 | Converter to MG996R power joints |
-| 1:1 lever connector | 2 | 17 | 0 | Converter to gripper servo power joints |
+| 1:1 lever connector | 4 | 17 | 0 | Converter to J6 and gripper servo power joints |
 | Dupont wire | 60 | 1000 | 0 | Signal, lead extensions, doubled short power runs |
 | USB-A to USB-C cable | 1 | 1 | 0 | Laptop to ESP32 |
 
@@ -82,10 +82,11 @@ Weights are estimates for 4 walls and 25 % gyroid. A PrusaSlicer check gave 197 
 | M3x4 insert (4.2 mm OD) | 8 | 30 | 0 | Base plate rim, turntable |
 | M3x6 insert (4.2 mm OD) | 17 | 30 | 0 | Servo mounts, housing, gripper palm |
 
-**Power note:** the gripper has its own LM2596, because a servo that keeps squeezing draws a lot of current and could pull down the wrist supply. This uses all 5 boards, so there is no spare.
+**Power note:** the four MS18s are split two and two. Three on one LM2596 could pull 4.35 A if they jam, and the board gives 3 A at most. J6 shares with the gripper because it carries almost no load. This uses all 5 boards, so there is no spare.
 
 ## Optional upgrades (not needed)
 
+- 5 equal 10 kΩ resistors, for the low-battery check in the firmware (off by default).
 - 6 V, 5 A or larger regulated supply, to replace the battery and the three 6.0 V converters.
 - PCA9685 servo driver, if you later need the ESP32 pins for other things.
 - Latching power switch rated 10 A, for an E-stop that really cuts servo power.

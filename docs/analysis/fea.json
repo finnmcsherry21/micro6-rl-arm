@@ -1,0 +1,551 @@
+{
+ "shoulder_bracket": {
+  "mass_fraction": 0.702,
+  "hold": {
+   "F_N": 2.544,
+   "M_Nmm": 281.0,
+   "coarse": {
+    "mesh_mm": 3.5,
+    "nodes": 25229,
+    "tets": 13540,
+    "quality_min": 0.078,
+    "quality_mean": 0.711,
+    "solver_residual": 1.4205435066395448e-12,
+    "load_x_N": 2.7328,
+    "reaction_x_N": 2.7328,
+    "vm_p995_MPa": 0.6510901709615735,
+    "vm_max_MPa": 0.9976658478801261,
+    "at_mm": [
+     -6.9,
+     -2.8,
+     78.9
+    ],
+    "dx_mm": 0.005404747114032951,
+    "rot_rad": 0.00014344516213556167
+   },
+   "fine": {
+    "mesh_mm": 2.2,
+    "nodes": 42880,
+    "tets": 24095,
+    "quality_min": 0.153,
+    "quality_mean": 0.773,
+    "solver_residual": 2.260751468351222e-12,
+    "load_x_N": 2.7328,
+    "reaction_x_N": 2.7328,
+    "vm_p995_MPa": 0.6313325917948441,
+    "vm_max_MPa": 0.9275192774703968,
+    "at_mm": [
+     -7.3,
+     -2.5,
+     79.7
+    ],
+    "dx_mm": 0.005470322467248075,
+    "rot_rad": 0.00014515394272734313
+   },
+   "SF_on_p995": 55.4,
+   "change_dx_percent": 1.2,
+   "change_rot_percent": 1.2
+  },
+  "hold_servo_ignored": {
+   "F_N": 2.544,
+   "M_Nmm": 281.0,
+   "coarse": {
+    "mesh_mm": 3.5,
+    "nodes": 25229,
+    "tets": 13540,
+    "quality_min": 0.078,
+    "quality_mean": 0.711,
+    "solver_residual": 2.095644543303464e-10,
+    "load_x_N": 2.7328,
+    "reaction_x_N": 2.7328,
+    "vm_p995_MPa": 1.9118996598277302,
+    "vm_max_MPa": 2.440631202259613,
+    "at_mm": [
+     -3.1,
+     -20.3,
+     117.9
+    ],
+    "dx_mm": 0.23949500762315215,
+    "rot_rad": 0.006843124058648086
+   },
+   "fine": {
+    "mesh_mm": 2.2,
+    "nodes": 42880,
+    "tets": 24095,
+    "quality_min": 0.153,
+    "quality_mean": 0.773,
+    "solver_residual": 2.165183721116271e-10,
+    "load_x_N": 2.7328,
+    "reaction_x_N": 2.7328,
+    "vm_p995_MPa": 2.019809874821331,
+    "vm_max_MPa": 2.6240605354175104,
+    "at_mm": [
+     2.8,
+     -20.6,
+     111.6
+    ],
+    "dx_mm": 0.2414463743382772,
+    "rot_rad": 0.006898789478755824
+   },
+   "SF_on_p995": 17.3,
+   "change_dx_percent": 0.8,
+   "change_rot_percent": 0.8
+  },
+  "stall": {
+   "F_N": 6.059,
+   "M_Nmm": 1360.0,
+   "coarse": {
+    "mesh_mm": 3.5,
+    "nodes": 25229,
+    "tets": 13540,
+    "quality_min": 0.078,
+    "quality_mean": 0.711,
+    "solver_residual": 5.322072703412594e-13,
+    "load_x_N": 6.2474,
+    "reaction_x_N": 6.2474,
+    "vm_p995_MPa": 2.7506077372163404,
+    "vm_max_MPa": 4.237852178553822,
+    "at_mm": [
+     -6.9,
+     -2.8,
+     78.9
+    ],
+    "dx_mm": 0.02249873093854669,
+    "rot_rad": 0.0006022137184551481
+   },
+   "fine": {
+    "mesh_mm": 2.2,
+    "nodes": 42880,
+    "tets": 24095,
+    "quality_min": 0.153,
+    "quality_mean": 0.773,
+    "solver_residual": 1.4037927126957665e-12,
+    "load_x_N": 6.2474,
+    "reaction_x_N": 6.2474,
+    "vm_p995_MPa": 2.6717970817697805,
+    "vm_max_MPa": 3.9227693338957335,
+    "at_mm": [
+     -7.3,
+     -2.5,
+     79.7
+    ],
+    "dx_mm": 0.022771192132953286,
+    "rot_rad": 0.0006093706436516344
+   },
+   "SF_on_p995": 13.1,
+   "change_dx_percent": 1.2,
+   "change_rot_percent": 1.2
+  },
+  "stall_servo_ignored": {
+   "F_N": 6.059,
+   "M_Nmm": 1360.0,
+   "coarse": {
+    "mesh_mm": 3.5,
+    "nodes": 25229,
+    "tets": 13540,
+    "quality_min": 0.078,
+    "quality_mean": 0.711,
+    "solver_residual": 1.982874675621817e-10,
+    "load_x_N": 6.2474,
+    "reaction_x_N": 6.2474,
+    "vm_p995_MPa": 8.097463213818692,
+    "vm_max_MPa": 10.337425673818645,
+    "at_mm": [
+     -3.1,
+     -20.3,
+     117.9
+    ],
+    "dx_mm": 1.0140887008092567,
+    "rot_rad": 0.0289834171930796
+   },
+   "fine": {
+    "mesh_mm": 2.2,
+    "nodes": 42880,
+    "tets": 24095,
+    "quality_min": 0.153,
+    "quality_mean": 0.773,
+    "solver_residual": 1.9943495112629985e-10,
+    "load_x_N": 6.2474,
+    "reaction_x_N": 6.2474,
+    "vm_p995_MPa": 8.55155296500451,
+    "vm_max_MPa": 11.113426270718449,
+    "at_mm": [
+     2.8,
+     -20.6,
+     111.6
+    ],
+    "dx_mm": 1.022351839469115,
+    "rot_rad": 0.02921921454484884
+   },
+   "SF_on_p995": 4.1,
+   "change_dx_percent": 0.8,
+   "change_rot_percent": 0.8
+  }
+ },
+ "upper_arm": {
+  "mass_fraction": 0.664,
+  "hold": {
+   "F_N": 1.48,
+   "M_Nmm": 90.9,
+   "coarse": {
+    "mesh_mm": 3.5,
+    "nodes": 33713,
+    "tets": 17597,
+    "quality_min": 0.027,
+    "quality_mean": 0.706,
+    "solver_residual": 3.128690319264265e-11,
+    "load_x_N": 1.8949,
+    "reaction_x_N": 1.8949,
+    "vm_p995_MPa": 0.5715179910270843,
+    "vm_max_MPa": 1.1819038985339427,
+    "at_mm": [
+     4.2,
+     -30.1,
+     118.6
+    ],
+    "dx_mm": 0.08159800391195493,
+    "rot_rad": 0.0010204422416152015
+   },
+   "fine": {
+    "mesh_mm": 2.2,
+    "nodes": 73447,
+    "tets": 40745,
+    "quality_min": 0.011,
+    "quality_mean": 0.769,
+    "solver_residual": 3.1812948382177134e-11,
+    "load_x_N": 1.8949,
+    "reaction_x_N": 1.8949,
+    "vm_p995_MPa": 0.5367379616230435,
+    "vm_max_MPa": 1.5586278730297296,
+    "at_mm": [
+     -9.4,
+     25.0,
+     116.3
+    ],
+    "dx_mm": 0.0818509828327717,
+    "rot_rad": 0.001024316897225517
+   },
+   "SF_on_p995": 65.2,
+   "change_dx_percent": 0.3,
+   "change_rot_percent": 0.4
+  },
+  "hold_servo_ignored": {
+   "F_N": 1.48,
+   "M_Nmm": 90.9,
+   "coarse": {
+    "mesh_mm": 3.5,
+    "nodes": 33713,
+    "tets": 17597,
+    "quality_min": 0.027,
+    "quality_mean": 0.706,
+    "solver_residual": 4.288152940326027e-10,
+    "load_x_N": 1.8949,
+    "reaction_x_N": 1.8949,
+    "vm_p995_MPa": 0.7689964868446924,
+    "vm_max_MPa": 1.192682288439621,
+    "at_mm": [
+     4.2,
+     -30.1,
+     118.6
+    ],
+    "dx_mm": 0.1737700465577213,
+    "rot_rad": 0.0037138524368637085
+   },
+   "fine": {
+    "mesh_mm": 2.2,
+    "nodes": 73447,
+    "tets": 40745,
+    "quality_min": 0.011,
+    "quality_mean": 0.769,
+    "solver_residual": 4.5500952750525573e-10,
+    "load_x_N": 1.8949,
+    "reaction_x_N": 1.8949,
+    "vm_p995_MPa": 0.7659673880559722,
+    "vm_max_MPa": 1.5442161742220792,
+    "at_mm": [
+     -9.4,
+     25.0,
+     116.3
+    ],
+    "dx_mm": 0.17483593107194656,
+    "rot_rad": 0.003741529493236986
+   },
+   "SF_on_p995": 45.7,
+   "change_dx_percent": 0.6,
+   "change_rot_percent": 0.7
+  },
+  "stall": {
+   "F_N": 4.994,
+   "M_Nmm": 783.3,
+   "coarse": {
+    "mesh_mm": 3.5,
+    "nodes": 33713,
+    "tets": 17597,
+    "quality_min": 0.027,
+    "quality_mean": 0.706,
+    "solver_residual": 1.6609647717581483e-11,
+    "load_x_N": 5.4096,
+    "reaction_x_N": 5.4096,
+    "vm_p995_MPa": 2.819320417715749,
+    "vm_max_MPa": 5.885709611275732,
+    "at_mm": [
+     4.2,
+     -30.1,
+     118.6
+    ],
+    "dx_mm": 0.4350552813855915,
+    "rot_rad": 0.0056067554650459425
+   },
+   "fine": {
+    "mesh_mm": 2.2,
+    "nodes": 73447,
+    "tets": 40745,
+    "quality_min": 0.011,
+    "quality_mean": 0.769,
+    "solver_residual": 3.757094763502658e-11,
+    "load_x_N": 5.4096,
+    "reaction_x_N": 5.4096,
+    "vm_p995_MPa": 2.65729690661661,
+    "vm_max_MPa": 7.665010687971053,
+    "at_mm": [
+     -9.4,
+     25.0,
+     116.3
+    ],
+    "dx_mm": 0.43651612468534823,
+    "rot_rad": 0.005629601289023386
+   },
+   "SF_on_p995": 13.2,
+   "change_dx_percent": 0.3,
+   "change_rot_percent": 0.4
+  },
+  "stall_servo_ignored": {
+   "F_N": 4.994,
+   "M_Nmm": 783.3,
+   "coarse": {
+    "mesh_mm": 3.5,
+    "nodes": 33713,
+    "tets": 17597,
+    "quality_min": 0.027,
+    "quality_mean": 0.706,
+    "solver_residual": 3.36557993268559e-10,
+    "load_x_N": 5.4096,
+    "reaction_x_N": 5.4096,
+    "vm_p995_MPa": 5.03364619338236,
+    "vm_max_MPa": 6.65119010338536,
+    "at_mm": [
+     3.1,
+     -20.3,
+     227.9
+    ],
+    "dx_mm": 1.0504086018893024,
+    "rot_rad": 0.023615436884324634
+   },
+   "fine": {
+    "mesh_mm": 2.2,
+    "nodes": 73447,
+    "tets": 40745,
+    "quality_min": 0.011,
+    "quality_mean": 0.769,
+    "solver_residual": 3.571279650371596e-10,
+    "load_x_N": 5.4096,
+    "reaction_x_N": 5.4096,
+    "vm_p995_MPa": 5.033250349102532,
+    "vm_max_MPa": 7.500424986070642,
+    "at_mm": [
+     -9.4,
+     25.0,
+     116.3
+    ],
+    "dx_mm": 1.0572927345373224,
+    "rot_rad": 0.023797739734972696
+   },
+   "SF_on_p995": 7.0,
+   "change_dx_percent": 0.7,
+   "change_rot_percent": 0.8
+  }
+ },
+ "forearm": {
+  "mass_fraction": 0.696,
+  "hold": {
+   "F_N": 0.769,
+   "M_Nmm": 56.9,
+   "coarse": {
+    "mesh_mm": 3.5,
+    "nodes": 15959,
+    "tets": 8160,
+    "quality_min": 0.026,
+    "quality_mean": 0.693,
+    "solver_residual": 6.569093918782854e-13,
+    "load_x_N": 0.913,
+    "reaction_x_N": 0.913,
+    "vm_p995_MPa": 0.21351992090474198,
+    "vm_max_MPa": 0.3913609426155059,
+    "at_mm": [
+     4.2,
+     -30.1,
+     228.6
+    ],
+    "dx_mm": 0.00469851993457981,
+    "rot_rad": 0.00024997135414948115
+   },
+   "fine": {
+    "mesh_mm": 2.2,
+    "nodes": 36549,
+    "tets": 19810,
+    "quality_min": 0.012,
+    "quality_mean": 0.74,
+    "solver_residual": 7.809149425210841e-13,
+    "load_x_N": 0.913,
+    "reaction_x_N": 0.913,
+    "vm_p995_MPa": 0.1992065062512737,
+    "vm_max_MPa": 0.434585925590369,
+    "at_mm": [
+     -9.4,
+     25.0,
+     226.3
+    ],
+    "dx_mm": 0.004696503748597478,
+    "rot_rad": 0.0002470748661557343
+   },
+   "SF_on_p995": 175.7,
+   "change_dx_percent": 0.0,
+   "change_rot_percent": 1.2
+  },
+  "hold_servo_ignored": {
+   "F_N": 0.769,
+   "M_Nmm": 56.9,
+   "coarse": {
+    "mesh_mm": 3.5,
+    "nodes": 15959,
+    "tets": 8160,
+    "quality_min": 0.026,
+    "quality_mean": 0.693,
+    "solver_residual": 2.30622918634675e-12,
+    "load_x_N": 0.913,
+    "reaction_x_N": 0.913,
+    "vm_p995_MPa": 0.24374687630185565,
+    "vm_max_MPa": 0.4027572229698301,
+    "at_mm": [
+     4.2,
+     -30.1,
+     228.6
+    ],
+    "dx_mm": 0.005274031961753745,
+    "rot_rad": 0.0005519033961680078
+   },
+   "fine": {
+    "mesh_mm": 2.2,
+    "nodes": 36549,
+    "tets": 19810,
+    "quality_min": 0.012,
+    "quality_mean": 0.74,
+    "solver_residual": 3.6010745926948723e-12,
+    "load_x_N": 0.913,
+    "reaction_x_N": 0.913,
+    "vm_p995_MPa": 0.24864284823792604,
+    "vm_max_MPa": 0.4343423911149399,
+    "at_mm": [
+     -9.4,
+     25.0,
+     226.3
+    ],
+    "dx_mm": 0.0052727077555288545,
+    "rot_rad": 0.0005467892372153755
+   },
+   "SF_on_p995": 140.8,
+   "change_dx_percent": 0.0,
+   "change_rot_percent": 0.9
+  },
+  "stall": {
+   "F_N": 6.246,
+   "M_Nmm": 917.3,
+   "coarse": {
+    "mesh_mm": 3.5,
+    "nodes": 15959,
+    "tets": 8160,
+    "quality_min": 0.026,
+    "quality_mean": 0.693,
+    "solver_residual": 3.704810190760443e-13,
+    "load_x_N": 6.3902,
+    "reaction_x_N": 6.3902,
+    "vm_p995_MPa": 2.8447151126250794,
+    "vm_max_MPa": 5.2857367121648755,
+    "at_mm": [
+     4.2,
+     -30.1,
+     228.6
+    ],
+    "dx_mm": 0.06362036986171456,
+    "rot_rad": 0.0036330405680664213
+   },
+   "fine": {
+    "mesh_mm": 2.2,
+    "nodes": 36549,
+    "tets": 19810,
+    "quality_min": 0.012,
+    "quality_mean": 0.74,
+    "solver_residual": 8.900165878985959e-13,
+    "load_x_N": 6.3902,
+    "reaction_x_N": 6.3902,
+    "vm_p995_MPa": 2.6713141463745123,
+    "vm_max_MPa": 5.4463878516570325,
+    "at_mm": [
+     -9.4,
+     25.0,
+     226.3
+    ],
+    "dx_mm": 0.06358148475023614,
+    "rot_rad": 0.0035874299785924294
+   },
+   "SF_on_p995": 13.1,
+   "change_dx_percent": 0.1,
+   "change_rot_percent": 1.3
+  },
+  "stall_servo_ignored": {
+   "F_N": 6.246,
+   "M_Nmm": 917.3,
+   "coarse": {
+    "mesh_mm": 3.5,
+    "nodes": 15959,
+    "tets": 8160,
+    "quality_min": 0.026,
+    "quality_mean": 0.693,
+    "solver_residual": 2.072421251628894e-12,
+    "load_x_N": 6.3902,
+    "reaction_x_N": 6.3902,
+    "vm_p995_MPa": 3.7837306723621116,
+    "vm_max_MPa": 5.3653077924196255,
+    "at_mm": [
+     4.2,
+     -30.1,
+     228.6
+    ],
+    "dx_mm": 0.07039814002548982,
+    "rot_rad": 0.008463432447335734
+   },
+   "fine": {
+    "mesh_mm": 2.2,
+    "nodes": 36549,
+    "tets": 19810,
+    "quality_min": 0.012,
+    "quality_mean": 0.74,
+    "solver_residual": 3.1929983848276857e-12,
+    "load_x_N": 6.3902,
+    "reaction_x_N": 6.3902,
+    "vm_p995_MPa": 3.8655132583157803,
+    "vm_max_MPa": 5.643410418021537,
+    "at_mm": [
+     -9.4,
+     25.0,
+     226.3
+    ],
+    "dx_mm": 0.07037721903185722,
+    "rot_rad": 0.008380981987114695
+   },
+   "SF_on_p995": 9.1,
+   "change_dx_percent": 0.0,
+   "change_rot_percent": 1.0
+  }
+ }
+}

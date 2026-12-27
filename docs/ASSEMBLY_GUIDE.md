@@ -10,7 +10,7 @@ The illustrated version is [ASSEMBLY_GUIDE.pdf](ASSEMBLY_GUIDE.pdf). This page h
 Open plate 2, keep the three coupon parts and print only those.
 - Drop the 6007 bearing into the ring. It stops at the step that fits: 62.3 at the top, then 62.2, 62.1 and 62.0 mm. The CAD uses 62.1.
 - Slide the plug into the bearing bore: 34.7, 34.8, 34.9, 35.0 mm. The CAD uses 34.9.
-- Test M3 inserts in the 4.0, 4.1 and 4.2 mm holes, and M2 inserts in the 3.0, 3.1 and 3.2 mm holes. The CAD uses 4.1 and 3.1.
+- Test M3 inserts in the 4.1, 4.2 and 4.3 mm holes, and M2 inserts in the 3.1, 3.2 and 3.3 mm holes. The CAD uses the insert diameter, 4.2 and 3.2. If they sit loose or bulge, tune XY hole compensation in Bambu Studio.
 - Pass an MG996R and an MS18 body through their windows.
 
 If a fit is off, change `FIT` in `cad/model.py` and rerun `cad/generate_cad.py` and `cad/make_plates.py`.
@@ -74,20 +74,22 @@ Red is +, black or brown is GND, orange is signal. Check the MS18 colours first.
 | Mega 2560 pin | 2 | 3 | 5 | 6 | 7 | 8 | 22 |
 
 - Battery + goes through the 5 A fuse, then splits to five LM2596 boards. Battery − splits the same way.
-- J1, J2 and J3 each get their own LM2596 at 6.0 V. J4, J5 and J6 share one at 5.2 V. The gripper has its own at 5.2 V.
+- J1, J2 and J3 each get their own LM2596 at 6.0 V. J4 and J5 share one at 5.2 V. J6 and the gripper share the last one at 5.2 V, with two wires on each OUT pad and one 1:1 lever connector per wire.
 - The gripper signal goes to ESP32 GPIO19. The current firmware drives J1 to J6 only, so the jaws do not move yet.
 - Set every output with the multimeter before connecting a servo.
 - Put a 1000 µF capacitor on each board's OUT pads, stripe to OUT−.
-- With only four boards, the gripper can share the J4 to J6 board. A hard squeeze can then slow or reset the wrist servos.
+- With only four boards, leave the gripper off, or put all four MS18s on one 5.2 V board. If they jam together they pull about 5.8 A, twice what the board can give, and the wrist can reset.
 - Wire the E-stop button from GPIO4 to GND, using two diagonal legs.
 - Join converter GND to ESP32 GND. Power the ESP32 from the laptop's USB only.
+- Double the power wires: + and GND for each MG996R. One thin Dupont pair loses about 0.8 V when a servo stalls.
+- Optional battery check: five equal 10 kΩ resistors in series from battery + to GND, with the top of the last one (next to GND) to GPIO34 (A0 on the Mega). Set BATTERY_PIN in the firmware. The arm then stops moving below 9.3 V.
 - Do not use the bare-lead mains cord.
 
 ## 12. First power-up
 1. Flash `firmware/esp32_micro6` (board: DOIT ESP32 DEVKIT V1).
 2. Clamp the base and hold the arm straight up. The first pulse makes the servos jump to centre.
 3. Run `python control/serial_bridge.py PORT home` and press the button. The arm must go limp.
-4. Run `python control/serial_bridge.py PORT calibrate` and set 0°, scale and end stops for each joint.
+4. Run `python control/serial_bridge.py PORT calibrate` and set 0°, scale and end stops for each joint. Aim for 0.5° or better: calibration is the largest single source of tip error.
 5. Run `python control/serial_bridge.py PORT demo`.
 
 ## Pages

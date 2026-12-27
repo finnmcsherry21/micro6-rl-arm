@@ -1,0 +1,247 @@
+{
+ "torque": {
+  "hold_Nm": [
+   0.0,
+   0.281,
+   0.091,
+   0.0225,
+   0.0221,
+   0.0016
+  ],
+  "stall_Nm": [
+   1.08,
+   1.08,
+   1.08,
+   0.154,
+   0.154,
+   0.154
+  ],
+  "continuous_Nm": [
+   0.432,
+   0.432,
+   0.432,
+   0.062,
+   0.062,
+   0.062
+  ],
+  "one_joint_ramp_Nm": [
+   0.159,
+   0.438,
+   0.126,
+   0.006,
+   0.031,
+   0.002
+  ],
+  "one_joint_no_ramp_Nm": [
+   0.531,
+   0.805,
+   0.209,
+   0.008,
+   0.047,
+   0.003
+  ],
+  "all_joints_worst_Nm": [
+   0.202,
+   0.55,
+   0.219,
+   0.055,
+   0.063,
+   0.006
+  ],
+  "SF_stall_hold": [
+   1080000.0,
+   3.84,
+   11.86,
+   6.85,
+   6.98,
+   94.05
+  ],
+  "SF_cont_hold": [
+   432000.0,
+   1.54,
+   4.75,
+   2.74,
+   2.79,
+   37.62
+  ],
+  "SF_stall_all_joints": [
+   5.34,
+   1.96,
+   4.93,
+   2.82,
+   2.43,
+   27.2
+  ]
+ },
+ "payload_g": {
+  "usable_SF2": 14.6,
+  "continuous_SF1": 39.6,
+  "continuous_30pct_SF1": 14.3,
+  "usable_SF1.5": 44.7
+ },
+ "option_upper_arm_25mm_shorter_J2_Nm": 0.244,
+ "sag_mm": {
+  "printed_links": {
+   "shoulder bracket": 0.05,
+   "upper arm": 0.28,
+   "forearm": 0.04
+  },
+  "printed_links_servo_screws_loose": {
+   "shoulder bracket": 2.36,
+   "upper arm": 0.91,
+   "forearm": 0.09
+  },
+  "joints_J2_J3_J5": {
+   "soft": [
+    14.38,
+    2.98,
+    2.24
+   ],
+   "middle": [
+    7.19,
+    1.49,
+    1.25
+   ],
+   "stiff": [
+    3.45,
+    0.72,
+    0.56
+   ]
+  },
+  "joints_total": {
+   "soft": 19.6,
+   "middle": 9.9,
+   "stiff": 4.7
+  },
+  "play_total_J2_J3_J5": {
+   "low": 3.1,
+   "high": 12.4
+  }
+ },
+ "modes_Hz": {
+  "straight_out": {
+   "soft": [
+    4.8,
+    5.3,
+    17.4,
+    36.2,
+    45.9,
+    96.4
+   ],
+   "middle": [
+    6.7,
+    7.6,
+    23.8,
+    48.9,
+    63.5,
+    129.6
+   ],
+   "stiff": [
+    9.7,
+    10.9,
+    35.0,
+    72.7,
+    92.9,
+    193.0
+   ]
+  },
+  "upright": {
+   "soft": [
+    4.8,
+    17.4,
+    32.6,
+    43.8,
+    50.8,
+    96.8
+   ],
+   "middle": [
+    6.7,
+    23.8,
+    44.6,
+    61.1,
+    70.3,
+    130.1
+   ],
+   "stiff": [
+    9.7,
+    35.0,
+    65.7,
+    89.0,
+    102.8,
+    193.8
+   ]
+  },
+  "bent": {
+   "soft": [
+    5.5,
+    7.5,
+    13.1,
+    30.0,
+    38.8,
+    71.3
+   ],
+   "middle": [
+    7.7,
+    10.5,
+    18.0,
+    40.5,
+    53.6,
+    95.8
+   ],
+   "stiff": [
+    11.2,
+    15.2,
+    26.4,
+    60.2,
+    78.5,
+    142.7
+   ]
+  }
+ },
+ "first_mode_with_rotor_inertia_0.005": 5.1,
+ "power": {
+  "rail_stall_A_before": {
+   "J1": 2.5,
+   "J2": 2.5,
+   "J3": 2.5,
+   "J4+J5+J6": 4.35,
+   "gripper": 1.45
+  },
+  "rail_stall_A_after": {
+   "J1": 2.5,
+   "J2": 2.5,
+   "J3": 2.5,
+   "J4+J5": 2.9,
+   "J6+gripper": 2.9
+  },
+  "battery_all_stalled_A": 8.2,
+  "battery_all_running_A": 2.9,
+  "battery_J1_J2_stalled_rest_running_A": 5.0
+ },
+ "wiring": {
+  "servo lead 0.3 m, 26 AWG, 2 cores": 0.08,
+  "Dupont 0.30 m, 28 AWG, 2 cores": 0.128,
+  "contacts (6 x 20 mOhm, ASSUMED)": 0.12,
+  "total_ohm": 0.328,
+  "drop_at_stall_V": 0.82,
+  "drop_at_stall_doubled_V": 0.51,
+  "ground_shift_at_stall_V": 0.41,
+  "cap_dip_V": 0.25
+ },
+ "heat": {
+  "J2_hold_A": 0.65,
+  "J2_hold_W": 1.02,
+  "hold_motor_C": 48.2,
+  "hold_case_C": 40.1,
+  "stall_W": 15.0,
+  "stall_motor_130C_s": 139.0,
+  "stall_case_55C_s": 167.0
+ },
+ "joints": {
+  "M2_horn_screw_shear_N_at_stall": 37.0,
+  "PLA_bearing_MPa_under_horn_screw": 3.7,
+  "bracket_screw_pull_N_at_J2_stall": 40.7,
+  "tipping_Nm": 0.172,
+  "restoring_Nm": 0.27
+ }
+}

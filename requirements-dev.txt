@@ -10,3 +10,7 @@ networkx
 vtk
 pillow
 reportlab
+matplotlib
+gmsh
+scikit-fem
+pypardiso

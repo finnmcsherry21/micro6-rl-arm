@@ -21,8 +21,11 @@ FLANGE = np.array(ROBOT["flange_xyz"], float)
 LINKS = [j["child"] for j in ROBOT["joints"]]
 MASS = np.array([ROBOT["links"][k]["mass"] for k in LINKS])
 COM = np.array([ROBOT["links"][k]["com"] for k in LINKS])
-# Conservative usable torque: MG996R 0.65 N*m, MS18 0.10 N*m (stall is about 0.98 / 0.16)
-USABLE = np.array([0.65, 0.65, 0.65, 0.10, 0.10, 0.10])
+# Servo torque in N*m. Stall is the sellers' figure at our supply voltage: MG996R 11 kgf*cm at 6.0 V, MS18 about 1.57 kgf*cm at 5.2 V.
+STALL = np.array([1.08, 1.08, 1.08, 0.154, 0.154, 0.154])
+USABLE = np.array([0.65, 0.65, 0.65, 0.10, 0.10, 0.10])      # short moves only, about 60 % of stall
+CONTINUOUS = 0.4*STALL                                      # holding still for minutes. 40 % is an assumption, not a data-sheet value
+STIFFNESS = np.array([12., 12., 12., 1.8, 1.8, 1.8])        # N*m per rad a holding servo gives way. ASSUMED, measure it: docs/ENGINEERING_ANALYSIS.md
 G = np.array([0.0, 0.0, -9.81])
 
 
@@ -125,13 +128,17 @@ def gravity_torque(q, payload=0.0):
     q = np.asarray(q, float); R, p = joint_frames(q)
     a = np.einsum("...nij,nj->...ni", R, AXES)
     c = p + np.einsum("...nij,nj->...ni", R, COM)
-    tau = np.zeros(q.shape)
     pay = p[..., 5, :] + R[..., 5, :, :] @ TCP
-    for i in range(6):
-        for k in range(i, 6):
-            tau[..., i] -= np.einsum("...i,...i", a[..., i, :], np.cross(c[..., k, :]-p[..., i, :], MASS[k]*G))
-        tau[..., i] -= np.einsum("...i,...i", a[..., i, :], np.cross(pay-p[..., i, :], payload*G))
-    return tau
+    # each joint carries every link further out, plus the payload; gravity acts along -Z only
+    m = np.append(MASS, payload); c = np.concatenate([c, pay[..., None, :]], -2)*m[:, None]
+    mass = np.cumsum(m[::-1])[::-1][:6, None]; mc = np.cumsum(c[..., ::-1, :], -2)[..., ::-1, :][..., :6, :]
+    r = mc-mass*p                                                      # sum of m (c - p)
+    return -(a[..., 0]*r[..., 1]-a[..., 1]*r[..., 0])*G[2]
+
+
+def sag_compensation(q, stiffness=STIFFNESS, payload=0.0):
+    """Extra angle to command so that a servo which gives way under gravity ends up at q."""
+    return gravity_torque(q, payload)/np.asarray(stiffness, float)
 
 
 # points that must stay above the table: elbow, J4, J5, J6 origins and TCP; radius of each body (m)

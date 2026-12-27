@@ -2,8 +2,9 @@
 
 * Forward kinematics are the exact CAD kinematics (control/kinematics.py).
 * Actions are 6 normalised joint-angle deltas in [-1, 1].
-* Joints follow a hobby-servo model: command latency, slew limit, first-order lag,
-  gear backlash, horn-spline calibration offset and position noise, all randomised per episode.
+* Joints follow a hobby-servo model: command latency, the firmware's speed and acceleration ramp, slew limit,
+  first-order lag, dead band, sag under gravity, gear play that hangs to the loaded side, horn calibration offset
+  and position noise, all randomised per episode. Ranges and sources: docs/ENGINEERING_ANALYSIS.md.
 * The model is kinematic (no contact forces). Use urdf/micro6_arm.urdf in MuJoCo/Isaac for dynamics.
 
 Works without gymnasium installed; subclasses gymnasium.Env when it is.
@@ -40,9 +41,14 @@ DR_DEFAULT = dict(                    # uniform ranges, drawn once per episode
     tau_big=(0.04, 0.12), tau_small=(0.02, 0.07),        # first-order lag, s
     slew_big=(3.0, 5.5), slew_small=(5.0, 10.0),         # rad/s
     backlash_big=(0.004, 0.018), backlash_small=(0.009, 0.035),   # total play, rad (0.25-1 / 0.5-2 deg)
+    stiff_big=(6.0, 25.0), stiff_small=(1.0, 4.0),       # N*m per rad the holding servo gives way (assumed)
+    deadband_big=(0.0016, 0.008), deadband_small=(0.006, 0.014),   # rad: 1-5 us and about 4-9 us
     offset=(-0.035, 0.035),           # +-2 deg calibration error
     gain=(0.97, 1.03),                # us-per-degree error
     noise=(0.0, 0.003))               # joint position jitter, rad
+
+FW_SPEED, FW_ACC = np.array([4.71]*3+[7.85]*3), np.array([30.]*3+[60.]*3)      # firmware ramp, rad/s and rad/s^2
+PLAY_LOAD = np.array([.010]*3+[.003]*3)        # N*m that is enough to push the gears to one side of their play (assumed)
 
 
 class Micro6ReachEnv(_Base):
@@ -50,11 +56,11 @@ class Micro6ReachEnv(_Base):
 
     def __init__(self, mode="reach", reward="dense", domain_randomization=True, dr=None, dt=0.05,
                  max_steps=100, max_delta_deg=(5, 5, 5, 8, 8, 8), success_pos=0.015, success_rot_deg=12.0,
-                 joint_limits=None, terminate_on_success=False, render_mode=None):
+                 joint_limits=None, terminate_on_success=False, render_mode=None, sag_compensation=False):
         assert mode in ("reach", "pose") and reward in ("dense", "sparse")
         self.mode, self.reward_type, self.dt, self.max_steps = mode, reward, dt, max_steps
         self.dr = {**DR_DEFAULT, **(dr or {})} if domain_randomization else None
-        self.max_delta = np.radians(max_delta_deg)
+        self.max_delta = np.radians(max_delta_deg); self.sag_compensation = sag_compensation     # same option as the bridge
         self.success_pos, self.success_rot = success_pos, np.radians(success_rot_deg)
         lim = np.array([K.LOWER, K.UPPER]) if joint_limits is None else np.asarray(joint_limits, float)
         self.lower, self.upper = np.maximum(lim[0], K.LOWER), np.minimum(lim[1], K.UPPER)
@@ -72,11 +78,14 @@ class Micro6ReachEnv(_Base):
         s = np.where
         if self.dr is None:
             self.latency = 0; self.tau = s(self.big, 0.08, 0.04); self.slew = s(self.big, 4.0, 8.0)
-            self.backlash = np.zeros(6); self.offset = np.zeros(6); self.gain = np.ones(6); self.noise = 0.0; return
+            self.backlash = np.zeros(6); self.offset = np.zeros(6); self.gain = np.ones(6); self.noise = 0.0
+            self.stiff = np.full(6, np.inf); self.deadband = np.zeros(6); return
         self.latency = int(self.np_random.integers(self.dr["latency_steps"][0], self.dr["latency_steps"][1]+1))
         self.tau = s(self.big, self._u("tau_big"), self._u("tau_small"))
         self.slew = s(self.big, self._u("slew_big"), self._u("slew_small"))
         self.backlash = s(self.big, self._u("backlash_big"), self._u("backlash_small"))
+        self.stiff = s(self.big, self._u("stiff_big"), self._u("stiff_small"))
+        self.deadband = s(self.big, self._u("deadband_big"), self._u("deadband_small"))
         self.offset = self.np_random.uniform(*self.dr["offset"], 6)
         self.gain = self.np_random.uniform(*self.dr["gain"], 6); self.noise = self._u("noise")
 
@@ -93,8 +102,9 @@ class Micro6ReachEnv(_Base):
         self._randomise()
         self.cmd = np.array(o.get("q0", self._sample_q(0.5)), float)
         self.queue = [self.cmd.copy()]*(self.latency+1)
-        self.motor = self.gain*self.cmd+self.offset       # gear side
-        self.q = self.motor.copy(); self.q_prev = self.cmd.copy(); self.vel = np.zeros(6)
+        self.fw = self._aim(self.cmd); self.fw_vel = np.zeros(6)      # pulse the firmware is sending, as an angle
+        self.motor = self.gain*self.fw+self.offset       # gear side
+        self.q = self.motor.copy(); self._settle(); self.q_prev = self.cmd.copy(); self.vel = np.zeros(6)
         if "goal" in o:
             g = np.asarray(o["goal"], float)
             self.goal = g if g.shape == (4, 4) else np.block([[np.eye(3), g[:3, None]], [np.zeros((1, 3)), np.ones((1, 1))]])
@@ -102,6 +112,14 @@ class Micro6ReachEnv(_Base):
             self.goal = K.fk(self._sample_q())             # always reachable by construction
         self.t = 0; self.last_action = np.zeros(6); self.blocked = False
         return self._obs(), self._info()
+
+    def _aim(self, q): return q+K.sag_compensation(q) if self.sag_compensation else q.copy()
+
+    def _settle(self):
+        """Output angle from motor angle: gravity sag, then gear play. A loaded joint rests on one side of its play."""
+        half, tau = self.backlash/2, K.gravity_torque(self.q)
+        mid = self.motor-tau/self.stiff
+        self.q = np.where(np.abs(tau) > PLAY_LOAD, mid-half*np.sign(tau), np.clip(self.q, mid-half, mid+half))
 
     # ------------------------------------------------------------------ step
     def step(self, action):
@@ -111,13 +129,16 @@ class Micro6ReachEnv(_Base):
         if not self.blocked:                               # same guard as control/serial_bridge.py
             self.cmd = want
         self.queue.append(self.cmd.copy()); target = self.queue.pop(0)
-        target = self.gain*target+self.offset
-        n = 5; h = self.dt/n
+        target = self._aim(target); n = 5; h = self.dt/n
         for _ in range(n):
-            v = np.clip((target-self.motor)/self.tau, -self.slew, self.slew)
-            self.motor = self.motor+v*h
-        half = self.backlash/2                             # output only moves once the play is taken up
-        self.q = np.clip(self.q, self.motor-half, self.motor+half)
+            e = target-self.fw                             # firmware: accelerate, cruise, slow down in time
+            want_v = np.sign(e)*np.minimum(FW_SPEED, np.sqrt((FW_ACC*h/2)**2+2*FW_ACC*np.abs(e))-FW_ACC*h/2)
+            self.fw_vel = self.fw_vel+np.clip(want_v-self.fw_vel, -FW_ACC*h, FW_ACC*h)
+            done = (np.abs(e) <= FW_ACC*h*h) & (np.abs(self.fw_vel) <= FW_ACC*h)
+            self.fw_vel = np.where(done, 0.0, self.fw_vel); self.fw = np.where(done, target, self.fw+self.fw_vel*h)
+            e = self.gain*self.fw+self.offset-self.motor   # servo: ignores errors inside its dead band
+            self.motor = self.motor+np.where(np.abs(e) > self.deadband, np.clip(e/self.tau, -self.slew, self.slew), 0.0)*h
+        self._settle()
         if self.noise:
             self.q = self.q+self.np_random.normal(0, self.noise, 6)*0.5
         self.vel = (self.cmd-self.q_prev)/self.dt; self.q_prev = self.cmd.copy()

@@ -32,11 +32,12 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(); p.add_argument("policy"); p.add_argument("--episodes", type=int, default=100)
     p.add_argument("--mode", choices=["reach", "pose"], default="reach"); p.add_argument("--no-dr", action="store_true")
     p.add_argument("--csv"); p.add_argument("--port"); p.add_argument("--seed", type=int, default=5000)
+    p.add_argument("--sag-compensation", action="store_true", help="aim high by the sag expected from K.STIFFNESS (measure it first)")
     a = p.parse_args(); pi = load(a.policy)
-    env = Micro6ReachEnv(mode=a.mode, domain_randomization=not a.no_dr and not a.port); bridge = None
+    env = Micro6ReachEnv(mode=a.mode, domain_randomization=not a.no_dr and not a.port, sag_compensation=a.sag_compensation); bridge = None
     if a.port:
         from control.serial_bridge import Micro6Bridge
-        bridge = Micro6Bridge(a.port); env.lower, env.upper = np.maximum(env.lower, bridge.q_min), np.minimum(env.upper, bridge.q_max)
+        bridge = Micro6Bridge(a.port, stiffness=K.STIFFNESS if a.sag_compensation else None); env.lower, env.upper = np.maximum(env.lower, bridge.q_min), np.minimum(env.upper, bridge.q_max)
         bridge.home(); time.sleep(2.0); a.episodes = min(a.episodes, 5)
     err, ok, rows, ret = [], [], [], []
     try:

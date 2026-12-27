@@ -134,7 +134,7 @@ box(40, 212, 256, 200); box(316, 212, 256, 200)
 T(54, 388, "Bearing ring and plug", 13, True)
 para(54, 366, ["Drop the 6007 bearing into the ring.", "It stops at the step that fits:", "62.3 (top) / 62.2 / 62.1 / 62.0 mm.", "", "Slide the plug into the bearing bore:", "34.7 (top) / 34.8 / 34.9 / 35.0 mm.", "", "*CAD uses 62.1 and 34.9."], 10, 17)
 T(330, 388, "Insert and servo block", 13, True)
-para(330, 366, ["M3 insert holes: 4.0 / 4.1 / 4.2 mm.", "M2 insert holes: 3.0 / 3.1 / 3.2 mm.", "Pick the one that goes in straight", "with no bulge. *".replace("*", ""), "", "Both servo bodies must pass their", "window without force.", "*CAD uses 4.1 and 3.1."], 10, 17)
+para(330, 366, ["M3 insert holes: 4.1 / 4.2 / 4.3 mm.", "M2 insert holes: 3.1 / 3.2 / 3.3 mm.", "Pick the one that goes in straight", "with no bulge. *".replace("*", ""), "", "Both servo bodies must pass their", "window without force.", "*CAD uses 4.2 and 3.2."], 10, 17)
 box(40, 92, 532, 102, 10, 2.4); T(56, 170, "Fit is off?", 13, True)
 para(56, 150, ["Change brg_od, brg_id, m3_ins, m2_ins or pocket in FIT (cad/model.py), then run", "cad/generate_cad.py and cad/make_plates.py. Only then print the full plates.",
                "*Bambu Studio: PLA Basic, 0.20 mm, 4 walls, 25 % gyroid, no supports, fan off for 3 layers."], 9.8, 17)
@@ -329,7 +329,7 @@ cw([(236, 646), (598, 646), (598, 561), (GX_[4]+7, 561)], BLK)
 cw([(358, 666), (584, 666), (584, 604), (RX[4]+7, 604)], RED)
 lever(RX, 594); T(40, 621, "Two 1:5 lever connectors, drawn wide. Top = +, bottom = GND.", 8.4, True); T(RX[0]+53, 600, "+", 12, True, "c")
 lever(GX_, 551); T(GX_[0]+24, 557.5, "GND", 8.4, True, "c")
-VOLT = ["6.0 V", "6.0 V", "6.0 V", "5.2 V", "5.2 V"]; NAME = ["J1", "J2", "J3", "J4 J5 J6", "Gripper"]
+VOLT = ["6.0 V", "6.0 V", "6.0 V", "5.2 V", "5.2 V"]; NAME = ["J1", "J2", "J3", "J4 J5", "J6 Gripper"]
 for i in range(5):
     r_, g_ = RX[i], GX_[i]; m = (r_+g_)/2; x0 = r_-18
     cw([(r_, 594), (r_, 530)], RED); cw([(g_, 551), (g_, 530)], BLK)
@@ -341,7 +341,7 @@ for i in range(5):
     T(x0+5, 465, "LM", 7, True); T(x0+5, 457, "2596", 7, True)
     c.setFillGray(0); c.roundRect(m-24, 486, 48, 17, 4, fill=1); T(m, 490.5, VOLT[i], 11.5, True, "c", 1)
     # outputs
-    yb = 316; cw([(r_, 428), (r_, yb+20)], RED); cw([(g_, 428), (g_, yb+20)], BLK)
+    yb = 316; ye = yb+(30 if i == 4 else 20); cw([(r_, 428), (r_, ye)], RED); cw([(g_, 428), (g_, ye)], BLK)
     # capacitor with stripe on the GND side
     c.setLineWidth(1.4); c.setStrokeGray(.35); c.line(m-6, 374, m-6, 364); c.line(m-6, 364, r_, 364); c.line(m+6, 374, m+6, 364); c.line(m+6, 364, g_, 364)
     c.setStrokeGray(0); c.setFillGray(1); c.roundRect(m-13, 374, 26, 36, 3, fill=1); c.setFillGray(.35); c.rect(m+3, 374, 7.5, 36, fill=1, stroke=0); T(m+6.8, 389, "−", 9, True, "c", 1); T(m-6, 388, "+", 10, True, "c"); T(m, 353, "1000 µF", 7.4, True, "c"); T(m, 302, "1:2" if i < 3 else "1:4" if i == 3 else "1:1", 7.6, True, "c")
@@ -349,18 +349,22 @@ for i in range(5):
     # connectors and servos
     wr = i == 3
     if wr:
-        rs_, gs_ = [r_-11, r_, r_+11], [g_-11, g_, g_+11]; lever(rs_+[r_+22], yb); lever(gs_+[g_+22], yb)
+        rs_, gs_ = [r_-11, r_], [g_-11, g_]; lever(rs_+[r_+11, r_+22], yb); lever(gs_+[g_+11, g_+22], yb)
+    elif i == 4:                                   # two wires leave each OUT pad, one 1:1 connector per wire
+        rs_, gs_ = [r_-9, r_+9], [g_-9, g_+9]
+        for x, col in ((rs_, RED), (gs_, BLK)): cw([(x[0], yb+20), (x[0], yb+30), (x[1], yb+30), (x[1], yb+20)], col)
+        for x in rs_+gs_: lever([x], yb)
     else: rs_, gs_ = [r_], [g_]; lever(rs_, yb); lever(gs_, yb)
     for x in rs_: cw([(x, yb), (x, 268)], RED)
     for x in gs_: cw([(x, yb), (x, 268)], BRN)
-    box(x0, 226, 94, 42, 5, 1.6, .93); T(m, 249, NAME[i], 12, True, "c"); T(m, 234, ("MG996R" if i < 3 else "3× MS18" if wr else "MS18"), 9, a="c")
+    box(x0, 226, 94, 42, 5, 1.6, .93); T(m, 249, NAME[i], 12, True, "c"); T(m, 234, ("MG996R" if i < 3 else "2× MS18"), 9, a="c")
 xg = GX_[3]+22; cw([(xg, 316), (xg, 206), (330, 206)], BLK); tag(330, 202, "to ESP32 GND (step 11)", 9, "r")
 legend(182)
 box(40, 46, 336, 124, 9, 1.8)
-para(52, 154, ["*1. Set 6.0 V and 5.2 V with the multimeter, no servo connected.", "2. Capacitor: 1000 µF. Grey stripe to OUT−. Backwards, it can burst.", "    Fix its legs at the board's OUT pads or terminals.", "3. Check + and − at the jack with the multimeter.", "4. Lever connectors: 1:2 for J1 to J3, 1:4 for J4 to J6, 1:1 for the gripper.",
+para(52, 154, ["*1. Set 6.0 V and 5.2 V with the multimeter, no servo connected.", "2. Capacitor: 1000 µF. Grey stripe to OUT−. Backwards, it can burst.", "    Fix its legs at the board's OUT pads or terminals.", "3. Check + and − at the jack with the multimeter.", "4. Lever connectors: 1:2 for J1 to J3, 1:4 for J4 and J5, 1:1 for J6 and gripper.",
   "5. Dupont wire is thin: double it for power, keep it under 15 cm.", "6. Boards with bare pads need solder. Never use the mains cord."], 7.9, 15)
 box(388, 46, 184, 124, 9, 1); T(398, 153, "Only 4 boards?", 11, True)
-para(398, 136, ["The gripper can share the J4-J6", "board. Run its red and brown wires", "to the same OUT+ and OUT−.", "A hard squeeze can then slow or", "reset the wrist servos. Five boards", "is the safer setup."], 8.2, 14.5)
+para(398, 136, ["Leave the gripper off, or put all", "four MS18s on one 5.2 V board.", "If they jam together they pull 5.8 A,", "twice what the board can give, and", "the wrist can reset. Five boards is", "the safer setup."], 8.2, 14.5)
 end()
 
 # --------------------------------------------------------------- 15 signal
@@ -383,7 +387,7 @@ def servo(x, y, n, kind, side):
 SV = [("J5", "MS18", "D32"), ("J6", "MS18", "D33"), ("J2", "MG996R", "D25"), ("J3", "MG996R", "D26"), ("J4", "MS18", "D27"), ("J1", "MG996R", "D13")]
 for i, (n, kd, pin) in enumerate(SV):
     y = 604-i*49; p = servo(40, y, n, kd, "l"); q = (ex0+3, py(PL.index(pin))); cw(bez(p, q, 118, -56), ORG, 2.8); tag(140, p[1]-2.7, "GPIO"+pin[1:], 7.6, "l")
-yg = 304; lever([52, 64, 76, 88, 100], yg-12); T(40, yg+14, "GND of the J4-J6 board (1:4)", 8, True); cw(bez((107, yg-2), (ex0+3, py(13)), 80, -60), BLK, 2.8); tag(118, yg-30, "shared GND: required", 7.6, "l")
+yg = 304; lever([52, 64, 76, 88, 100], yg-12); T(40, yg+14, "GND of the J4-J5 board (1:4)", 8, True); cw(bez((107, yg-2), (ex0+3, py(13)), 80, -60), BLK, 2.8); tag(118, yg-30, "shared GND: required", 7.6, "l")
 p = servo(496, 545, "Gripper", "MS18", "r"); cw(bez(p, (ex1-3, py(5)), -50, 45), ORG, 2.8); tag(476, 566, "GPIO19", 7.6, "r"); T(572, 515, "Reserved. The firmware does", 7.8, a="r"); T(572, 504, "not drive the gripper yet.", 7.8, a="r")
 bx, by = 522, 372; c.setLineWidth(1.6); c.setStrokeGray(0); c.setFillGray(1); c.rect(bx-22, by-22, 44, 44, fill=1); c.setFillColorRGB(*RED); c.circle(bx, by, 13, fill=1)
 c.setLineWidth(3); c.setStrokeGray(.45); [c.line(bx+sx*22, by+sy*13, bx+sx*31, by+sy*13) for sx in (-1, 1) for sy in (-1, 1)]; c.setStrokeGray(0)

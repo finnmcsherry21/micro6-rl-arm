@@ -143,3 +143,38 @@ def test_bridge_limits_rate_and_estop():
     b.estop(); assert b.ser.sent[-1] == "E\n"
     with pytest.raises(RuntimeError): b.stream(np.zeros(6))
     b.clear_estop(); b.close(); assert b.ser.sent[-1] == "R\n"
+
+
+def test_sag_and_compensation():
+    dr = dict(latency_steps=(0, 0), offset=(0, 0), gain=(1, 1), noise=(0, 0), backlash_big=(0, 0), backlash_small=(0, 0), deadband_big=(0, 0), deadband_small=(0, 0), stiff_big=(12, 12), stiff_small=(1.8, 1.8))
+    q0 = np.array([0, 1.2, .2, 0, .2, 0]); z = []
+    for comp in (False, True):
+        e = Micro6ReachEnv(dr=dr, sag_compensation=comp); e.reset(seed=0, options={"q0": q0})
+        for _ in range(20): *_, i = e.step(np.zeros(6))
+        z.append(K.fk(q0)[2, 3]-i["tcp"][2])
+    assert 0.004 < z[0] < 0.015 and abs(z[1]) < 0.001       # sags by millimetres, and the compensation takes it out
+
+
+def test_bridge_torque_guard_and_sag_compensation():
+    b = Micro6Bridge("sim", keepalive=False, payload=0.10); b.home(); out = np.array([0, 1.2, 0, 0, 0, 0])
+    for _ in range(400): b._t -= .02; b.stream(out)
+    assert np.all(np.abs(K.gravity_torque(b.q, .10)) <= K.CONTINUOUS+1e-9) and b.q[1] > .3      # stops where the load gets too heavy
+    q = b.q.copy(); b._t -= .02; assert b.stream(np.zeros(6))[1] < q[1]                             # and can still come back
+    assert np.array_equal(b._us(q), b.to_us(q)); b.stiffness = K.STIFFNESS; assert b._us(q)[1] < b.to_us(q)[1]
+
+
+@pytest.mark.parametrize("board", ["esp32_micro6", "mega2560_micro6"])
+def test_firmware_ramp(board, tmp_path):
+    """Builds the real ramp() from the sketch on the PC: no overshoot, limits kept, stops on target."""
+    import re, shutil
+    if not shutil.which("g++"): pytest.skip("no g++")
+    s = open(f"{ROOT}/firmware/{board}/{board}.ino").read(); pick = lambda r: re.search(r, s, re.S|re.M).group(0)
+    c = ["#include <cmath>", "#include <cstdio>", "#include <cstdint>", "#include <algorithm>", "using std::min;", "const uint8_t N = 6; const int US_MIN = 500, US_MAX = 2500;", "template<class T> T constrain(T v, T l, T h) { return v < l ? l : v > h ? h : v; }",
+         pick(r"^const float SLEW_US.*?;"), pick(r"^const float ACC_US.*?;"), pick(r"^float cur\[N\], vel\[N\];"), pick(r"^void ramp.*?^}"),
+         "int main() { float goals[] = {2300, 700, 1500, 1503, 900}; for (int i = 0; i < 6; i++) { cur[i] = 1500; for (float g : goals) for (int k = 0; k < 150; k++) { if (g == 900 && k > 12) g = 2000; ramp(i, g); printf(\"%d %g %g %g\\n\", i, g, cur[i], vel[i]); } } }"]
+    (tmp_path/"r.cpp").write_text("\n".join(c)); subprocess.run(["g++", "-o", str(tmp_path/"r"), str(tmp_path/"r.cpp")], check=True)
+    d = np.array([[float(x) for x in l.split()] for l in subprocess.run([str(tmp_path/"r")], capture_output=True, text=True, check=True).stdout.splitlines()])
+    for i in range(6):
+        r = d[d[:, 0] == i]; vmax, acc = (60, 7.6) if i < 3 else (100, 15.3); v = np.diff(np.r_[1500, r[:, 2]])
+        assert np.abs(v).max() <= vmax+.01 and np.abs(np.diff(v)).max() <= acc*2+.01 and r[:, 2].max() <= 2300.01 and r[:, 2].min() >= 699.99
+        for k in (150, 300, 450, 600, 750): assert r[k-1, 2] == r[k-1, 1] and r[k-1, 3] == 0

@@ -35,13 +35,16 @@ class FakeSerial:
 
 
 class Micro6Bridge:
-    def __init__(self, port, cal=CAL, max_speed=(2.0, 2.0, 2.0, 3.5, 3.5, 3.5), keepalive=True, check_table=True):
+    def __init__(self, port, cal=CAL, max_speed=(2.0, 2.0, 2.0, 3.5, 3.5, 3.5), keepalive=True, check_table=True,
+                 payload=0.0, stiffness=None):
+        """payload: kg in the jaws, for the torque guard. stiffness: six measured N*m/rad values turn on sag compensation."""
         with open(cal) as f: self.cal = json.load(f)
         j = self.cal["joints"]; g = lambda k: np.array([x[k] for x in j], float)
         self.sign, self.center, self.scale, self.min_us, self.max_us = g("sign"), g("center_us"), g("us_per_rad"), g("min_us"), g("max_us")
         lo, hi = self.from_us(self.min_us), self.from_us(self.max_us)
         self.q_min, self.q_max = np.maximum(K.LOWER, np.minimum(lo, hi)), np.minimum(K.UPPER, np.maximum(lo, hi))
         self.max_speed, self.check_table = np.asarray(max_speed, float), check_table
+        self.payload, self.stiffness = float(payload), None if stiffness is None else np.asarray(stiffness, float)
         self.q = np.zeros(6); self.active = self.estopped = False; self._t = time.monotonic(); self._lock = threading.RLock()
         if port == "sim":
             self.ser = FakeSerial()
@@ -56,6 +59,10 @@ class Micro6Bridge:
     # --------------------------------------------------------- conversions
     def to_us(self, q): return np.clip(self.center+self.sign*self.scale*np.asarray(q, float), self.min_us, self.max_us)
     def from_us(self, us): return self.sign*(np.asarray(us, float)-self.center)/self.scale
+
+    def _us(self, q):
+        """Pulses for q, aimed a little high if sag compensation is on."""
+        return self.to_us(q if self.stiffness is None else q+K.sag_compensation(q, self.stiffness, self.payload))
 
     # ------------------------------------------------------------ commands
     def _tx(self, s, reply=False):
@@ -79,7 +86,7 @@ class Micro6Bridge:
         """All joints to 0 rad (arm straight up). Hold the arm near upright first: servos jump on the first pulse."""
         if self.estopped: raise RuntimeError("E-stop latched; call clear_estop()")
         if self.active: return self.move_to(np.zeros(6))
-        self._cmd(frame(self.to_us(np.zeros(6)))); self.q = np.zeros(6); self.active = True; self._t = time.monotonic()
+        self._cmd(frame(self._us(np.zeros(6)))); self.q = np.zeros(6); self.active = True; self._t = time.monotonic()
 
     def relax(self):
         """PWM off. Servos go limp and stay cool; the arm will sag, so support it."""
@@ -94,7 +101,7 @@ class Micro6Bridge:
     def status(self): return self._tx("?\n", True)
 
     def stream(self, q):
-        """One real-time target. Limits, table guard and speed are enforced here; returns the angles really sent."""
+        """One real-time target. Limits, table guard, torque guard and speed are enforced here; returns the angles really sent."""
         if self.estopped: raise RuntimeError("E-stop latched; call clear_estop()")
         if not self.active: raise RuntimeError("call home() before stream()")
         q = np.asarray(q, float)
@@ -104,7 +111,10 @@ class Micro6Bridge:
         new = self.q+np.clip(q-self.q, -step, step)
         if self.check_table and K.table_clearance(new) < 0.004 and K.table_clearance(new) < K.table_clearance(self.q):
             return self.q.copy()
-        self.q = new; self._tx(frame(self.to_us(new))); return new.copy()
+        load, was = np.abs(K.gravity_torque(np.array([new, self.q]), self.payload))
+        if np.any((load > K.CONTINUOUS) & (load > was)):                    # too heavy to hold here: only allow moves that unload the joint
+            return self.q.copy()
+        self.q = new; self._tx(frame(self._us(new))); return new.copy()
 
     def move_to(self, q, hz=50, timeout=8.0):
         q = np.clip(q, self.q_min, self.q_max); t0 = time.monotonic()

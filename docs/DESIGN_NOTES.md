@@ -19,7 +19,7 @@
 
 ## Two choices worth knowing
 - **J3 is limited to ±90°, not ±110°.** The printed parts clear ±110°, but an MG996R is a 180° servo at best, and some sellers' data gives about 120°. Calibrate each one and set its real end stops.
-- **Five LM2596 converters.** An MG996R can pull up to about 2.5 A when stalled and an LM2596 board gives about 2 A continuous. Three MG996Rs on one board could brown out during random exploration. The gripper has its own too, because a squeezing servo keeps drawing current. All five boards on hand are used.
+- **Five LM2596 converters.** An MG996R can pull up to about 2.5 A when stalled and an LM2596 board gives about 2 A continuous. Three MG996Rs on one board could brown out during random exploration. The four MS18s are split J4+J5 and J6+gripper, so a jam pulls at most 2.9 A from one board instead of 4.35 A. J6 carries almost no load, so it is the right one to share with a squeezing gripper. All five boards on hand are used.
 
 ## Gripper
 - One MS18 turns the drive finger. Gear teeth (module 1.2, 22 per full turn) turn the idler finger the opposite way.
@@ -65,8 +65,8 @@ The table is in the [README](../README.md#torque-check). `control/torque_report.
 |---|---|---|
 | 6007 seat in the housing | 62.1 mm | 62.0 to 62.3 |
 | Turntable hub in the bearing | 34.9 mm | 34.7 to 35.0 |
-| M3 insert hole (4.2 mm OD insert) | 4.1 mm | 4.0 to 4.2 |
-| M2 insert hole (3.2 mm OD insert) | 3.1 mm | 3.0 to 3.2 |
+| M3 insert hole (4.2 mm OD insert) | 4.2 mm | 4.1 to 4.3 |
+| M2 insert hole (3.2 mm OD insert) | 3.2 mm | 3.1 to 3.3 |
 | Servo pocket gap | 0.25 mm per end | windows for both servos |
 | Bush running clearance | 0.4 mm on diameter | 10.4 mm bore |
 
@@ -80,11 +80,11 @@ The table is in the [README](../README.md#torque-check). `control/torque_report.
 | 3MF files | valid, watertight, 5.8 mm or more between parts, 5 mm or more to the edge |
 | Slicing in PrusaSlicer with a P2S-like profile | 7 h 0 min and 197 g; 5 h 15 min and 142 g |
 | STEP file read back | 97 valid solids, 160 × 108 × 430 mm |
-| Automated tests | 19 of 19 pass |
+| Automated tests | 23 of 23 pass |
 | Firmware compile | ESP32 (core 4.0.0) and Mega 2560 both build |
 
 ## Not checked
 - Nothing has been printed, wired or moved. Bambu Studio has not opened the plates.
 - Servo and horn sizes are typical published values. MS18 sizes come from the SG90 pattern. Horns vary most: the ears have slots, but measure yours. The MG996R holes should sit 5.8 to 8.8 mm from the centre, the MS18 holes 4.8 to 7.6 mm.
 - If a horn face sits higher or lower than drawn (44.5 mm above the MG996R case bottom, 31 mm for the MS18), change `horn` in `cad/model.py` or shim it.
-- How well a trained policy transfers to the real arm is unknown until it is tried. Expect errors of several millimetres from backlash and calibration.
+- How well a trained policy transfers to the real arm is unknown until it is tried. The [engineering analysis](ENGINEERING_ANALYSIS.md) estimates a 9 mm median tip error, or 3.5 mm with careful calibration and sag compensation.

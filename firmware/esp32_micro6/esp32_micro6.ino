@@ -10,7 +10,8 @@
   Safety behaviour
     - Boots with every PWM output OFF. Nothing moves until the host sends a target.
     - The first target switches joints on one at a time (150 ms apart) to limit inrush.
-    - Pulses slew at a bounded rate, so a bad packet cannot snap the arm.
+    - Speed and acceleration are both limited, so a bad packet cannot snap the arm and starts draw less current.
+    - Optional battery check (see BATTERY_PIN): on a low battery the arm stops where it is and ignores new targets.
     - No valid line for 0.5 s: hold position. For 5 s: relax (PWM off).
     - E-stop button or "E": PWM off and latched until the button is released and "C" is sent.
     - The button stops the PULSES, not the power. Unplug the battery to remove power.
@@ -27,11 +28,19 @@ const int US_MIN = 500, US_MAX = 2500, US_CENTER = 1500;
 const uint32_t HOLD_MS = 500, RELAX_MS = 5000, STAGGER_MS = 150, TICK_MS = 20;
 const float SLEW_US[N] = {60, 60, 60, 100, 100, 100};   // max change per 20 ms tick (about 4.7 / 7.9 rad/s)
 
-float cur[N];
+const float ACC_US[N] = {7.6, 7.6, 7.6, 15.3, 15.3, 15.3};   // max speed change per tick (30 / 60 rad/s^2)
+
+// Battery check, off by default. Five equal resistors (10 k each) in series from battery + to GND;
+// the pin goes to the top of the resistor next to GND, so it sees one fifth of the battery voltage.
+const int BATTERY_PIN = -1;                // 34 (GPIO34) to switch it on
+const float BATTERY_LOW = 9.3;             // volts, for a 3-cell pack
+const uint32_t BATTERY_MS = 1000;
+
+float cur[N], vel[N];
 int target[N];
 bool on[N];
-bool active = false, estop = false, held = false;
-uint32_t lastRx = 0, lastTick = 0, lastEnable = 0, lowSince = 0;
+bool active = false, estop = false, held = false, lowBatt = false;
+uint32_t lastRx = 0, lastTick = 0, lastEnable = 0, lowSince = 0, battSince = 0;
 char line[72];
 uint8_t len = 0;
 bool overflow = false;
@@ -48,8 +57,20 @@ void pwmDuty(uint8_t i, uint32_t d) { ledcWrite(i, d); }
 void servoWrite(uint8_t i, float us) { pwmDuty(i, (uint32_t)(us * 65536.0f / 20000.0f + 0.5f)); }
 void servoOff(uint8_t i) { pwmDuty(i, 0); }
 
+// One 20 ms step towards goal: speeds up, cruises and slows down in time to stop on it.
+void ramp(uint8_t i, float goal) {
+  float e = goal - cur[i], a = ACC_US[i];
+  float v = min(SLEW_US[i], sqrtf(a * a / 4 + 2 * a * fabsf(e)) - a / 2);
+  if (e < 0) v = -v;
+  vel[i] += constrain(v - vel[i], -a, a);
+  if (fabsf(e) <= a && fabsf(vel[i]) <= a) { cur[i] = goal; vel[i] = 0; }
+  else cur[i] = constrain(cur[i] + vel[i], (float)US_MIN, (float)US_MAX);
+}
+
+float batteryVolts() { return analogReadMilliVolts(BATTERY_PIN) * 0.001f * 5.0f; }
+
 void relaxAll() {
-  for (uint8_t i = 0; i < N; i++) { servoOff(i); on[i] = false; }
+  for (uint8_t i = 0; i < N; i++) { servoOff(i); on[i] = false; vel[i] = 0; }
   active = false;
 }
 
@@ -85,25 +106,26 @@ bool parsePulses(char *s) {
 
 void status() {
   Serial.print(F("OK MICRO6 "));
-  Serial.print(estop ? F("ESTOP") : active ? (held ? F("HOLD") : F("ACTIVE")) : F("RELAXED"));
+  Serial.print(estop ? F("ESTOP") : lowBatt ? F("LOWBATT") : active ? (held ? F("HOLD") : F("ACTIVE")) : F("RELAXED"));
   for (uint8_t i = 0; i < N; i++) { Serial.print(' '); Serial.print(on[i] ? (int)cur[i] : 0); }
+  if (BATTERY_PIN >= 0) { Serial.print(F(" V=")); Serial.print(batteryVolts(), 1); }
   Serial.println();
 }
 
 void handle(char *s) {
   bool ok = true;
   switch (s[0]) {
-    case 'P': ok = !estop && parsePulses(s); break;
-    case 'H': if (estop) ok = false; else { int u[N]; for (uint8_t i = 0; i < N; i++) u[i] = US_CENTER; setTargets(u); } break;
+    case 'P': ok = !estop && !lowBatt && parsePulses(s); break;
+    case 'H': if (estop || lowBatt) ok = false; else { int u[N]; for (uint8_t i = 0; i < N; i++) u[i] = US_CENTER; setTargets(u); } break;
     case 'R': relaxAll(); break;
     case 'E': tripEstop(); break;
-    case 'C': if (digitalRead(PIN_ESTOP) == LOW) ok = false; else estop = false; break;
+    case 'C': if (digitalRead(PIN_ESTOP) == LOW) ok = false; else estop = lowBatt = false; break;
     case 'K': lastRx = millis(); return;          // keep-alive has no reply
     case '?': status(); lastRx = millis(); return;
     default: ok = false;
   }
   if (ok) lastRx = millis();
-  Serial.println(ok ? F("OK") : estop ? F("ERR ESTOP") : F("ERR"));
+  Serial.println(ok ? F("OK") : estop ? F("ERR ESTOP") : lowBatt ? F("ERR LOWBATT") : F("ERR"));
 }
 
 void setup() {
@@ -135,13 +157,15 @@ void loop() {
 
   if (now - lastTick >= TICK_MS) {
     lastTick = now;
+    if (BATTERY_PIN >= 0) {
+      if (batteryVolts() >= BATTERY_LOW) battSince = 0;
+      else { if (!battSince) battSince = now | 1; if (now - battSince >= BATTERY_MS) lowBatt = true; }
+    }
     for (uint8_t i = 0; active && i < N; i++) {
       if (!on[i]) {                                  // staggered soft enable
         if (now - lastEnable < STAGGER_MS) break;
-        lastEnable = now; on[i] = true; cur[i] = target[i];
-      } else if (!held) {
-        cur[i] += constrain(target[i] - cur[i], -SLEW_US[i], SLEW_US[i]);
-      }
+        lastEnable = now; on[i] = true; cur[i] = target[i]; vel[i] = 0;
+      } else ramp(i, held || lowBatt ? cur[i] : (float)target[i]);
       servoWrite(i, cur[i]);
     }
     digitalWrite(PIN_LED, estop ? (now / 100) & 1 : active);

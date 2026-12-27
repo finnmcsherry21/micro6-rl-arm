@@ -32,7 +32,7 @@ MS = dict(L=22.5, W=11.8, H=22.7, off=5.35, fl_L=32.2, fl_z=15.9, fl_t=2.5,
 # --------------------------------------------------------------------- fits
 FIT = dict(
     brg_od=62.1, brg_id=34.9,     # 6007 seat bore / hub OD  -> verify on coupon
-    m3_ins=4.1, m2_ins=3.1,       # heat-set holes           -> verify on coupon
+    m3_ins=4.2, m2_ins=3.2,       # heat-set holes at the insert OD; tune with XY compensation in the slicer
     pocket=0.25,                  # servo body clearance per end
     move=0.4,                     # axial gap between moving links
     pivot=0.4,                    # diametral running clearance on idler bushes
@@ -566,10 +566,10 @@ def coupon_plug():
 
 def coupon_block():
     b = box(0, 96, 0, 40, 0, 3).union(box(0, 96, 24, 40, 0, 8))
-    # inserts: M3 at 4.0/4.1/4.2, M2 at 3.0/3.1/3.2 (dots mark the size step)
-    for i, d in enumerate((4.0, 4.1, 4.2)):
+    # inserts: M3 at 4.1/4.2/4.3, M2 at 3.1/3.2/3.3 (smallest first)
+    for i, d in enumerate((4.1, 4.2, 4.3)):
         b = b.cut(cyl(d/2, 1.0, 9, 8+i*12, 32))
-    for i, d in enumerate((3.0, 3.1, 3.2)):
+    for i, d in enumerate((3.1, 3.2, 3.3)):
         b = b.cut(cyl(d/2, 2.0, 9, 46+i*11, 32))
     b = b.cut(cyl(5.2, -1, 9, 84.5, 32))                       # idler bush test bore
     b = b.cut(box(4, 4+41.2, 2.2, 2.2+20.2, -1, 5))            # MG996R case window
