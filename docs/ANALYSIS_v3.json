@@ -1,0 +1,169 @@
+{
+  "version": "V3",
+  "status": "PASS",
+  "checks_passed": 21,
+  "checks_total": 21,
+  "payload_sweep": {
+    "0": {
+      "max_Nm": [
+        0.0,
+        0.2745,
+        0.091,
+        0.0225,
+        0.0221,
+        0.0016
+      ],
+      "j2_stall_sf": 3.93,
+      "j2_cont_sf": 1.57,
+      "j5_stall_sf": 6.98,
+      "j5_cont_sf": 2.79
+    },
+    "15": {
+      "max_Nm": [
+        0.0,
+        0.3191,
+        0.12,
+        0.0371,
+        0.037,
+        0.0016
+      ],
+      "j2_stall_sf": 3.38,
+      "j2_cont_sf": 1.35,
+      "j5_stall_sf": 4.16,
+      "j5_cont_sf": 1.66
+    },
+    "25": {
+      "max_Nm": [
+        0.0,
+        0.3489,
+        0.1393,
+        0.0469,
+        0.047,
+        0.0016
+      ],
+      "j2_stall_sf": 3.1,
+      "j2_cont_sf": 1.24,
+      "j5_stall_sf": 3.27,
+      "j5_cont_sf": 1.31
+    },
+    "40": {
+      "max_Nm": [
+        0.0,
+        0.3935,
+        0.1683,
+        0.0616,
+        0.062,
+        0.0016
+      ],
+      "j2_stall_sf": 2.74,
+      "j2_cont_sf": 1.1,
+      "j5_stall_sf": 2.48,
+      "j5_cont_sf": 0.99
+    },
+    "50": {
+      "max_Nm": [
+        0.0,
+        0.4232,
+        0.1876,
+        0.0715,
+        0.072,
+        0.0016
+      ],
+      "j2_stall_sf": 2.55,
+      "j2_cont_sf": 1.02,
+      "j5_stall_sf": 2.14,
+      "j5_cont_sf": 0.86
+    }
+  },
+  "tip_error_mc": {
+    "v2_uncalibrated": {
+      "median_mm": 7.95,
+      "p90_mm": 15.72,
+      "pct_within_15mm": 88.0
+    },
+    "v3_jig_no_sag": {
+      "median_mm": 5.4,
+      "p90_mm": 10.68,
+      "pct_within_15mm": 99.2
+    },
+    "v3_jig_with_sag": {
+      "median_mm": 2.79,
+      "p90_mm": 5.29,
+      "pct_within_15mm": 100.0
+    }
+  },
+  "gripper_finger_fea": {
+    "coarse": {
+      "nx": 36,
+      "ny": 6,
+      "n_elem": 216,
+      "ndof": 518,
+      "aspect_ratio": 1.07,
+      "max_disp_mm": 0.2123,
+      "max_vm_MPa": 1.616,
+      "p98_vm_MPa": 1.57,
+      "eq_err_pct": 0.0
+    },
+    "fine": {
+      "nx": 72,
+      "ny": 12,
+      "n_elem": 864,
+      "ndof": 1898,
+      "aspect_ratio": 1.07,
+      "max_disp_mm": 0.2146,
+      "max_vm_MPa": 1.908,
+      "p98_vm_MPa": 1.653,
+      "eq_err_pct": 0.0
+    },
+    "disp_delta_pct": 1.072,
+    "vm_delta_pct": 5.021,
+    "analytic_disp_mm": 0.2109,
+    "analytic_sigma_MPa": 2.062
+  },
+  "horn_spline": {
+    "mg996r_25T_stall_MPa": 27.89,
+    "mg996r_25T_cont_MPa": 11.16,
+    "sf_al_horn_stall": 5.74,
+    "sf_pom_horn_cont": 2.87,
+    "sf_pom_horn_stall": 1.15,
+    "m2_horn_bearing_MPa": 4.82,
+    "ms18_21T_stall_MPa": 12.32
+  },
+  "tolerance_stacks": {
+    "J1_6007_radial_fit": {
+      "nominal_clearance_mm": 0.1,
+      "rss_mm": 0.151,
+      "worst_case_mm": 0.17
+    },
+    "J2_J3_clevis_axial": {
+      "nominal_clearance_mm": 0.4,
+      "rss_mm": 0.278,
+      "worst_case_mm": 0.55
+    },
+    "Gripper_gear_center_dist": {
+      "nominal_clearance_mm": 0.3,
+      "rss_mm": 0.212,
+      "worst_case_mm": 0.3
+    },
+    "Zero_jig_angle_error_deg": {
+      "nominal_clearance_mm": 0.3,
+      "lever_mm": 110.0,
+      "rss_deg": 0.17,
+      "worst_case_deg": 0.23
+    }
+  },
+  "electrical": {
+    "idle_A_10p8V": 0.13,
+    "normal_move_A_10p8V": 2.85,
+    "j2_j3_stall_A_10p8V": 3.81,
+    "all7_stall_A_10p8V": 6.96,
+    "all7_stall_A_9p3V": 8.08,
+    "fuse_rating_A": 5.0,
+    "battery_rating_A": 5.0,
+    "vdrop_doubled_dupont_stall_V": 0.42,
+    "servo_voltage_at_stall_V": 5.58,
+    "gnd_shift_doubled_V": 0.21,
+    "logic_noise_margin_V": 0.43,
+    "lm2596_hold_temp_C": 67.7
+  }
+}

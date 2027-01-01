@@ -1,0 +1,61 @@
+Item,Part_Name,Spec_or_MPN,Category,Qty,Owned_in_Tracker,Supplier,Product_URL,Unit_Price_USD,Ext_Price_USD,Est_Shipping_USD,Est_Delivery_Days,Notes
+1,base_plate,"base_link, PLA, 160x108x31 mm",Printed parts,1,Print (PLA),,,0.00,0.00,not stated,not stated,"print; base_link, PLA, 160x108x31 mm"
+2,base_housing,"base_link, PLA, 104x104x56 mm",Printed parts,1,Print (PLA),,,0.00,0.00,not stated,not stated,"print; base_link, PLA, 104x104x56 mm"
+3,bearing_retainer,"base_link, PLA, 88x88x3 mm",Printed parts,1,Print (PLA),,,0.00,0.00,not stated,not stated,"print; base_link, PLA, 88x88x3 mm"
+4,hub_keeper,"link1, PLA, 39x39x3 mm",Printed parts,1,Print (PLA),,,0.00,0.00,not stated,not stated,"print; link1, PLA, 39x39x3 mm"
+5,turntable,"link1, PLA, 65x65x22 mm",Printed parts,1,Print (PLA),,,0.00,0.00,not stated,not stated,"print; link1, PLA, 65x65x22 mm"
+6,shoulder_bracket,"link1, PLA, 63x64x24 mm",Printed parts,1,Print (PLA),,,0.00,0.00,not stated,not stated,"print; link1, PLA, 63x64x24 mm"
+7,upper_arm,"link2, PLA, 141x61x24 mm",Printed parts,1,Print (PLA),,,0.00,0.00,not stated,not stated,"print; link2, PLA, 141x61x24 mm"
+8,forearm,"link3, PLA, 52x61x24 mm",Printed parts,1,Print (PLA),,,0.00,0.00,not stated,not stated,"print; link3, PLA, 52x61x24 mm"
+9,wrist_bracket,"link4, PLA, 53x32x22 mm",Printed parts,1,Print (PLA),,,0.00,0.00,not stated,not stated,"print; link4, PLA, 53x32x22 mm"
+10,tool_bracket,"link5, PLA, 43x44x20 mm",Printed parts,1,Print (PLA),,,0.00,0.00,not stated,not stated,"print; link5, PLA, 43x44x20 mm"
+11,tool_flange,"link6, PLA, 24x24x5 mm",Printed parts,1,Print (PLA),,,0.00,0.00,not stated,not stated,"print; link6, PLA, 24x24x5 mm"
+12,gripper_palm,"link6, PLA, 42x24x20 mm",Printed parts,1,Print (PLA),,,0.00,0.00,not stated,not stated,"print; link6, PLA, 42x24x20 mm"
+13,gripper_finger_drive,"link6, PLA, 26x54x7 mm",Printed parts,1,Print (PLA),,,0.00,0.00,not stated,not stated,"print; link6, PLA, 26x54x7 mm"
+14,gripper_finger_idler,"link6, PLA, 26x54x7 mm",Printed parts,1,Print (PLA),,,0.00,0.00,not stated,not stated,"print; link6, PLA, 26x54x7 mm"
+15,gripper_bush,"link6, PLA, 11x11x8 mm",Printed parts,1,Print (PLA),,,0.00,0.00,not stated,not stated,"print; link6, PLA, 11x11x8 mm"
+16,idler_bush_m4_J2,"link1, PLA, 15x15x9 mm",Printed parts,1,Print (PLA),,,0.00,0.00,not stated,not stated,"print; link1, PLA, 15x15x9 mm"
+17,idler_bush_m4_J3,"link2, PLA, 15x15x9 mm",Printed parts,1,Print (PLA),,,0.00,0.00,not stated,not stated,"print; link2, PLA, 15x15x9 mm"
+18,idler_bush_m3_J5,"link4, PLA, 11x11x8 mm",Printed parts,1,Print (PLA),,,0.00,0.00,not stated,not stated,"print; link4, PLA, 11x11x8 mm"
+19,coupon_bearing_ring,"fit check, PLA, 69x69x13 mm",Printed parts,1,Print (PLA),,,0.00,0.00,not stated,not stated,"print; fit check, PLA, 69x69x13 mm"
+20,coupon_hub_plug,"fit check, PLA, 35x35x13 mm",Printed parts,1,Print (PLA),,,0.00,0.00,not stated,not stated,"print; fit check, PLA, 35x35x13 mm"
+21,coupon_insert_and_servo,"fit check, PLA, 96x40x8 mm",Printed parts,1,Print (PLA),,,0.00,0.00,not stated,not stated,"print; fit check, PLA, 96x40x8 mm"
+22,MG996R servo (with 25T horn and centre screw),"J1, J2, J3",Servos and bearing,3,Yes,,,0.00,0.00,not stated,not stated,"8; J1, J2, J3"
+23,MS18 micro servo (with horn and centre screw),"J4, J5, J6, gripper",Servos and bearing,4,Yes,,,0.00,0.00,not stated,not stated,"10; J4, J5, J6, gripper"
+24,6007 ball bearing 35x62x14 mm,J1 turntable,Servos and bearing,1,Yes,,,0.00,0.00,not stated,not stated,1; J1 turntable
+25,ESP32 DevKit V1 Type-C,Controller (Mega 2560 firmware also included),Electronics,1,Yes,,,0.00,0.00,not stated,not stated,1; Controller (Mega 2560 firmware also included)
+26,LM2596 buck converter,"One per MG996R at 6.0 V, one for J4 and J5 at 5.2 V, one for J6 and the gripper at 5.2 V",Electronics,5,Yes,,,0.00,0.00,not stated,not stated,"5; One per MG996R at 6.0 V, one for J4 and J5 at 5.2 V, one for J6 and the gripper at 5.2 V"
+27,1000 uF 25 V capacitor,One on each LM2596 output,Electronics,5,Yes,,,0.00,0.00,not stated,not stated,10; One on each LM2596 output
+28,"Battery, 9-12.6 V, 5 A",Servo power,Electronics,1,Yes,,,0.00,0.00,not stated,not stated,1; Servo power
+29,DC barrel jack to wires,Battery lead,Electronics,1,Yes,,,0.00,0.00,not stated,not stated,1; Battery lead
+30,Inline blade fuse holder,At battery +,Electronics,1,Yes,,,0.00,0.00,not stated,not stated,4; At battery +
+31,5 A blade fuse,At battery +,Electronics,1,Yes,,,0.00,0.00,not stated,not stated,5; At battery +
+32,Tactile push button,E-stop (stops pulses),Electronics,1,Yes,,,0.00,0.00,not stated,not stated,5; E-stop (stops pulses)
+33,830-point breadboard,ESP32 and signal wiring,Electronics,1,Yes,,,0.00,0.00,not stated,not stated,1; ESP32 and signal wiring
+34,1:5 lever connector,12 V + and GND split to five converters,Electronics,2,Yes,,,0.00,0.00,not stated,not stated,2; 12 V + and GND split to five converters
+35,1:4 lever connector,"5.2 V rail and GND to J4, J5 and the ESP32 GND",Electronics,2,Yes,,,0.00,0.00,not stated,not stated,"2; 5.2 V rail and GND to J4, J5 and the ESP32 GND"
+36,1:2 lever connector,Converter to MG996R power joints,Electronics,6,Yes,,,0.00,0.00,not stated,not stated,6; Converter to MG996R power joints
+37,1:1 lever connector,Converter to J6 and gripper servo power joints,Electronics,4,Yes,,,0.00,0.00,not stated,not stated,17; Converter to J6 and gripper servo power joints
+38,Dupont wire,"Signal, lead extensions, doubled short power runs",Electronics,60,Yes,,,0.00,0.00,not stated,not stated,"1000; Signal, lead extensions, doubled short power runs"
+39,USB-A to USB-C cable,Laptop to ESP32,Electronics,1,Yes,,,0.00,0.00,not stated,not stated,1; Laptop to ESP32
+40,M2x4 SHCS,Drive finger to its horn,Fasteners,2,Yes,,,0.00,0.00,not stated,not stated,20; Drive finger to its horn
+41,M2x6 SHCS,"Hub keeper, MS18 horns, gripper palm",Fasteners,14,Yes,,,0.00,0.00,not stated,not stated,"20; Hub keeper, MS18 horns, gripper palm"
+42,M2x8 SHCS,"MG996R horns (12), gripper servo (2)",Fasteners,14,Yes,,,0.00,0.00,not stated,not stated,"20; MG996R horns (12), gripper servo (2)"
+43,M2x12 SHCS,MS18 flanges,Fasteners,6,Yes,,,0.00,0.00,not stated,not stated,20; MS18 flanges
+44,M3x8 SHCS,"Housing, retainer, shoulder bracket",Fasteners,12,Yes,,,0.00,0.00,not stated,not stated,"20; Housing, retainer, shoulder bracket"
+45,M3x12 SHCS,"MG996R flanges (12), J5 pivot (1), gripper pivot (1)",Fasteners,14,Yes,,,0.00,0.00,not stated,not stated,"20; MG996R flanges (12), J5 pivot (1), gripper pivot (1)"
+46,M4x14 SHCS,J2 and J3 pivots,Fasteners,2,Yes,,,0.00,0.00,not stated,not stated,20; J2 and J3 pivots
+47,M2 nut,"MS18 flanges, gripper servo",Fasteners,8,Yes,,,0.00,0.00,not stated,not stated,"140; MS18 flanges, gripper servo"
+48,M3 nut,J5 pivot,Fasteners,1,Yes,,,0.00,0.00,not stated,not stated,140; J5 pivot
+49,M4 nut,J2 and J3 pivots,Fasteners,2,Yes,,,0.00,0.00,not stated,not stated,220; J2 and J3 pivots
+50,M3 washer,Under MG996R flange screws,Fasteners,12,Yes,,,0.00,0.00,not stated,not stated,140; Under MG996R flange screws
+51,M2x4 insert (3.2 mm OD),"Turntable, tool flange",Fasteners,8,Yes,,,0.00,0.00,not stated,not stated,"30; Turntable, tool flange"
+52,M3x4 insert (4.2 mm OD),"Base plate rim, turntable",Fasteners,8,Yes,,,0.00,0.00,not stated,not stated,"30; Base plate rim, turntable"
+53,M3x6 insert (4.2 mm OD),"Servo mounts, housing, gripper palm",Fasteners,17,Yes,,,0.00,0.00,not stated,not stated,"30; Servo mounts, housing, gripper palm"
+54,cal_zero_jig_V3,"calibration jig, PLA, 124x177x12 mm (Plate 03)",Printed parts,1,Print (PLA),,,0.00,0.00,not stated,not stated,"print; V3 upright zero-pose alignment frame (<= +-0.23 deg)"
+55,cal_angle_gauge_V3,"calibration jig, PLA, 100x55x8 mm (Plate 03)",Printed parts,1,Print (PLA),,,0.00,0.00,not stated,not stated,"print; V3 0/45/60/90 deg two-point scale gauge"
+56,M3 split lock washer,"Under MG996R flange bolts & bearing retainer",Fasteners,12,Yes,,,0.00,0.00,not stated,not stated,"150 owned; prevents flange screw loosening"
+57,M4 split lock washer,"J2 and J3 idler pivots",Fasteners,2,Yes,,,0.00,0.00,not stated,not stated,"230 owned; prevents pivot nut loosening"
+58,Trigger clamps,"Desk clamping on base_plate corner tabs",Fixtures,2,Yes,,,0.00,0.00,not stated,not stated,"2 owned; prevents base tipping (0.17 vs 0.27 N*m)"
+,BUY-NOW COST (parts not owned),,,,,,,,0.00,,,Excludes parts marked Yes or Print. Shipping not included unless stated per line.
+,LISTED LINE SUM (all priced lines),,,,,,,,0.00,,,"Sum of extended prices in this sheet, including owned parts only when the source priced them."
